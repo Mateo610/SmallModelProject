@@ -4,19 +4,16 @@
 
 ## Open questions
 
-| # | Question | Who | Needed by | Default |
-|---|---|---|---|---|
-| **Q2** | 🛑 Does P agree with the exact numbers in `PLAN.md` section 2? M said yes on Dec 30. | P | Gate 2 | None |
-| **Q3** | Whose Hugging Face login goes on Pablo? | Both | T02 | Whoever runs T02, in their own user account |
-| **Q4** | What else uses the 3090, and who can stop it? | M | T03 | Don't touch it. Ask M. |
-| **Q5** | Does Docker work on Pablo for whoever runs marking? | M | T08 | Install it, or mark on another machine that has it |
-| **Q6** | If C0 (the standard recipe plus one step) wins, do we ship it? | Both | Gate 4 | Yes, and say plainly that one added step did the work |
-| **Q7** | If the official Q4 and Sakura use older weights, do we still score them? | Both | T14 | Yes, last, and labeled "older weights". First to be cut. |
-| **Q8** | Where do backups of `results/raw/` go? | Both | T14 | Either person's laptop, every morning |
-| **Q9** | What's the released model called? | Both | T19 | `K2-Horizon-3.7B-Q4-Rebuilt-GGUF` |
-| **Q11** | 🛑 Does P have `sudo` on Pablo? Needed for the shared folder, and for CUDA or Docker if they're missing. | M | T01 | None. Without it, P can only work in his own folder with what's installed. |
-| **Q12** | 🛑 Is P a collaborator on the GitHub repo? | M | First push by P | None. He can't push without it. |
-| **Q10** | 🛑 Whose Hugging Face account hosts it, and how are we both credited? M will settle this near the end. | M | T19 | None |
+| # | Question | Needed by | Default |
+|---|---|---|---|
+| **Q3** | Whose Hugging Face login goes on Pablo? | T02 | Whoever runs T02, in their own user account. Each of us needs our own if we both download. |
+| **Q4** | What else uses the 3090, and who can stop it? | T03 | Don't stop it. Ask in the team chat first. |
+| **Q5** | Does Docker work on Pablo for whoever runs marking? | T08 | Install it, or mark on another machine that has it |
+| **Q6** | If C0 (the standard recipe plus one step) wins, do we ship it? | Gate 4 | Yes, and say plainly that one added step did the work |
+| **Q7** | If the official Q4 and Sakura use older weights, do we still score them? | T14 | Yes, last, and labeled "older weights". First to be cut. |
+| **Q8** | Where do backups of `results/raw/` go? | T14 | A laptop, every morning, by whoever's driving |
+| **Q9** | What's the released model called? | T19 | `K2-Horizon-3.7B-Q4-Rebuilt-GGUF` |
+| **Q10** | 🛑 Whose Hugging Face account hosts it, and how are we both credited? To settle near the end. | T19 | None |
 
 ## Concerns
 
@@ -41,7 +38,7 @@ These work on a tiny stand-in model or fake answers only. Tick them off the firs
 
 - [ ] `setup_pablo.sh` builds with CUDA (T01)
 - [ ] `download.sh` file names and conversion (T03)
-- [ ] Two people sharing one folder on Pablo (T01)
+- [ ] Both of us working in one folder on Pablo (T01)
 - [ ] K2's thinking is kept apart from its answers (T05). llama.cpp has code for it, but we haven't seen it run.
 - [ ] 8 questions at once fit on the 3090 with the full-size model (T05). By our math it uses about 22 of 24 GB.
 - [ ] The three test downloads (T06)
@@ -50,9 +47,11 @@ These work on a tiny stand-in model or fake answers only. Tick them off the firs
 
 ## Answered
 
-| # | Answer | Who | Date |
-|---|---|---|---|
-| | Use P's Windows PC too? **No. Everything runs on Pablo.** | M | Dec 30 |
-| | Pull requests or push to `main`? **Push to `main`.** | M | Dec 29 |
-| | How does P log in to Pablo? **He has his own account and can run commands.** | M | Dec 30 |
-| | How do we treat Sakura? **Getting close to it at the same size is a win.** | Both | Dec 30 |
+| # | Answer | Date |
+|---|---|---|
+| | Use a second PC too? **No. Everything runs on Pablo.** | Dec 30 |
+| | Pull requests or push to `main`? **Push to `main`.** | Dec 29 |
+| | Can we both work on Pablo? **Yes. We each have an account with `sudo`, and we can both push to GitHub.** | Dec 30 |
+| | How do we treat Sakura? **Getting close to it at the same size is a win.** | Dec 30 |
+| | Are the numbers in `PLAN.md` section 2 final? **Yes, approved.** They lock at Gate 2. | Dec 30 |
+| | Who does what? **No set roles.** Whoever has time drives. | Dec 30 |

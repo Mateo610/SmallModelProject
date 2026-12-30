@@ -10,7 +10,7 @@
 | **Now** | Phase 1: setup |
 | **Next gate** | Gate 1: which weights do we build from? |
 
-**M** = Matt. **P** = partner. Both work on Pablo.
+**We work as one.** Nobody has a set role. Whoever has time drives, picking up at the next open task.
 
 ---
 
@@ -31,11 +31,11 @@ Pablo needs about 100 GB free. Stop other models on the 3090 before building or 
 
 ## 1. Where the work runs
 
-**Everything runs on Pablo** (RTX 3090 with 24 GB, 64 GB RAM, llama.cpp `b13810`). We both log in to it. P's Windows PC isn't part of the workflow.
+**Everything runs on Pablo** (RTX 3090 with 24 GB, 64 GB RAM, llama.cpp `b13810`). We both log in to it.
 
 - **One shared folder.** Two copies would mean two sets of 45 GB downloads and two sets of results. Setup is in T01.
 - **One job on the 3090 at a time.** Check `nvidia-smi`, and note long jobs in `HANDOFF.md` before starting them.
-- **Commit under your own name,** even though the server is shared.
+- **Commit from your own GitHub account,** even though the server is shared.
 
 **What this means for "runs on 8 GB":** we measure how much GPU memory our build uses on the 3090. That supports "uses X GB". We can only say "tested on an 8 GB card" if we run the optional check (T23).
 
@@ -72,8 +72,7 @@ Locked at Gate 2, before any full scoring run. No changes after we see scores.
 | 4K context, 8K stretch | 8K, 32K stretch | IFM recommends at least 32,768 output tokens. |
 | Hand-made recipes | 2 automatic + 1 hand-made | llama.cpp can now pick each layer's precision to hit a size. |
 
-- [ ] M agrees
-- [ ] P agrees
+- [x] Approved Dec 30
 
 ---
 
@@ -117,11 +116,11 @@ If we lose a day, everything slides by a day. The order doesn't change.
 
 ## 5. Phase 1: Setup (Days 1–2)
 
-- [ ] **M** `scripts/setup_pablo.sh`
-- [ ] **M** `scripts/download.sh`
-- [ ] **M** Commit `manifest.csv` (sizes and SHA-256 of every file)
-- [ ] **P** Confirm he can commit and push from Pablo under his own name
-- [ ] **Both** `python tests/test_marking.py` prints "All checks passed"
+- [ ] `scripts/setup_pablo.sh`
+- [ ] `scripts/download.sh`
+- [ ] Commit `manifest.csv` (sizes and SHA-256 of every file)
+- [ ] Both of us can commit and push from the shared folder
+- [ ] `python tests/test_marking.py` prints "All checks passed"
 
 ### Gate 1: which weights do we build from?
 
@@ -148,21 +147,21 @@ If bartowski's file says SAME WEIGHTS, his builds are direct competitors. **Meas
 
 We use our own small runner instead of `lm-eval`. Its default limits cut this model off mid-thought, and it doesn't save whether an answer was cut off. We still use its official IFEval checker.
 
-- [ ] **M** `python eval/get_data.py`
-- [ ] **M** Pilot the original and the official Q4:
+- [ ] `python eval/get_data.py`
+- [ ] Pilot the original and the official Q4:
 
 ```bash
 PILOT=1 scripts/score_build.sh original=models/source/k2-main-bf16.gguf official-q4=models/ifm/K2-Horizon-4B-Q4_K_M.gguf
 ```
 
-- [ ] **M** Mark it (MBPP runs model-written code, so it runs in a Docker container with no network):
+- [ ] Mark it (MBPP runs model-written code, so it runs in a Docker container with no network):
 
 ```bash
 python eval/mark.py --pilot && bash eval/mark_mbpp.sh --pilot && python eval/mark.py --pilot
 python eval/health.py --pilot
 ```
 
-- [ ] **P** Read 10 answers per test and check they were marked correctly
+- [ ] Read 10 answers per test and check they were marked correctly
 
 ### Gate 2: is the test usable?
 
@@ -182,7 +181,7 @@ python eval/health.py --pilot
 
 ## 7. Phase 3: Build (Days 4–8, daytime)
 
-- [ ] **M** Make the calibration text from the original model's own answers:
+- [ ] Make the calibration text from the original model's own answers:
 
 ```bash
 scripts/serve.sh models/source/k2-main-bf16.gguf --special    # window 1
@@ -191,7 +190,7 @@ python calib/make_text.py                                     # window 2
 
 It uses GSM8K, HumanEval and Dolly prompts, and drops any that overlap with our three tests.
 
-- [ ] **M** Stop the server, then build everything: `scripts/build_candidates.sh`
+- [ ] Stop the server, then build everything: `scripts/build_candidates.sh`
 
 | | Build | How | Weights |
 |---|---|---|---|
@@ -203,7 +202,7 @@ It uses GSM8K, HumanEval and Dolly prompts, and drops any that overlap with our 
 
 **C0 matters most.** If nothing beats it, the importance matrix did the work, and we say so.
 
-- [ ] **M** Measure drift (needs about 13 GB of disk):
+- [ ] Measure drift (needs about 13 GB of disk):
 
 ```bash
 scripts/drift.sh models/ours/plain-q4.gguf models/ours/c[0-3].gguf
@@ -211,7 +210,7 @@ scripts/drift.sh models/ours/plain-q4.gguf models/ours/c[0-3].gguf
 scripts/drift.sh models/bartowski/K2-Horizon-3.7B-IQ4_XS.gguf models/bartowski/K2-Horizon-3.7B-Q4_K_S.gguf
 ```
 
-- [ ] **P** Speed-test each candidate (T13)
+- [ ] Speed-test each candidate (T13)
 - [ ] Optional: one more round of recipes, before Day 8 only
 
 ### Gate 4: pick one
@@ -258,10 +257,10 @@ python eval/score.py --baseline original     # original-again row = noise
 
 ## 9. Phase 5: Final scoring (Days 9–11)
 
-- [ ] **M** Score the winner as `ours`
-- [ ] **M** Score `c0`, unless it won
-- [ ] **P** Run the marking and scoring from a fresh clone and get the same table
-- [ ] **Both** Paste the `score.py` table here
+- [ ] Score the winner as `ours`
+- [ ] Score `c0`, unless it won
+- [ ] Run the marking and scoring from a fresh clone and get the same table
+- [ ] Paste the `score.py` table here
 
 | Build | GPQA | MBPP | IFEval | **Mean** | vs. plain Q4 | Verdict | Gap recovered |
 |---|---|---|---|---|---|---|---|
@@ -287,7 +286,7 @@ python eval/score.py --baseline original     # original-again row = noise
 
 ## 10. Phase 6: Memory and speed (Day 12)
 
-- [ ] **P** With nothing else on the 3090, run both builds at both sizes:
+- [ ] With nothing else on the 3090, run both builds at both sizes:
 
 ```bash
 for b in plain-q4 ours; do
@@ -311,10 +310,10 @@ done
 
 ## 11. Phase 7: Publish (Days 13–14)
 
-- [ ] **M** Hugging Face: model, exact size, results table, one tested command, Apache 2.0 credit to IFM
-- [ ] **P** GitHub: README results, `results/scores/`, `manifest.csv`, drift table, build logs
-- [ ] **M** LinkedIn: one table, three sentences
-- [ ] **P** Follow the published page from scratch in an empty folder
+- [ ] Hugging Face: model, exact size, results table, one tested command, Apache 2.0 credit to IFM
+- [ ] GitHub: README results, `results/scores/`, `manifest.csv`, drift table, build logs
+- [ ] LinkedIn: one table, three sentences
+- [ ] Follow the published page from scratch in an empty folder
 
 | If this happened | We can say |
 |---|---|
@@ -335,7 +334,7 @@ done
 - [ ] Ties and losses are in the table
 - [ ] No GPQA questions or answers anywhere public
 - [ ] Clean install works
-- [ ] We both approve
+- [ ] The team says go
 
 ---
 
@@ -348,9 +347,9 @@ done
 | Results next to the best existing work | The Sakura matchup |
 | Anyone can repeat it | Scripts, pinned versions, `manifest.csv` |
 | Honest limits | Ties and losses stay in the table |
-| Who did what | The decision log and Git history. Commit under your own name. |
+| The story behind it | The decision log and handoff notes |
 
-Each of us should own at least one part we can explain in an interview without notes. Suggested: M owns building and drift, P owns testing and the speed and memory results.
+We share the whole project, so we should both be able to explain all of it. Before Gate 5, each of us reads sections 2, 7 and 9 and can say in our own words what we built, how we tested it and what we found.
 
 ---
 
@@ -369,21 +368,22 @@ Each of us should own at least one part we can explain in an interview without n
 1. Same prompts, settings and llama.cpp version for every build.
 2. Test questions never touch calibration or picking a build.
 3. Push straight to `main`. Pull first, and run `python tests/test_marking.py` before you push.
-4. Changing section 2 needs both of us.
+4. Changing section 2 is a team decision, not a driver's call in the moment.
 5. Log every decision below on the day it's made.
 
 ## 14. Decision log
 
-| Date | Decision | Why | Who |
-|---|---|---|---|
-| Dec 29 | Option B: quantize K2-Horizon-3.7B | Known gap to close | Both |
-| Dec 29 | Tandem, not pooled | Everything fits on Pablo | Replaced Dec 30 |
-| Dec 29 | MBPP replaces BBH | BBH scores look unreliable | Proposed |
-| Dec 29 | Push to `main`, no pull requests | Two people, faster | M |
-| Dec 30 | Matching Sakura at the same size counts as a win | Strong, realistic goal | Both |
-| Dec 30 | Drop the Windows PC. Everything runs on Pablo. | 8 GB is too limited to be worth a second setup | M |
-| Dec 30 | Section 2 numbers approved | | M. P still to confirm. |
-| | Gate 1 result: | | |
+| Date | Decision | Why |
+|---|---|---|
+| Dec 29 | Option B: quantize K2-Horizon-3.7B | Known gap to close |
+| Dec 29 | Tandem, not pooled | Everything fits on Pablo |
+| Dec 29 | MBPP replaces BBH | BBH scores look unreliable |
+| Dec 29 | Push to `main`, no pull requests | Faster |
+| Dec 30 | Matching Sakura at the same size counts as a win | Strong, realistic goal |
+| Dec 30 | Drop the Windows PC. Everything runs on Pablo. | 8 GB is too limited to be worth a second setup |
+| Dec 30 | Section 2 numbers approved | Realistic and measurable |
+| Dec 30 | No set roles. Whoever has time drives. | We work as one |
+| | Gate 1 result: | |
 
 ## 15. Files
 

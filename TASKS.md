@@ -2,7 +2,8 @@
 
 Work top to bottom. `python scripts/status.py` shows what's really finished on each machine.
 
-**Boxes:** `[ ]` open, `[~]` in progress (add who and the date), `[x]` done.
+**No task belongs to anyone.** Whoever has time takes the next open one.
+**Boxes:** `[ ]` open, `[~]` in progress, `[x]` done. If you stop partway, leave it at `[~]` and write where you got to in `HANDOFF.md`.
 **Times** are guesses until we've run each step once. Replace them with real ones.
 **Where:** 🐧 Pablo, 💻 any computer, no graphics card needed.
 
@@ -19,7 +20,7 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 | [ ] | **T07** Run the pilot | 🐧 | T05, T06 | 5 min | 1–2 hr |
 | [ ] | **T08** Mark the pilot | 🐧 | T07 | 5 min | 5 min |
 | [ ] | **T09** Check 30 answers by hand | 💻 | T08 | 45 min | |
-| | 🚦 **Gate 2:** is the test usable? | 💻 | T09, Q2 | 15 min | |
+| | 🚦 **Gate 2:** is the test usable? | 💻 | T09 | 15 min | |
 | [ ] | **T10** Make calibration text | 🐧 | T06, Gate 1 | 5 min | 1 hr |
 | [ ] | **T11** Build the candidates | 🐧 | T10 | 5 min | 1–3 hr |
 | [ ] | **T12** Measure drift | 🐧 | T11 | 5 min | 1 hr |
@@ -35,7 +36,7 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 | [ ] | **T20** Put results in the repo | 💻 | T17, T18 | 45 min | |
 | [ ] | **T21** Write the LinkedIn post | 💻 | T17 | 30 min | |
 | [ ] | **T22** Clean install test | 💻 | T19 | 20 min | |
-| [ ] | **T23** Optional: one run on a real 8 GB card | P's PC | T19 | 30 min | 10 min |
+| [ ] | **T23** Optional: one run on a real 8 GB card | 8 GB PC | T19 | 30 min | 10 min |
 | | 🚦 **Gate 5:** ready to post? | 💻 | All | 15 min | |
 
 T04 and T15 were dropped with the Windows PC. Gate 4 can come before Gate 3. Building happens by day and scoring by night.
@@ -47,19 +48,19 @@ T04 and T15 were dropped with the Windows PC. Gate 4 can come before Gate 3. Bui
 ## Setup
 
 ### T01 Set up Pablo 🐧
-**First, make one shared folder.** This needs `sudo`, so M may have to do it. Pick a spot on the big drive with 100 GB free.
+**First, make one shared folder.** This needs `sudo`. Pick a spot on the big drive with 100 GB free.
 ```bash
 sudo groupadd -f k2
-sudo usermod -aG k2 M_USERNAME; sudo usermod -aG k2 P_USERNAME     # then both log out and back in
+sudo usermod -aG k2 FIRST_USERNAME; sudo usermod -aG k2 SECOND_USERNAME     # then both log out and back in
 sudo install -d -g k2 -m 2775 /srv/k2
 ```
-**Each person, once:**
+**Each of us, once, from our own account:**
 ```bash
 echo 'umask 002' >> ~/.bashrc && source ~/.bashrc                  # so you can both edit the files
 git config --global --add safe.directory /srv/k2/SmallModelProject
 git config --global user.name "Your Name"; git config --global user.email "your GitHub email"
 ```
-**Then one person sets up the project:**
+**Then whoever is driving sets up the project:**
 ```bash
 cd /srv/k2 && git clone -c core.sharedRepository=group https://github.com/Mateo610/SmallModelProject && cd SmallModelProject
 nvidia-smi                      # is anything else using the card?
@@ -68,15 +69,13 @@ scripts/setup_pablo.sh
 source .venv/bin/activate       # needed in every new terminal
 python tests/test_marking.py
 ```
-**No sudo and M isn't around?** P can clone into his own home folder and carry on alone. Move it to the shared folder later.
-
 **Done when:** setup prints `Done` and the test prints `All checks passed`.
 
 | If | Then |
 |---|---|
 | `Missing: nvcc` | It may just not be on your `PATH`: try `/usr/local/cuda/bin`. Otherwise install the CUDA toolkit, which needs `sudo`. |
 | `Permission denied` in the shared folder | Log out and back in, then check that `id` lists `k2` |
-| Can't push to GitHub | M adds P as a collaborator on the repo. P logs in with his own GitHub account. |
+| Can't push to GitHub | Log in on Pablo with your own GitHub account: `gh auth login`, or a personal access token |
 | Docker warning | Add your user to the `docker` group, then log out and in. Needed by T08. |
 | Build runs out of memory | `cmake --build llama.cpp/build -j 4` with the same targets |
 | Disk warning | Free up space before T03. The project needs about 100 GB. |
@@ -164,7 +163,7 @@ Pick 10 per test from `results/pilot/original/`, a mix of right and wrong. For e
 | Cut-off answers | 5% or fewer per test | Raise `max_tokens` to 24576, delete the pilot folders, redo T07 |
 | Total time | 72 hours or less | Use the cut list in `PLAN.md` |
 
-**After this gate, the settings, prompts and win rules are locked.** Q2 must be answered first.
+**After this gate, the settings, prompts and win rules are locked.**
 
 ---
 
@@ -268,7 +267,7 @@ If C0 won Gate 4, score `ours` only. Then mark and score as in T14.
 **Done when:** the final table is in `PLAN.md` section 9.
 
 ### T17 Recompute the results separately 💻
-The person who didn't run T16 commits nothing first. They pull `results/scores/`, run `python eval/score.py` in a fresh clone, and compare.
+Pull `results/scores/` into a fresh clone, run `python eval/score.py`, and compare. Best done by whichever of us didn't run T16, if there's time.
 
 **Done when:** both tables match exactly.
 
@@ -296,11 +295,11 @@ In a new folder, follow the Hugging Face page exactly as a stranger would.
 **Done when:** the model answers a question using only what's on that page.
 
 ### T23 Optional: one run on a real 8 GB card
-Worth 30 minutes near the end. It turns "uses X GB" into "tested on an 8 GB card". On P's Windows PC:
+Worth 30 minutes near the end. It turns "uses X GB" into "tested on an 8 GB card". On a Windows PC with an 8 GB card:
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\setup_windows.ps1
 ```
 Then run the command it prints, with our finished model in place of the official one.
 
 ### 🚦 Gate 5: ready to post?
-Checklist in `PLAN.md` section 11. Both people say yes, then make the model public and post.
+Checklist in `PLAN.md` section 11. Once the team says go, make the model public and post.

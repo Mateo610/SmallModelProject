@@ -25,7 +25,7 @@ This file holds the goal, the rules and the gates. The day-to-day work lives in:
 | [HANDOFF.md](HANDOFF.md) | What happened last session |
 | [CLAUDE.md](CLAUDE.md) | How a Claude session picks up the work |
 
-Pablo needs about 150 GB free. Stop other models on the 3090 before building or scoring.
+Pablo needs about 150 GB of free disk space. Stop other models on the 3090 before building or scoring.
 
 ---
 
@@ -394,6 +394,7 @@ We share the whole project, so we should both be able to explain all of it. Befo
 | Dec 30 | Section 2 numbers approved | Realistic and measurable |
 | Dec 30 | No set roles. Whoever has time drives. | We work as one |
 | Dec 30 | Add learned rounding (AutoRound) and a loop check. Drop the hand-made recipe. | A review found we only chose bits per layer and never improved the rounding |
+| Dec 30 | Section 2 additions approved: no rambling (must), lower drift than C0 (target) | Closes two holes found in the review |
 | | Gate 1 result: | |
 
 ## 15. Files

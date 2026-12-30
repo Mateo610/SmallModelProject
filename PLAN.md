@@ -1,6 +1,6 @@
 # K2-Horizon-3.7B: Build Plan
 
-**Goal:** a 4-bit K2-Horizon-3.7B that is no bigger than the official one, scores better, holds its own against Sakura, and runs on an 8 GB card.
+**Goal:** a 4-bit K2-Horizon-3.7B that is no bigger than the official one, scores better, holds its own against Sakura, and is small enough for an 8 GB card.
 **We ship:** one Hugging Face model, this repo, one LinkedIn post.
 
 | | |
@@ -10,7 +10,7 @@
 | **Now** | Phase 1: setup |
 | **Next gate** | Gate 1: which weights do we build from? |
 
-**M** = Matt, on Pablo. **P** = partner, on the Windows PC.
+**M** = Matt. **P** = partner. Both work on Pablo.
 
 ---
 
@@ -29,35 +29,15 @@ Pablo needs about 100 GB free. Stop other models on the 3090 before building or 
 
 ---
 
-## 1. The two machines
+## 1. Where the work runs
 
-| | Pablo | Windows PC |
-|---|---|---|
-| Card | RTX 3090, 24 GB | RTX 3070 Ti, 8 GB |
-| RAM | 64 GB | 32 GB |
-| Runs | Original model, calibration, builds, drift, main scoring | Speed and memory tests, overflow scoring |
-| llama.cpp | Built from source, `b13810` | Ready-made download, `b13810` |
+**Everything runs on Pablo** (RTX 3090 with 24 GB, 64 GB RAM, llama.cpp `b13810`). We both log in to it. P's Windows PC isn't part of the workflow.
 
-**We run in tandem. We don't pool the cards.** The biggest file is 10.1 GB, so it already fits on the 3090. Pooling would send data over the network for every word and slow both machines down.
+- **One shared folder.** Two copies would mean two sets of 45 GB downloads and two sets of results. Setup is in T01.
+- **One job on the 3090 at a time.** Check `nvidia-smi`, and note long jobs in `HANDOFF.md` before starting them.
+- **Commit under your own name,** even though the server is shared.
 
-**How to split the work**
-- P can also log in to Pablo over Tailscale to run scoring, so neither of us is a bottleneck.
-- The original (10.1 GB) can't run fully on the 3070 Ti. All 4-bit builds can.
-- **Overflow scoring:** if Pablo falls behind, the 3070 Ti takes GPQA runs 2 and 3 for the 4-bit builds.
-
-**Before using overflow, prove the machines agree:**
-
-- [ ] **P** Score `plain-q4` on IFEval on the 3070 Ti, saved as `plain-q4-win`
-- [ ] **M** Compare it with Pablo's `plain-q4` IFEval score. Allow overflow only if they're within 2 points.
-
-```powershell
-# Windows: server in one window (use the llama-server.exe path that setup printed)
-llama-server.exe -m models\ours\plain-q4.gguf -ngl all -fit off -c 20480 -np 2 -kvu
-# scoring in another
-.venv\Scripts\python.exe eval\run.py --build plain-q4-win --tests ifeval --machine win3070ti --concurrency 2
-```
-
-Copy finished files from `results\raw\` to the same folder on Pablo. They stay out of Git.
+**What this means for "runs on 8 GB":** we measure how much GPU memory our build uses on the 3090. That supports "uses X GB". We can only say "tested on an 8 GB card" if we run the optional check (T23).
 
 ---
 
@@ -70,10 +50,10 @@ Locked at Gate 2, before any full scoring run. No changes after we see scores.
 | 1 | Size | No bigger than plain Q4_K_M (weights ≤ 2,999.44 MiB) | Must |
 | 2 | Better than plain Q4 | Higher 3-test mean, and the 95% interval excludes zero | Must |
 | 3 | No big regression | IFEval no more than 2 points below plain Q4 | Must |
-| 4 | Runs on 8 GB | Full 8K context on the 3070 Ti with no memory errors | Must |
+| 4 | Fits in 8 GB | Adds no more than 7,000 MiB on the 3090 with a full 8K context | Must |
 | 5 | Half the gap recovered | `(ours − Q4) / (original − Q4) ≥ 50%` | Target |
 | 6 | **Match Sakura** | Same weights, no bigger than Sakura's file: our drift is no more than 10% above Sakura's. Lower is a bonus. | Main target |
-| 7 | Speed | At least 90% of plain Q4 on the 3070 Ti | Target |
+| 7 | Speed | At least 90% of plain Q4 on the 3090 | Target |
 | 8 | Test scores against other people's builds | Report win, tie or loss | Report only |
 
 **Drift** = how far a build's predictions move from the original (mean KL divergence). Lower is better.
@@ -121,15 +101,15 @@ Beating the official file on drift is easy, since a smaller stock file already d
 
 ## 4. Schedule
 
-| Days | Phase | Pablo | Windows PC | Ends with |
-|---|---|---|---|---|
-| 1–2 | 1. Setup | Download, convert, compare weights | Setup, first speed test | **Gate 1** |
-| 2–3 | 2. Pilot | 40 questions per test | Check answers by hand | **Gate 2** |
-| 4–8 | 3. Build | Daytime: build and measure drift | Speed-test each candidate | **Gate 4** |
-| 4–8 | 4. Baselines | Nights: score existing builds | Overflow scoring | **Gate 3** |
-| 9–11 | 5. Final scoring | Score our build and C0 | Overflow scoring | Results table |
-| 12 | 6. 8 GB test | Idle | Full speed and memory test | Speed table |
-| 13–14 | 7. Publish | Upload | Clean install test | **Gate 5** |
+| Days | Phase | What happens | Ends with |
+|---|---|---|---|
+| 1–2 | 1. Setup | Download, convert, compare weights | **Gate 1** |
+| 2–3 | 2. Pilot | 40 questions per test, check answers by hand | **Gate 2** |
+| 4–8 | 3. Build | Daytime: build, measure drift, test speed | **Gate 4** |
+| 4–8 | 4. Baselines | Nights: score existing builds | **Gate 3** |
+| 9–11 | 5. Final scoring | Score our build and C0 | Results table |
+| 12 | 6. Memory and speed | Full test of the final build | Speed table |
+| 13–14 | 7. Publish | Upload, clean install test | **Gate 5** |
 
 If we lose a day, everything slides by a day. The order doesn't change.
 
@@ -140,8 +120,7 @@ If we lose a day, everything slides by a day. The order doesn't change.
 - [ ] **M** `scripts/setup_pablo.sh`
 - [ ] **M** `scripts/download.sh`
 - [ ] **M** Commit `manifest.csv` (sizes and SHA-256 of every file)
-- [ ] **P** `scripts\setup_windows.ps1`
-- [ ] **P** First `bench.py` run on the official Q4
+- [ ] **P** Confirm he can commit and push from Pablo under his own name
 - [ ] **Both** `python tests/test_marking.py` prints "All checks passed"
 
 ### Gate 1: which weights do we build from?
@@ -191,7 +170,7 @@ python eval/health.py --pilot
 |---|---|---|
 | Readable answers | ≥ 95% per test | Fix `eval/questions.py`, rerun |
 | Cut-off answers | ≤ 5% per test | Raise `max_tokens` in `eval/settings.json` to 24,576, rerun |
-| Total scoring time | ≤ 72 GPU hours | Use overflow, then the cut list |
+| Total scoring time | ≤ 72 GPU hours | Use the cut list below |
 
 **Our guess before the pilot:** 8 runs × 8M tokens = 44 hours at 400 tokens/sec, or 71 at 250.
 **Cut list, in order:** Sakura, official Q4, `original-again` (GPQA only), GPQA from 3 runs to 2.
@@ -232,13 +211,13 @@ scripts/drift.sh models/ours/plain-q4.gguf models/ours/c[0-3].gguf
 scripts/drift.sh models/bartowski/K2-Horizon-3.7B-IQ4_XS.gguf models/bartowski/K2-Horizon-3.7B-Q4_K_S.gguf
 ```
 
-- [ ] **P** Speed-test each candidate on the 3070 Ti
+- [ ] **P** Speed-test each candidate (T13)
 - [ ] Optional: one more round of recipes, before Day 8 only
 
 ### Gate 4: pick one
 
 1. Lowest mean drift in `results/drift/table.md`, at or under the size limit.
-2. If two are within each other's ± range, take the faster one on the 3070 Ti.
+2. If two are within each other's ± range, take the faster one.
 3. **Never pick using test scores.**
 
 - [ ] Gate 4 passed. Winner: ______ SHA-256: ______
@@ -306,14 +285,15 @@ python eval/score.py --baseline original     # original-again row = noise
 
 ---
 
-## 10. Phase 6: 8 GB test (Day 12)
+## 10. Phase 6: Memory and speed (Day 12)
 
-- [ ] **P** Close games and browsers, then run each line for `plain-q4` and our build:
+- [ ] **P** With nothing else on the 3090, run both builds at both sizes:
 
-```powershell
-$s = (Get-ChildItem tools\llama -Recurse -Filter llama-server.exe)[0].FullName
-.venv\Scripts\python.exe eval\bench.py --server $s --model models\ours\plain-q4.gguf --ctx 8192 --machine win3070ti
-.venv\Scripts\python.exe eval\bench.py --server $s --model models\ours\plain-q4.gguf --ctx 32768 --compress-kv --machine win3070ti
+```bash
+for b in plain-q4 ours; do
+  python eval/bench.py --model models/ours/$b.gguf --ctx 8192 --machine pablo
+  python eval/bench.py --model models/ours/$b.gguf --ctx 32768 --compress-kv --machine pablo
+done
 ```
 
 | Context | Model + working memory (estimate) |
@@ -322,7 +302,7 @@ $s = (Get-ChildItem tools\llama -Recurse -Filter llama-server.exe)[0].FullName
 | 16K | About 5.7 GiB |
 | 32K, compressed | About 5.8 GiB |
 
-| Build | Peak memory, 8K | Prompt speed | Writing speed | First word | 32K works? |
+| Build | GPU memory, 8K | GPU memory, 32K | Prompt speed | Writing speed | First word |
 |---|---|---|---|---|---|
 | plain-q4 | | | | | |
 | **ours** | | | | | |
@@ -334,18 +314,18 @@ $s = (Get-ChildItem tools\llama -Recurse -Filter llama-server.exe)[0].FullName
 - [ ] **M** Hugging Face: model, exact size, results table, one tested command, Apache 2.0 credit to IFM
 - [ ] **P** GitHub: README results, `results/scores/`, `manifest.csv`, drift table, build logs
 - [ ] **M** LinkedIn: one table, three sentences
-- [ ] **P** Download the published model on the Windows PC and run it from scratch
+- [ ] **P** Follow the published page from scratch in an empty folder
 
 | If this happened | We can say |
 |---|---|
-| Checks 1–4 pass | "Same size as standard 4-bit, better scores, runs on 8 GB" |
+| Checks 1–4 pass | "Same size as standard 4-bit, better scores, uses X GB of GPU memory" |
 | Check 5 too | "Recovers X% of the quality lost at 4-bit" |
 | Check 6 passes | "Matches Sakura, the best small build we found, at the same size" |
 | Our drift is clearly lower than Sakura's | "Closer to the original than Sakura at the same size" |
 | C0 is as good as ours | "Most of the gain comes from one added step" |
 | Check 2 fails | "We tested N builds. Here's what 4-bit really costs." |
 
-> **Post draft:** Shrinking K2-Horizon-3.7B to 4-bit cost it __ points in our tests. We rebuilt it at the same size and got __ of them back. It runs on an 8 GB graphics card.
+> **Post draft:** Shrinking K2-Horizon-3.7B to 4-bit cost it __ points in our tests. We rebuilt it at the same size and got __ of them back. It needs __ GB of GPU memory.
 > [table: original / standard 4-bit / ours]
 > Model, recipe and every score: [link]
 
@@ -370,7 +350,7 @@ $s = (Get-ChildItem tools\llama -Recurse -Filter llama-server.exe)[0].FullName
 | Honest limits | Ties and losses stay in the table |
 | Who did what | The decision log and Git history. Commit under your own name. |
 
-Each of us should own at least one part we can explain in an interview without notes. Suggested: M owns building and drift, P owns testing and the 8 GB results.
+Each of us should own at least one part we can explain in an interview without notes. Suggested: M owns building and drift, P owns testing and the speed and memory results.
 
 ---
 
@@ -381,7 +361,7 @@ Each of us should own at least one part we can explain in an interview without n
 | Official GGUF is the older model | High | Already the default path |
 | Tie with bartowski or Sakura | High | Lead with the plain Q4 comparison |
 | C0 matches our custom builds | Medium | Report it as the finding |
-| Scoring runs long | Medium | Overflow to the 3070 Ti, then the cut list |
+| Scoring runs long | Medium | Use the cut list. There's no second machine to fall back on. |
 | Someone posts task scores first | Low to medium | Check Hugging Face at Gates 1, 4 and 5 |
 
 ## 13. Rules
@@ -397,10 +377,12 @@ Each of us should own at least one part we can explain in an interview without n
 | Date | Decision | Why | Who |
 |---|---|---|---|
 | Dec 29 | Option B: quantize K2-Horizon-3.7B | Known gap to close | Both |
-| Dec 29 | Tandem, not pooled | Everything fits on Pablo | Proposed |
+| Dec 29 | Tandem, not pooled | Everything fits on Pablo | Replaced Dec 30 |
 | Dec 29 | MBPP replaces BBH | BBH scores look unreliable | Proposed |
 | Dec 29 | Push to `main`, no pull requests | Two people, faster | M |
 | Dec 30 | Matching Sakura at the same size counts as a win | Strong, realistic goal | Both |
+| Dec 30 | Drop the Windows PC. Everything runs on Pablo. | 8 GB is too limited to be worth a second setup | M |
+| Dec 30 | Section 2 numbers approved | | M. P still to confirm. |
 | | Gate 1 result: | | |
 
 ## 15. Files
@@ -408,7 +390,8 @@ Each of us should own at least one part we can explain in an interview without n
 | File | Does |
 |---|---|
 | `config.env` | Version, source model, drift length |
-| `scripts/setup_pablo.sh`, `setup_windows.ps1` | One-time setup |
+| `scripts/setup_pablo.sh` | One-time setup |
+| `scripts/setup_windows.ps1` | Optional 8 GB card check (T23) |
 | `scripts/download.sh` | Models + Gate 1 check |
 | `scripts/build_candidates.sh` | Matrix, plain Q4, C0–C3 |
 | `scripts/drift.sh` | Drift table |

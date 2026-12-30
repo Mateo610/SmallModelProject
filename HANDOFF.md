@@ -12,6 +12,16 @@ Newest entry on top. Keep each one short: someone should be able to pick up from
 **Waiting on:** question number or person
 -->
 
+## Dec 30, 2026, third planning session, no hardware
+
+**Did:** Moved everything onto Pablo and took the Windows PC out of the workflow. Added shared-folder steps to T01. `eval/bench.py` now measures how much memory a build adds, so the 3090 can show whether it fits in 8 GB.
+
+**Decided:** Pablo only. M approved the numbers in `PLAN.md` section 2.
+
+**Next:** T01.
+
+**Waiting on:** Q11 (does P have `sudo`?) and Q12 (is P a collaborator on GitHub?) for T01. Q2 (P's yes on the numbers) before Gate 2.
+
 ## Dec 30, 2026, second planning session, no hardware
 
 **Did:** Added the Sakura matchup (`scripts/vs_sakura.sh`, task T12b) and an optional `DEEP=1` mode for extra scoring runs. Tested on a stand-in model only.

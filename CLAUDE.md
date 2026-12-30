@@ -1,6 +1,6 @@
 # Read this first
 
-We're building a better 4-bit version of K2-Horizon-3.7B and publishing every score. Two people share this repo, each with their own Claude: **M** (owns Pablo, a Linux server with an RTX 3090) and **P** (Windows PC, RTX 3070 Ti 8 GB). P can also work on Pablo.
+We're building a better 4-bit version of K2-Horizon-3.7B and publishing every score. Two people share this repo, each with their own Claude: **M** (owns Pablo, a Linux server with an RTX 3090) and **P**. All the work runs on Pablo, in one shared folder.
 
 ## Start of every session
 
@@ -9,7 +9,7 @@ We're building a better 4-bit version of K2-Horizon-3.7B and publishing every sc
 3. Read the top entry in `HANDOFF.md`, then `TASKS.md`. Check `QUESTIONS.md` for anything blocking the next task.
 4. Tell the person, in a few lines: where we are, the next task, how long it takes, and anything they must decide. Then start.
 
-If you can't reach Pablo or the Windows PC from your session, say so. Give the person the exact command and ask for the output. Don't pretend it ran.
+If you can't reach Pablo from your session, say so. Give the person the exact command and ask for the output. Don't pretend it ran.
 
 ## End of every session
 
@@ -33,6 +33,7 @@ If you can't reach Pablo or the Windows PC from your session, say so. Give the p
 - **Never** choose a build using GPQA, MBPP or IFEval scores. Drift only.
 - **Never** delete or edit files in `results/raw/`. They take days to remake and aren't in Git.
 - **Never** run model-written code outside `eval/mark_mbpp.sh`.
+- Two people share one folder and one card. Check `git status` before you start, and don't commit changes you didn't make.
 - Only one job uses the 3090 at a time. Check `nvidia-smi` first. Don't stop someone else's process, ask.
 - Never fill in a number you didn't read from a file. Leave it blank.
 - Report ties and losses as plainly as wins.

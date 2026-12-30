@@ -4,7 +4,7 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 
 **Boxes:** `[ ]` open, `[~]` in progress (add who and the date), `[x]` done.
 **Times** are guesses until we've run each step once. Replace them with real ones.
-**Where:** 🐧 Pablo, 🪟 Windows PC, 💻 any computer, no graphics card needed.
+**Where:** 🐧 Pablo, 💻 any computer, no graphics card needed.
 
 ## Overview
 
@@ -13,7 +13,6 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 | [ ] | **T01** Set up Pablo | 🐧 | | 15 min | 30 min |
 | [ ] | **T02** Get GPQA access | 💻 | | 5 min | |
 | [ ] | **T03** Download models, run Gate 1 check | 🐧 | T01, T02 | 5 min | 1–4 hr |
-| [ ] | **T04** Set up Windows PC | 🪟 | | 15 min | 30 min |
 | [ ] | **T05** Smoke test the real model | 🐧 | T03 | 10 min | 5 min |
 | | 🚦 **Gate 1:** which weights? | 💻 | T03 | 10 min | |
 | [ ] | **T06** Download the tests | 🐧 | T02 | 2 min | 5 min |
@@ -25,42 +24,59 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 | [ ] | **T11** Build the candidates | 🐧 | T10 | 5 min | 1–3 hr |
 | [ ] | **T12** Measure drift | 🐧 | T11 | 5 min | 1 hr |
 | [ ] | **T12b** Sakura matchup | 🐧 | T03, T10 | 5 min | 2–4 hr |
-| [ ] | **T13** Speed-test candidates | 🪟 | T04, T11 | 20 min | 30 min |
+| [ ] | **T13** Speed-test candidates | 🐧 | T11 | 5 min | 15 min |
 | | 🚦 **Gate 4:** pick our build | 💻 | T12, T13 | 15 min | |
 | [ ] | **T14** Score the baselines | 🐧 | Gate 2, T11 | 5 min | 2–3 nights |
 | | 🚦 **Gate 3:** is there a real gap? | 💻 | T14 | 15 min | |
-| [ ] | **T15** Overflow check (only if behind) | 🪟 | T14 | 20 min | A few hr |
 | [ ] | **T16** Score our build and C0 | 🐧 | Gates 3, 4 | 5 min | 1 night |
 | [ ] | **T17** Recompute the results separately | 💻 | T16 | 30 min | |
-| [ ] | **T18** Full 8 GB test | 🪟 | Gate 4 | 30 min | 1 hr |
+| [ ] | **T18** Memory and speed test | 🐧 | Gate 4 | 5 min | 30 min |
 | [ ] | **T19** Write the Hugging Face page | 💻 | T17, T18 | 1 hr | |
 | [ ] | **T20** Put results in the repo | 💻 | T17, T18 | 45 min | |
 | [ ] | **T21** Write the LinkedIn post | 💻 | T17 | 30 min | |
-| [ ] | **T22** Clean install test | 🪟 | T19 | 20 min | |
+| [ ] | **T22** Clean install test | 💻 | T19 | 20 min | |
+| [ ] | **T23** Optional: one run on a real 8 GB card | P's PC | T19 | 30 min | 10 min |
 | | 🚦 **Gate 5:** ready to post? | 💻 | All | 15 min | |
 
-Gate 4 can come before Gate 3. Building happens by day and scoring by night.
+T04 and T15 were dropped with the Windows PC. Gate 4 can come before Gate 3. Building happens by day and scoring by night.
 
-**Can happen at the same time:** T04 any time. T13 while Pablo scores. Drafts of T19 and T21 any time, with blanks for numbers.
+**Can happen at the same time:** T09 while Pablo builds. Drafts of T19 and T21 any time, with blanks for numbers.
 
 ---
 
 ## Setup
 
 ### T01 Set up Pablo 🐧
+**First, make one shared folder.** This needs `sudo`, so M may have to do it. Pick a spot on the big drive with 100 GB free.
 ```bash
-git clone https://github.com/Mateo610/SmallModelProject && cd SmallModelProject
+sudo groupadd -f k2
+sudo usermod -aG k2 M_USERNAME; sudo usermod -aG k2 P_USERNAME     # then both log out and back in
+sudo install -d -g k2 -m 2775 /srv/k2
+```
+**Each person, once:**
+```bash
+echo 'umask 002' >> ~/.bashrc && source ~/.bashrc                  # so you can both edit the files
+git config --global --add safe.directory /srv/k2/SmallModelProject
+git config --global user.name "Your Name"; git config --global user.email "your GitHub email"
+```
+**Then one person sets up the project:**
+```bash
+cd /srv/k2 && git clone -c core.sharedRepository=group https://github.com/Mateo610/SmallModelProject && cd SmallModelProject
 nvidia-smi                      # is anything else using the card?
 tmux new -s k2
 scripts/setup_pablo.sh
 source .venv/bin/activate       # needed in every new terminal
 python tests/test_marking.py
 ```
+**No sudo and M isn't around?** P can clone into his own home folder and carry on alone. Move it to the shared folder later.
+
 **Done when:** setup prints `Done` and the test prints `All checks passed`.
 
 | If | Then |
 |---|---|
-| `Missing: nvcc` | Install the CUDA toolkit. If it's installed, add `/usr/local/cuda/bin` to `PATH`. |
+| `Missing: nvcc` | It may just not be on your `PATH`: try `/usr/local/cuda/bin`. Otherwise install the CUDA toolkit, which needs `sudo`. |
+| `Permission denied` in the shared folder | Log out and back in, then check that `id` lists `k2` |
+| Can't push to GitHub | M adds P as a collaborator on the repo. P logs in with his own GitHub account. |
 | Docker warning | Add your user to the `docker` group, then log out and in. Needed by T08. |
 | Build runs out of memory | `cmake --build llama.cpp/build -j 4` with the same targets |
 | Disk warning | Free up space before T03. The project needs about 100 GB. |
@@ -83,21 +99,6 @@ git add manifest.csv results/gate1.txt && git commit -m "Gate 1 check" && git pu
 | Download stops | Run it again. It picks up where it left off. |
 | Converter doesn't know the model | Check that `llama.cpp` is at the version in `config.env` |
 | A file name isn't found | The publisher renamed it. Look at the repo's file list and fix `download.sh`. |
-
-### T04 Set up the Windows PC 🪟
-```powershell
-git clone https://github.com/Mateo610/SmallModelProject; cd SmallModelProject
-powershell -ExecutionPolicy Bypass -File scripts\setup_windows.ps1
-```
-Then run the speed test it prints.
-
-**Done when:** there's a file in `results\bench\` with `"full_context_ok": true`. Commit it.
-
-| If | Then |
-|---|---|
-| `py` not found | Install Python 3 from python.org |
-| Server closes at once | Update the NVIDIA driver |
-| Out of memory | Close games and browsers, and check `nvidia-smi` |
 
 ### T05 Smoke test the real model 🐧
 The first time anything touches the real weights. **Don't skip it.**
@@ -161,7 +162,7 @@ Pick 10 per test from `results/pilot/original/`, a mix of right and wrong. For e
 |---|---|---|
 | Readable answers | 95% or more per test | Fix `eval/questions.py`, delete the pilot folders, redo T07 |
 | Cut-off answers | 5% or fewer per test | Raise `max_tokens` to 24576, delete the pilot folders, redo T07 |
-| Total time | 72 hours or less | Overflow (T15), then the cut list in `PLAN.md` |
+| Total time | 72 hours or less | Use the cut list in `PLAN.md` |
 
 **After this gate, the settings, prompts and win rules are locked.** Q2 must be answered first.
 
@@ -212,10 +213,12 @@ Builds our version from the same weights as Sakura, no bigger than Sakura's file
 
 **Optional, only if Pablo has spare time:** `DEEP=1 scripts/score_build.sh sakura=... sakura-size=...` runs 4,113 questions per build instead of 1,635. In our simulation, that raises the chance of proving a real 2-point lead from about 43% to 76%.
 
-### T13 Speed-test the candidates 🪟
-Copy the builds from Pablo into `models\ours\`, then run `eval\bench.py` on each one at `--ctx 8192`.
-
-**Done when:** every candidate has a file in `results\bench\`. Commit them.
+### T13 Speed-test the candidates 🐧
+With nothing else on the 3090:
+```bash
+for b in plain-q4 c0 c1 c2 c3; do python eval/bench.py --model models/ours/$b.gguf --ctx 8192 --machine pablo; done
+```
+**Done when:** each build has a file in `results/bench/` with `"fits_8gb": true`. Commit them.
 
 ### 🚦 Gate 4: pick our build
 Lowest mean drift at or under the size limit. If two are within each other's ± range, take the faster one. Then:
@@ -256,11 +259,6 @@ Look at `original` in the first table.
 - **Better:** carry on.
 - **Tie:** drop win check 5. Lead with drift, size and speed, and say the gap didn't show up in our tests.
 
-### T15 Overflow check 🪟
-Only if Pablo is behind. Steps are in `PLAN.md` section 1.
-
-**Done when:** both machines score `plain-q4` within 2 points on IFEval. If not, don't use overflow.
-
 ### T16 Score our build and C0 🐧
 ```bash
 scripts/score_build.sh ours=models/ours/ours.gguf c0=models/ours/c0.gguf
@@ -274,10 +272,10 @@ The person who didn't run T16 commits nothing first. They pull `results/scores/`
 
 **Done when:** both tables match exactly.
 
-### T18 Full 8 GB test 🪟
-Commands are in `PLAN.md` section 10: `plain-q4` and `ours`, at 8K and at 32K compressed.
+### T18 Memory and speed test 🐧
+Commands are in `PLAN.md` section 10.
 
-**Done when:** the table in section 10 is filled in from the files in `results\bench\`.
+**Done when:** the table there is filled in from the files in `results/bench/`.
 
 ---
 
@@ -292,10 +290,17 @@ README results table, `results/scores/`, drift table, build logs. Search for GPQ
 ### T21 Write the LinkedIn post 💻
 One table, three sentences. Use only claims allowed by `PLAN.md` section 11.
 
-### T22 Clean install test 🪟
+### T22 Clean install test 💻
 In a new folder, follow the Hugging Face page exactly as a stranger would.
 
 **Done when:** the model answers a question using only what's on that page.
+
+### T23 Optional: one run on a real 8 GB card
+Worth 30 minutes near the end. It turns "uses X GB" into "tested on an 8 GB card". On P's Windows PC:
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\setup_windows.ps1
+```
+Then run the command it prints, with our finished model in place of the official one.
 
 ### 🚦 Gate 5: ready to post?
 Checklist in `PLAN.md` section 11. Both people say yes, then make the model public and post.

@@ -1,4 +1,4 @@
-# Windows + RTX 3070 Ti. Downloads the ready-made llama.cpp build, sets up Python and gets a test model.
+# Optional (T23): check the finished model on a real 8 GB card. Downloads the ready-made llama.cpp build, sets up Python and gets a test model.
 # From the repo folder:  powershell -ExecutionPolicy Bypass -File scripts\setup_windows.ps1
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"

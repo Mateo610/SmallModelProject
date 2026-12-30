@@ -6,14 +6,16 @@
 
 | # | Question | Who | Needed by | Default |
 |---|---|---|---|---|
-| **Q2** | 🛑 Final yes from both on the numbers in `PLAN.md` section 2: MBPP instead of BBH, and "match Sakura" meaning within 10% on drift | Both | Gate 2 | None. The goal is agreed. The exact numbers still need a yes. |
+| **Q2** | 🛑 Does P agree with the exact numbers in `PLAN.md` section 2? M said yes on Dec 30. | P | Gate 2 | None |
 | **Q3** | Whose Hugging Face login goes on Pablo? | Both | T02 | Whoever runs T02, in their own user account |
 | **Q4** | What else uses the 3090, and who can stop it? | M | T03 | Don't touch it. Ask M. |
 | **Q5** | Does Docker work on Pablo for whoever runs marking? | M | T08 | Install it, or mark on another machine that has it |
 | **Q6** | If C0 (the standard recipe plus one step) wins, do we ship it? | Both | Gate 4 | Yes, and say plainly that one added step did the work |
 | **Q7** | If the official Q4 and Sakura use older weights, do we still score them? | Both | T14 | Yes, last, and labeled "older weights". First to be cut. |
-| **Q8** | Where do backups of `results/raw/` go? | Both | T14 | The Windows PC, every morning |
+| **Q8** | Where do backups of `results/raw/` go? | Both | T14 | Either person's laptop, every morning |
 | **Q9** | What's the released model called? | Both | T19 | `K2-Horizon-3.7B-Q4-Rebuilt-GGUF` |
+| **Q11** | 🛑 Does P have `sudo` on Pablo? Needed for the shared folder, and for CUDA or Docker if they're missing. | M | T01 | None. Without it, P can only work in his own folder with what's installed. |
+| **Q12** | 🛑 Is P a collaborator on the GitHub repo? | M | First push by P | None. He can't push without it. |
 | **Q10** | 🛑 Whose Hugging Face account hosts it, and how are we both credited? M will settle this near the end. | M | T19 | None |
 
 ## Concerns
@@ -26,7 +28,7 @@
 | **C4** | Lower drift doesn't mean better scores | We pick by drift but claim scores | T16 | Report both, even if they disagree |
 | **C5** | We tie with Sakura or bartowski on test scores | A 1-point lead is too small for our tests to show | `score.py` says Tie | Say "matches". Only drift can support "closer to the original". |
 | **C12** | Sakura's author used much the same idea: measure each part, then spend the bytes where they matter | We may only match it | T12b | Matching is a win. Our extra is real test scores and a recipe anyone can run. |
-| **C6** | The two machines score differently | Mixing them would blur the results | T15 | No overflow unless they're within 2 points |
+| **C6** | Pablo is the only machine | If it goes down, everything stops | | Daily copy of `results/raw/`. Every step can be rerun. |
 | **C7** | Raw answers are lost | They take days to remake and aren't in Git | | Daily copy, Q8 |
 | **C8** | Pablo loses its connection or restarts | A night of scoring stops | `status.py` counts | `tmux`, then rerun the same command |
 | **C9** | Someone publishes the same thing first | Less attention | Check Hugging Face at Gates 1, 4 and 5 | Publish anyway. Credit them and compare. |
@@ -39,7 +41,7 @@ These work on a tiny stand-in model or fake answers only. Tick them off the firs
 
 - [ ] `setup_pablo.sh` builds with CUDA (T01)
 - [ ] `download.sh` file names and conversion (T03)
-- [ ] `setup_windows.ps1` (T04)
+- [ ] Two people sharing one folder on Pablo (T01)
 - [ ] K2's thinking is kept apart from its answers (T05). llama.cpp has code for it, but we haven't seen it run.
 - [ ] 8 questions at once fit on the 3090 with the full-size model (T05). By our math it uses about 22 of 24 GB.
 - [ ] The three test downloads (T06)
@@ -50,7 +52,7 @@ These work on a tiny stand-in model or fake answers only. Tick them off the firs
 
 | # | Answer | Who | Date |
 |---|---|---|---|
-| | Pool the two cards, or run side by side? **Side by side.** Everything fits on the 3090. | Proposed | Dec 29 |
+| | Use P's Windows PC too? **No. Everything runs on Pablo.** | M | Dec 30 |
 | | Pull requests or push to `main`? **Push to `main`.** | M | Dec 29 |
 | | How does P log in to Pablo? **He has his own account and can run commands.** | M | Dec 30 |
 | | How do we treat Sakura? **Getting close to it at the same size is a win.** | Both | Dec 30 |

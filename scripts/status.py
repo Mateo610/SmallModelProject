@@ -26,10 +26,10 @@ def step(ok, task, text):
     if not show(ok, task, text): todo.append(task)
 
 if win:
-    step(any((R / "tools").rglob("llama-server.exe")) if exists("tools") else False, "T04", "llama.cpp downloaded")
-    step(exists("models/ifm/K2-Horizon-4B-Q4_K_M.gguf"), "T04", "official Q4 downloaded")
+    step(any((R / "tools").rglob("llama-server.exe")) if exists("tools") else False, "T23", "llama.cpp downloaded (optional 8 GB check)")
+    step(exists("models/ifm/K2-Horizon-4B-Q4_K_M.gguf"), "T23", "official Q4 downloaded")
     done = sorted(p.stem for p in (R / "results/bench").glob("*.json")) if exists("results/bench") else []
-    step(bool(done), "T04", "speed tests: " + (", ".join(done) or "none"))
+    step(bool(done), "T23", "speed tests: " + (", ".join(done) or "none"))
 else:
     step(exists("llama.cpp/build/bin/llama-server", ".venv"), "T01", "llama.cpp built, Python ready")
     step(exists("models/source/k2-main-bf16.gguf", "manifest.csv"), "T03", "models downloaded and converted")

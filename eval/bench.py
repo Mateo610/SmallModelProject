@@ -1,7 +1,9 @@
-"""Speed and memory on one machine. Works on Windows and Linux.
+"""Speed and GPU memory for one build. Close everything else on the card first.
 
-    python eval/bench.py --server tools/llama/llama-server.exe --model models/ours/c2.gguf --ctx 8192
+    python eval/bench.py --model models/ours/c2.gguf --ctx 8192
     add --compress-kv for the 32K stretch test
+
+model_gpu_mib is what this build added to the card, so a 24 GB card can show whether it fits in 8 GB.
 """
 import argparse, json, pathlib, statistics, subprocess, sys, threading, time
 import requests
@@ -14,9 +16,10 @@ def gpu_mib():
         return None
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--server", required=True); ap.add_argument("--model", required=True)
+ap.add_argument("--server", default="llama.cpp/build/bin/llama-server"); ap.add_argument("--model", required=True)
 ap.add_argument("--ctx", type=int, default=8192); ap.add_argument("--reps", type=int, default=5)
 ap.add_argument("--gen", type=int, default=512); ap.add_argument("--port", type=int, default=8091)
+ap.add_argument("--limit-mib", type=int, default=7000, help="8 GB card minus about 1 GB for the desktop")
 ap.add_argument("--compress-kv", action="store_true"); ap.add_argument("--machine", default=sys.platform)
 a = ap.parse_args()
 
@@ -61,7 +64,9 @@ finally:
     stop.set(); proc.terminate(); proc.wait(30); log.close()
 if rows:
     med = [statistics.median(c) for c in zip(*rows)]
+    used = peak - before if peak and before is not None else None
+    if before and before > 1500: print(f"WARNING: {before} MiB was already in use. Another job will distort these numbers.")
     res = {"build": name, "machine": a.machine, "ctx": a.ctx, "compressed_kv": a.compress_kv, "full_context_ok": filled,
-           "peak_gpu_mib": peak or None, "gpu_mib_before": before, "prompt_tps": round(med[0], 1), "gen_tps": round(med[1], 1), "first_token_s": round(med[2], 3)}
+           "model_gpu_mib": used, "fits_8gb": None if used is None else used <= a.limit_mib, "peak_gpu_mib": peak or None, "gpu_mib_before": before, "prompt_tps": round(med[0], 1), "gen_tps": round(med[1], 1), "first_token_s": round(med[2], 3)}
     (out / f"{tag}.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
 sys.exit(0 if rows and filled else 1)

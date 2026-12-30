@@ -3,7 +3,7 @@
     python eval/run.py --build official-q4                        # everything
     python eval/run.py --build official-q4 --pilot                # 40 questions per test
     python eval/run.py --build original-again --seed-set 2        # noise check
-    python eval/run.py --build official-q4 --tests gpqa --runs 2,3 --machine win3070ti
+    python eval/run.py --build official-q4 --tests gpqa --runs 2,3
 """
 import argparse, concurrent.futures as cf, hashlib, json, pathlib, random, threading, time
 import requests

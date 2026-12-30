@@ -17,8 +17,8 @@ get bartowski/K2-Horizon-3.7B-GGUF K2-Horizon-3.7B-Q4_K_S.gguf bartowski
 get webmp3/Sakura-K2-Horizon-3.7B-GGUF Sakura-K2-Horizon-3.7B-2.77GiB.gguf sakura
 
 python scripts/manifest.py
-echo; echo "=== GATE 1: IFM's GGUF vs IFM's current weights ==="
-python scripts/same_weights.py "$MODELS/ifm/K2-Horizon-4B-BF16.gguf" "$MODELS/source/k2-main-bf16.gguf"
-echo "=== bartowski's GGUF vs IFM's current weights ==="
-python scripts/same_weights.py "$MODELS/bartowski/K2-Horizon-3.7B-bf16.gguf" "$MODELS/source/k2-main-bf16.gguf"
-echo "Write both answers in the PLAN.md decision log."
+{
+  echo "IFM GGUF vs IFM current weights:       $(python scripts/same_weights.py "$MODELS/ifm/K2-Horizon-4B-BF16.gguf" "$MODELS/source/k2-main-bf16.gguf")"
+  echo "bartowski GGUF vs IFM current weights: $(python scripts/same_weights.py "$MODELS/bartowski/K2-Horizon-3.7B-bf16.gguf" "$MODELS/source/k2-main-bf16.gguf")"
+} | tee results/gate1.txt
+echo "Saved to results/gate1.txt. Commit it, then follow Gate 1 in PLAN.md."

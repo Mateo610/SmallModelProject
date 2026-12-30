@@ -1,0 +1,54 @@
+# Questions and Concerns
+
+**How this works:** each question has a default. If nobody has answered by the time the task in "Needed by" starts, use the default and log it. Questions marked 🛑 have no safe default, so wait for a person.
+
+## Open questions
+
+| # | Question | Who | Needed by | Default |
+|---|---|---|---|---|
+| **Q1** | 🛑 How does P log in to Pablo, and can he use it whenever he wants? | M | T01, if P runs it | None. M sets up access. |
+| **Q2** | 🛑 Does P agree with the win rules in `PLAN.md` section 2, including swapping BBH for MBPP? | P | Gate 2 | None. Both must agree. |
+| **Q3** | Whose Hugging Face login goes on Pablo? | Both | T02 | Whoever runs T02, in their own user account |
+| **Q4** | What else uses the 3090, and who can stop it? | M | T03 | Don't touch it. Ask M. |
+| **Q5** | Does Docker work on Pablo for whoever runs marking? | M | T08 | Install it, or mark on another machine that has it |
+| **Q6** | If C0 (the standard recipe plus one step) wins, do we ship it? | Both | Gate 4 | Yes, and say plainly that one added step did the work |
+| **Q7** | If the official Q4 and Sakura use older weights, do we still score them? | Both | T14 | Yes, last, and labeled "older weights". First to be cut. |
+| **Q8** | Where do backups of `results/raw/` go? | Both | T14 | The Windows PC, every morning |
+| **Q9** | What's the released model called? | Both | T19 | `K2-Horizon-3.7B-Q4-Rebuilt-GGUF` |
+| **Q10** | 🛑 Whose Hugging Face account hosts it, and how are we both credited? | Both | T19 | None |
+
+## Concerns
+
+| # | Concern | Why it matters | How we'll know | Plan |
+|---|---|---|---|---|
+| **C1** | Long answers get cut off. We stop at 16,384 tokens, and IFM recommends at least 32,768. | Cut-off answers count as wrong, and a 4-bit build may ramble more | Cut-off rate in T08 | Raise it to 24,576 at Gate 2. After that it's locked. |
+| **C2** | The gap is smaller in our tests than in IFM's | There'd be less to win back | Gate 3 | Lead with drift, size and speed |
+| **C3** | C0 does as well as our custom builds | Our recipe adds nothing | T12 | Report it. It's useful and easy to copy. |
+| **C4** | Lower drift doesn't mean better scores | We pick by drift but claim scores | T16 | Report both, even if they disagree |
+| **C5** | We tie with bartowski or Sakura | A 1-point lead is too small for our tests to show | `score.py` says Tie | Say "matches". Never say "beats". |
+| **C6** | The two machines score differently | Mixing them would blur the results | T15 | No overflow unless they're within 2 points |
+| **C7** | Raw answers are lost | They take days to remake and aren't in Git | | Daily copy, Q8 |
+| **C8** | Pablo loses its connection or restarts | A night of scoring stops | `status.py` counts | `tmux`, then rerun the same command |
+| **C9** | Someone publishes the same thing first | Less attention | Check Hugging Face at Gates 1, 4 and 5 | Publish anyway. Credit them and compare. |
+| **C10** | GPQA questions leak into this public repo | Breaks the dataset's terms | Check before every push | `.gitignore` covers the folders. Never paste questions into notes. |
+| **C11** | A person or Claude changes the prompts halfway through | Scores stop being comparable | `score.py` refuses to mix them | Locked at Gate 2 |
+
+## Not proven yet
+
+These work on a tiny stand-in model or fake answers only. Tick them off the first time they work for real.
+
+- [ ] `setup_pablo.sh` builds with CUDA (T01)
+- [ ] `download.sh` file names and conversion (T03)
+- [ ] `setup_windows.ps1` (T04)
+- [ ] K2's thinking is kept apart from its answers (T05). llama.cpp has code for it, but we haven't seen it run.
+- [ ] 8 questions at once fit on the 3090 with the full-size model (T05). By our math it uses about 22 of 24 GB.
+- [ ] The three test downloads (T06)
+- [ ] Marking code answers in Docker (T08)
+- [ ] The damage test inside the matrix step finishes in reasonable time (T11)
+
+## Answered
+
+| # | Answer | Who | Date |
+|---|---|---|---|
+| | Pool the two cards, or run side by side? **Side by side.** Everything fits on the 3090. | Proposed | Dec 29 |
+| | Pull requests or push to `main`? **Push to `main`.** | M | Dec 29 |

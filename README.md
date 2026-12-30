@@ -9,6 +9,8 @@ Building a better 4-bit version of [K2-Horizon-3.7B](https://huggingface.co/IFM/
 |---|---|
 | **Status** | Phase 1: setup |
 | **Plan** | [PLAN.md](PLAN.md) |
+| **Next task** | [TASKS.md](TASKS.md) |
+| **Using Claude?** | Open this folder and say "pick up where we left off" |
 | **Results** | Coming soon |
 
 ## Start here

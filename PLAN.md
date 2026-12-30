@@ -5,8 +5,8 @@
 
 | | |
 |---|---|
-| **Day 1** | Wed, Dec 30, 2026 |
-| **Publish** | Tue, Jan 12, 2027 |
+| **Day 1** | The day T01 runs on Pablo: ______ |
+| **Publish** | Day 14 (Jan 12, 2027 if we start Dec 30) |
 | **Now** | Phase 1: setup |
 | **Next gate** | Gate 1: which weights do we build from? |
 
@@ -14,16 +14,18 @@
 
 ---
 
-## Tonight
+## How to use this plan
 
-| | Matt (Pablo) | Partner (Windows) |
-|---|---|---|
-| 1 | `scripts/setup_pablo.sh` | Clone the repo, run `scripts\setup_windows.ps1` |
-| 2 | Accept the [GPQA terms](https://huggingface.co/datasets/Idavidrein/gpqa), then `hf auth login` | Run the `bench.py` command the script prints |
-| 3 | `scripts/download.sh` and leave it running (about 45 GB) | Post the speed and memory numbers |
-| 4 | In the morning, log both Gate 1 answers in the decision log | Read sections 2 and 3, and object now if you disagree |
+This file holds the goal, the rules and the gates. The day-to-day work lives in:
 
-Pablo needs about 100 GB free. Stop any other models using the 3090 before building or scoring.
+| File | For |
+|---|---|
+| [TASKS.md](TASKS.md) | What to do next, command by command |
+| [QUESTIONS.md](QUESTIONS.md) | Open questions, concerns, and what isn't proven yet |
+| [HANDOFF.md](HANDOFF.md) | What happened last session |
+| [CLAUDE.md](CLAUDE.md) | How a Claude session picks up the work |
+
+Pablo needs about 100 GB free. Stop other models on the 3090 before building or scoring.
 
 ---
 
@@ -61,7 +63,7 @@ Copy finished files from `results\raw\` to the same folder on Pablo. They stay o
 
 ## 2. What counts as a win
 
-Locked on Jan 1. No changes after we see scores.
+Locked at Gate 2, before any full scoring run. No changes after we see scores.
 
 | # | Check | Pass | Type |
 |---|---|---|---|
@@ -117,19 +119,21 @@ Beating the official file on drift is easy, since a smaller stock file already d
 
 ## 4. Schedule
 
-| Dates | Phase | Pablo | Windows PC | Ends with |
+| Days | Phase | Pablo | Windows PC | Ends with |
 |---|---|---|---|---|
-| Dec 30–31 | 1. Setup | Download, convert, compare weights | Setup, first speed test | **Gate 1** |
-| Dec 31–Jan 1 | 2. Pilot | 40 questions per test | Check answers by hand | **Gate 2** |
-| Jan 2–6 | 3. Build | Days: build and measure drift | Speed-test each candidate | **Gate 4** |
-| Jan 2–6 | 4. Baselines | Nights: score existing builds | Overflow scoring | **Gate 3** |
-| Jan 7–9 | 5. Final scoring | Score our build and C0 | Overflow scoring | Results table |
-| Jan 10 | 6. 8 GB test | Idle | Full speed and memory test | Speed table |
-| Jan 11–12 | 7. Publish | Upload | Clean install test | **Gate 5** |
+| 1–2 | 1. Setup | Download, convert, compare weights | Setup, first speed test | **Gate 1** |
+| 2–3 | 2. Pilot | 40 questions per test | Check answers by hand | **Gate 2** |
+| 4–8 | 3. Build | Daytime: build and measure drift | Speed-test each candidate | **Gate 4** |
+| 4–8 | 4. Baselines | Nights: score existing builds | Overflow scoring | **Gate 3** |
+| 9–11 | 5. Final scoring | Score our build and C0 | Overflow scoring | Results table |
+| 12 | 6. 8 GB test | Idle | Full speed and memory test | Speed table |
+| 13–14 | 7. Publish | Upload | Clean install test | **Gate 5** |
+
+If we lose a day, everything slides by a day. The order doesn't change.
 
 ---
 
-## 5. Phase 1: Setup (Dec 30–31)
+## 5. Phase 1: Setup (Days 1–2)
 
 - [ ] **M** `scripts/setup_pablo.sh`
 - [ ] **M** `scripts/download.sh`
@@ -144,16 +148,16 @@ IFM retrained this model to stop runaway answers and made that the main version 
 
 | IFM's GGUF vs. current weights | Do this |
 |---|---|
-| **DIFFERENT** (expected) | Keep `SOURCE` in `config.env` as it is. Our own `plain-q4` is the baseline. Show the official Q4 and Sakura as "older weights". |
-| **SAME** | Nothing changes, and the official Q4 and Sakura become direct comparisons. |
+| **DIFFERENT TRAINING** (expected) | Keep `SOURCE` in `config.env` as it is. Our own `plain-q4` is the baseline. Show the official Q4 and Sakura as "older weights". |
+| **SAME WEIGHTS** | Nothing changes, and the official Q4 and Sakura become direct comparisons. |
 
-If bartowski's file says SAME, his builds are direct competitors. **Measure drift only for builds that match our source weights.**
+If bartowski's file says SAME WEIGHTS, his builds are direct competitors. **Measure drift only for builds that match our source weights.**
 
 - [ ] Gate 1 passed. IFM: ______ bartowski: ______
 
 ---
 
-## 6. Phase 2: Pilot (Dec 31–Jan 1)
+## 6. Phase 2: Pilot (Days 2–3)
 
 | Test | Questions | Runs | Measures |
 |---|---|---|---|
@@ -167,10 +171,7 @@ We use our own small runner instead of `lm-eval`. Its default limits cut this mo
 - [ ] **M** Pilot the original and the official Q4:
 
 ```bash
-scripts/serve.sh models/source/k2-main-bf16.gguf              # window 1
-python eval/run.py --build original --pilot                   # window 2
-# restart the server with models/ifm/K2-Horizon-4B-Q4_K_M.gguf
-python eval/run.py --build official-q4 --pilot
+PILOT=1 scripts/score_build.sh original=models/source/k2-main-bf16.gguf official-q4=models/ifm/K2-Horizon-4B-Q4_K_M.gguf
 ```
 
 - [ ] **M** Mark it (MBPP runs model-written code, so it runs in a Docker container with no network):
@@ -198,7 +199,7 @@ python eval/health.py --pilot
 
 ---
 
-## 7. Phase 3: Build (Jan 2–6, daytime)
+## 7. Phase 3: Build (Days 4–8, daytime)
 
 - [ ] **M** Make the calibration text from the original model's own answers:
 
@@ -224,11 +225,13 @@ It uses GSM8K, HumanEval and Dolly prompts, and drops any that overlap with our 
 - [ ] **M** Measure drift (needs about 13 GB of disk):
 
 ```bash
-scripts/drift.sh models/ours/plain-q4.gguf models/ours/c[0-3].gguf models/bartowski/K2-Horizon-3.7B-IQ4_XS.gguf models/bartowski/K2-Horizon-3.7B-Q4_K_S.gguf
+scripts/drift.sh models/ours/plain-q4.gguf models/ours/c[0-3].gguf
+# bartowski's builds too, but only if Gate 1 says his weights match ours
+scripts/drift.sh models/bartowski/K2-Horizon-3.7B-IQ4_XS.gguf models/bartowski/K2-Horizon-3.7B-Q4_K_S.gguf
 ```
 
 - [ ] **P** Speed-test each candidate on the 3070 Ti
-- [ ] Optional: one more round of recipes, before Jan 6 only
+- [ ] Optional: one more round of recipes, before Day 8 only
 
 ### Gate 4: pick one
 
@@ -240,15 +243,15 @@ scripts/drift.sh models/ours/plain-q4.gguf models/ours/c[0-3].gguf models/bartow
 
 ---
 
-## 8. Phase 4: Baselines (Jan 2–6, overnight)
+## 8. Phase 4: Baselines (Days 4–8, overnight)
 
-Start the server with the model, then run `python eval/run.py --build NAME`. It's safe to stop and restart.
+`scripts/score_build.sh` runs the whole list unattended (T14 in `TASKS.md`). It's safe to stop and restart.
 
 | Order | Build name | Model | Why | Done |
 |---|---|---|---|---|
 | 1 | `original` | Our source file | The ceiling | [ ] |
 | 2 | `plain-q4` | `models/ours/plain-q4.gguf` | The baseline | [ ] |
-| 3 | `original-again` | Same as 1, add `--seed-set 2` | Our noise level | [ ] |
+| 3 | `original-again` | Same as 1, with different random seeds | Our noise level | [ ] |
 | 4 | `bartowski` | IQ4_XS or Q4_K_S, whichever drifts less | Best community build | [ ] |
 | 5 | `official-q4` | IFM's Q4_K_M | What people download today | [ ] |
 | 6 | `sakura` | Sakura 2.77 GiB | Closest rival | [ ] |
@@ -272,7 +275,7 @@ python eval/score.py --baseline original     # original-again row = noise
 
 ---
 
-## 9. Phase 5: Final scoring (Jan 7–9)
+## 9. Phase 5: Final scoring (Days 9–11)
 
 - [ ] **M** Score the winner as `ours`
 - [ ] **M** Score `c0`, unless it won
@@ -301,7 +304,7 @@ python eval/score.py --baseline original     # original-again row = noise
 
 ---
 
-## 10. Phase 6: 8 GB test (Jan 10)
+## 10. Phase 6: 8 GB test (Day 12)
 
 - [ ] **P** Close games and browsers, then run each line for `plain-q4` and our build:
 
@@ -324,7 +327,7 @@ $s = (Get-ChildItem tools\llama -Recurse -Filter llama-server.exe)[0].FullName
 
 ---
 
-## 11. Phase 7: Publish (Jan 11–12)
+## 11. Phase 7: Publish (Days 13–14)
 
 - [ ] **M** Hugging Face: model, exact size, results table, one tested command, Apache 2.0 credit to IFM
 - [ ] **P** GitHub: README results, `results/scores/`, `manifest.csv`, drift table, build logs
@@ -360,13 +363,13 @@ $s = (Get-ChildItem tools\llama -Recurse -Filter llama-server.exe)[0].FullName
 | Tie with bartowski or Sakura | High | Lead with the plain Q4 comparison |
 | C0 matches our custom builds | Medium | Report it as the finding |
 | Scoring runs long | Medium | Overflow to the 3070 Ti, then the cut list |
-| Someone posts task scores first | Low to medium | Check Hugging Face Dec 30, Jan 6 and Jan 11 |
+| Someone posts task scores first | Low to medium | Check Hugging Face at Gates 1, 4 and 5 |
 
 ## 13. Rules
 
 1. Same prompts, settings and llama.cpp version for every build.
 2. Test questions never touch calibration or picking a build.
-3. Work on branches. `main` always runs.
+3. Push straight to `main`. Pull first, and run `python tests/test_marking.py` before you push.
 4. Changing section 2 needs both of us.
 5. Log every decision below on the day it's made.
 
@@ -377,6 +380,7 @@ $s = (Get-ChildItem tools\llama -Recurse -Filter llama-server.exe)[0].FullName
 | Dec 29 | Option B: quantize K2-Horizon-3.7B | Known gap to close | Both |
 | Dec 29 | Tandem, not pooled | Everything fits on Pablo | Proposed |
 | Dec 29 | MBPP replaces BBH | BBH scores look unreliable | Proposed |
+| Dec 29 | Push to `main`, no pull requests | Two people, faster | M |
 | | Gate 1 result: | | |
 
 ## 15. Files
@@ -388,7 +392,8 @@ $s = (Get-ChildItem tools\llama -Recurse -Filter llama-server.exe)[0].FullName
 | `scripts/download.sh` | Models + Gate 1 check |
 | `scripts/build_candidates.sh` | Matrix, plain Q4, C0–C3 |
 | `scripts/drift.sh` | Drift table |
-| `scripts/serve.sh` | Scoring server |
+| `scripts/serve.sh`, `score_build.sh` | Scoring server, unattended scoring |
+| `scripts/status.py`, `eval/smoke.py` | Where we are, is the server giving usable answers |
 | `calib/make_text.py` | Calibration and held-out text |
 | `eval/get_data.py`, `run.py`, `mark.py`, `mark_mbpp.sh` | Get, ask and mark the tests |
 | `eval/health.py`, `score.py` | Gate 2 check, final table |

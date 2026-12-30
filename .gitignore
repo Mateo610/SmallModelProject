@@ -10,6 +10,7 @@ llama.cpp/
 eval/data/
 results/raw/
 results/pilot/
+results/logs/
 calib/*.txt
 .venv/
 __pycache__/

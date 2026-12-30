@@ -18,6 +18,7 @@ def main():
     ap.add_argument("--tests", default="gpqa,mbpp,ifeval")
     ap.add_argument("--runs", help="e.g. 1 or 2,3 (default: all runs planned for each test)")
     ap.add_argument("--pilot", action="store_true", help="40 random questions per test, saved separately")
+    ap.add_argument("--deep", action="store_true", help="extra runs, for proving small differences (the Sakura matchup)")
     ap.add_argument("--machine", default="pablo")
     ap.add_argument("--seed-set", type=int, default=1, help="use 2 for original-again, so it measures real noise")
     ap.add_argument("--url", default="http://127.0.0.1:8080")
@@ -69,7 +70,7 @@ def main():
         rows = [json.loads(l) for l in (HERE / f"data/{test}.jsonl").open(encoding="utf-8")]
         if a.pilot:
             rows = random.Random(0).sample(rows, min(40, len(rows)))
-        runs = [int(x) for x in a.runs.split(",")] if a.runs else ([1] if a.pilot else range(1, TESTS[test]["runs"] + 1))
+        runs = [int(x) for x in a.runs.split(",")] if a.runs else ([1] if a.pilot else range(1, TESTS[test]["deep" if a.deep else "runs"] + 1))
         for run in runs:
             path = folder / f"{test}_run{run}.jsonl"
             done = set()

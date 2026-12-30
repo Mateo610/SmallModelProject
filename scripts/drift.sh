@@ -3,16 +3,16 @@
 # Only compare builds made from the same weights as SOURCE.
 set -euo pipefail
 cd "$(dirname "$0")/.."; source config.env
-BIN=${LLAMA_BIN:-llama.cpp/build/bin}; mkdir -p results/drift
+BIN=${LLAMA_BIN:-llama.cpp/build/bin}; mkdir -p "$DRIFT_DIR"
 for text in reasoning code instructions; do
-  base=results/drift/base_$text.kld
+  base=$DRIFT_DIR/base_$text.kld
   if [ ! -f "$base" ]; then
     "$BIN/llama-perplexity" -m "$SOURCE" -f calib/heldout_$text.txt -c 512 --chunks "$DRIFT_CHUNKS" \
-      --kl-divergence-base "$base.tmp" -ngl 99 > results/drift/base_$text.log 2>&1 || { tail -3 results/drift/base_$text.log; exit 1; }
+      --kl-divergence-base "$base.tmp" -ngl 99 > "$DRIFT_DIR/base_$text.log" 2>&1 || { tail -3 "$DRIFT_DIR/base_$text.log"; exit 1; }
     mv "$base.tmp" "$base"
   fi
   for m in "$@"; do
-    log=results/drift/$(basename "$m" .gguf)__$text.log
+    log=$DRIFT_DIR/$(basename "$m" .gguf)__$text.log
     "$BIN/llama-perplexity" -m "$m" --kl-divergence-base "$base" --kl-divergence -c 512 -ngl 99 > "$log" 2>&1 || { tail -3 "$log"; exit 1; }
   done
 done

@@ -1,7 +1,7 @@
-"""Turn results/drift/*.log into a Markdown table, best first."""
-import pathlib, re
+"""Turn the drift logs into a Markdown table, best first."""
+import os, pathlib, re
 
-D = pathlib.Path(__file__).resolve().parent.parent / "results/drift"
+D = pathlib.Path(__file__).resolve().parent.parent / os.environ.get("DRIFT_DIR", "results/drift")
 TEXTS = ["reasoning", "code", "instructions"]
 rows = {}
 for log in D.glob("*__*.log"):

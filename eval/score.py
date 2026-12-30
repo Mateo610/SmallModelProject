@@ -1,6 +1,7 @@
 """Final table: scores, paired 95% intervals and share of the gap recovered.
 
     python eval/score.py                                  # against plain-q4
+    python eval/score.py --baseline sakura                # the matchup
     python eval/score.py --baseline original              # original vs original-again = our noise level
 """
 import argparse, json, pathlib
@@ -52,14 +53,14 @@ def main():
     builds = load(a.folder)
     if a.baseline not in builds:
         raise SystemExit(f"No scores for '{a.baseline}'. Found: {', '.join(builds) or 'nothing'}")
-    base = builds[a.baseline]; most = {t: max(len(b[t]) for b in builds.values()) for t in TESTS}
-    gap = compare(builds[a.original], base) if a.original in builds and a.original != a.baseline else None
+    base = builds[a.baseline]
+    gap = compare(builds[a.original], base) if a.original in builds and a.baseline == "plain-q4" else None
     real_gap = gap and gap[1] > 0
     print(f"| Build | GPQA | MBPP | IFEval | **Mean** | vs. {a.baseline} (95% interval) | Verdict | Gap recovered |\n|---|---|---|---|---|---|---|---|")
     notes = []
     for name, b in sorted(builds.items(), key=lambda kv: -(mean(kv[1]) or -1)):
         cells = [f"{100 * np.mean(list(b[t].values())):.1f}" if b[t] else "-" for t in TESTS]
-        notes += [f"{name}: {len(b[t])} of {most[t]} {t} answers" for t in TESTS if len(b[t]) < most[t]]
+        notes += [f"{name}: {len(b[t])} {t} answers, {a.baseline} has {len(base[t])}" for t in TESTS if len(b[t]) < len(base[t])]
         m, c = mean(b), compare(b, base) if name != a.baseline else None
         vs = f"{c[0]:+.1f} ({c[1]:+.1f} to {c[2]:+.1f})" if c else "-"
         verdict = "-" if not c else "Better" if c[1] > 0 else "Worse" if c[2] < 0 else "Tie"

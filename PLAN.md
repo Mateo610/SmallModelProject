@@ -1,6 +1,6 @@
 # K2-Horizon-3.7B: Build Plan
 
-**Goal:** a 4-bit K2-Horizon-3.7B that is no bigger than the official one, scores better, and runs on an 8 GB card.
+**Goal:** a 4-bit K2-Horizon-3.7B that is no bigger than the official one, scores better, holds its own against Sakura, and runs on an 8 GB card.
 **We ship:** one Hugging Face model, this repo, one LinkedIn post.
 
 | | |
@@ -72,12 +72,14 @@ Locked at Gate 2, before any full scoring run. No changes after we see scores.
 | 3 | No big regression | IFEval no more than 2 points below plain Q4 | Must |
 | 4 | Runs on 8 GB | Full 8K context on the 3070 Ti with no memory errors | Must |
 | 5 | Half the gap recovered | `(ours − Q4) / (original − Q4) ≥ 50%` | Target |
-| 6 | Least drift | Lower than any other build of the same weights and size | Target |
+| 6 | **Match Sakura** | Same weights, no bigger than Sakura's file: our drift is no more than 10% above Sakura's. Lower is a bonus. | Main target |
 | 7 | Speed | At least 90% of plain Q4 on the 3070 Ti | Target |
-| 8 | Against other people's builds | Report win, tie or loss | Report only |
+| 8 | Test scores against other people's builds | Report win, tie or loss | Report only |
 
 **Drift** = how far a build's predictions move from the original (mean KL divergence). Lower is better.
 **Plain Q4** = IFM's 4-bit recipe, applied to the weights we build from. If Gate 1 says "same", it's the same recipe as the official file.
+
+**Why the Sakura matchup is separate:** Sakura was made from IFM's GGUF, which is probably the older model. `scripts/vs_sakura.sh` runs our method on those same weights at Sakura's file size, so only the method differs. Our entry, `sakura-size`, was chosen before seeing results. Our main release still uses the newest weights.
 
 **If we miss, we publish anyway.** Real task scores for these builds are useful either way.
 
@@ -86,7 +88,7 @@ Locked at Gate 2, before any full scoring run. No changes after we see scores.
 | Spec | Now | Why |
 |---|---|---|
 | GPQA + BBH + IFEval | GPQA + **MBPP** + IFEval | On the spec's mix, official Q5_K_M (62.2) beats the original (61.3). On ours the original leads at 78.8. |
-| Must clearly beat the best existing build | Must clearly beat plain Q4 | In our simulation, a real 1-point lead over Sakura shows up clearly only about 14% of the time. |
+| Must clearly beat the best existing build | Must clearly beat plain Q4, and match Sakura on drift | Drift can show small differences. Test scores can't: a real 1-point lead over Sakura shows up clearly only about 14% of the time. |
 | 4K context, 8K stretch | 8K, 32K stretch | IFM recommends at least 32,768 output tokens. |
 | Hand-made recipes | 2 automatic + 1 hand-made | llama.cpp can now pick each layer's precision to hit a size. |
 
@@ -338,6 +340,8 @@ $s = (Get-ChildItem tools\llama -Recurse -Filter llama-server.exe)[0].FullName
 |---|---|
 | Checks 1–4 pass | "Same size as standard 4-bit, better scores, runs on 8 GB" |
 | Check 5 too | "Recovers X% of the quality lost at 4-bit" |
+| Check 6 passes | "Matches Sakura, the best small build we found, at the same size" |
+| Our drift is clearly lower than Sakura's | "Closer to the original than Sakura at the same size" |
 | C0 is as good as ours | "Most of the gain comes from one added step" |
 | Check 2 fails | "We tested N builds. Here's what 4-bit really costs." |
 
@@ -352,6 +356,21 @@ $s = (Get-ChildItem tools\llama -Recurse -Filter llama-server.exe)[0].FullName
 - [ ] No GPQA questions or answers anywhere public
 - [ ] Clean install works
 - [ ] We both approve
+
+---
+
+### What makes this a strong project to show
+
+| What people will look for | Where it lives |
+|---|---|
+| A real problem with a number on it | README, first table |
+| A fair test, with the rules set before the results | Section 2 and the decision log |
+| Results next to the best existing work | The Sakura matchup |
+| Anyone can repeat it | Scripts, pinned versions, `manifest.csv` |
+| Honest limits | Ties and losses stay in the table |
+| Who did what | The decision log and Git history. Commit under your own name. |
+
+Each of us should own at least one part we can explain in an interview without notes. Suggested: M owns building and drift, P owns testing and the 8 GB results.
 
 ---
 
@@ -381,6 +400,7 @@ $s = (Get-ChildItem tools\llama -Recurse -Filter llama-server.exe)[0].FullName
 | Dec 29 | Tandem, not pooled | Everything fits on Pablo | Proposed |
 | Dec 29 | MBPP replaces BBH | BBH scores look unreliable | Proposed |
 | Dec 29 | Push to `main`, no pull requests | Two people, faster | M |
+| Dec 30 | Matching Sakura at the same size counts as a win | Strong, realistic goal | Both |
 | | Gate 1 result: | | |
 
 ## 15. Files
@@ -392,6 +412,7 @@ $s = (Get-ChildItem tools\llama -Recurse -Filter llama-server.exe)[0].FullName
 | `scripts/download.sh` | Models + Gate 1 check |
 | `scripts/build_candidates.sh` | Matrix, plain Q4, C0–C3 |
 | `scripts/drift.sh` | Drift table |
+| `scripts/vs_sakura.sh` | Same weights, same size, us against Sakura |
 | `scripts/serve.sh`, `score_build.sh` | Scoring server, unattended scoring |
 | `scripts/status.py`, `eval/smoke.py` | Where we are, is the server giving usable answers |
 | `calib/make_text.py` | Calibration and held-out text |

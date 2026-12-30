@@ -6,8 +6,7 @@
 
 | # | Question | Who | Needed by | Default |
 |---|---|---|---|---|
-| **Q1** | 🛑 How does P log in to Pablo, and can he use it whenever he wants? | M | T01, if P runs it | None. M sets up access. |
-| **Q2** | 🛑 Does P agree with the win rules in `PLAN.md` section 2, including swapping BBH for MBPP? | P | Gate 2 | None. Both must agree. |
+| **Q2** | 🛑 Final yes from both on the numbers in `PLAN.md` section 2: MBPP instead of BBH, and "match Sakura" meaning within 10% on drift | Both | Gate 2 | None. The goal is agreed. The exact numbers still need a yes. |
 | **Q3** | Whose Hugging Face login goes on Pablo? | Both | T02 | Whoever runs T02, in their own user account |
 | **Q4** | What else uses the 3090, and who can stop it? | M | T03 | Don't touch it. Ask M. |
 | **Q5** | Does Docker work on Pablo for whoever runs marking? | M | T08 | Install it, or mark on another machine that has it |
@@ -15,7 +14,7 @@
 | **Q7** | If the official Q4 and Sakura use older weights, do we still score them? | Both | T14 | Yes, last, and labeled "older weights". First to be cut. |
 | **Q8** | Where do backups of `results/raw/` go? | Both | T14 | The Windows PC, every morning |
 | **Q9** | What's the released model called? | Both | T19 | `K2-Horizon-3.7B-Q4-Rebuilt-GGUF` |
-| **Q10** | 🛑 Whose Hugging Face account hosts it, and how are we both credited? | Both | T19 | None |
+| **Q10** | 🛑 Whose Hugging Face account hosts it, and how are we both credited? M will settle this near the end. | M | T19 | None |
 
 ## Concerns
 
@@ -25,7 +24,8 @@
 | **C2** | The gap is smaller in our tests than in IFM's | There'd be less to win back | Gate 3 | Lead with drift, size and speed |
 | **C3** | C0 does as well as our custom builds | Our recipe adds nothing | T12 | Report it. It's useful and easy to copy. |
 | **C4** | Lower drift doesn't mean better scores | We pick by drift but claim scores | T16 | Report both, even if they disagree |
-| **C5** | We tie with bartowski or Sakura | A 1-point lead is too small for our tests to show | `score.py` says Tie | Say "matches". Never say "beats". |
+| **C5** | We tie with Sakura or bartowski on test scores | A 1-point lead is too small for our tests to show | `score.py` says Tie | Say "matches". Only drift can support "closer to the original". |
+| **C12** | Sakura's author used much the same idea: measure each part, then spend the bytes where they matter | We may only match it | T12b | Matching is a win. Our extra is real test scores and a recipe anyone can run. |
 | **C6** | The two machines score differently | Mixing them would blur the results | T15 | No overflow unless they're within 2 points |
 | **C7** | Raw answers are lost | They take days to remake and aren't in Git | | Daily copy, Q8 |
 | **C8** | Pablo loses its connection or restarts | A night of scoring stops | `status.py` counts | `tmux`, then rerun the same command |
@@ -52,3 +52,5 @@ These work on a tiny stand-in model or fake answers only. Tick them off the firs
 |---|---|---|---|
 | | Pool the two cards, or run side by side? **Side by side.** Everything fits on the 3090. | Proposed | Dec 29 |
 | | Pull requests or push to `main`? **Push to `main`.** | M | Dec 29 |
+| | How does P log in to Pablo? **He has his own account and can run commands.** | M | Dec 30 |
+| | How do we treat Sakura? **Getting close to it at the same size is a win.** | Both | Dec 30 |

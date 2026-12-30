@@ -10,7 +10,7 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 
 | | Task | Where | Needs | Hands-on | Runs for |
 |---|---|---|---|---|---|
-| [ ] | **T01** Set up Pablo | 🐧 | Q1 | 15 min | 30 min |
+| [ ] | **T01** Set up Pablo | 🐧 | | 15 min | 30 min |
 | [ ] | **T02** Get GPQA access | 💻 | | 5 min | |
 | [ ] | **T03** Download models, run Gate 1 check | 🐧 | T01, T02 | 5 min | 1–4 hr |
 | [ ] | **T04** Set up Windows PC | 🪟 | | 15 min | 30 min |
@@ -24,6 +24,7 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 | [ ] | **T10** Make calibration text | 🐧 | T06, Gate 1 | 5 min | 1 hr |
 | [ ] | **T11** Build the candidates | 🐧 | T10 | 5 min | 1–3 hr |
 | [ ] | **T12** Measure drift | 🐧 | T11 | 5 min | 1 hr |
+| [ ] | **T12b** Sakura matchup | 🐧 | T03, T10 | 5 min | 2–4 hr |
 | [ ] | **T13** Speed-test candidates | 🪟 | T04, T11 | 20 min | 30 min |
 | | 🚦 **Gate 4:** pick our build | 💻 | T12, T13 | 15 min | |
 | [ ] | **T14** Score the baselines | 🐧 | Gate 2, T11 | 5 min | 2–3 nights |
@@ -120,7 +121,7 @@ Repeat with `models/ifm/K2-Horizon-4B-Q4_K_M.gguf`.
 | `results/gate1.txt`, IFM line | Do this |
 |---|---|
 | `DIFFERENT TRAINING` (expected) | Leave `SOURCE` alone. Show the official Q4 and Sakura as "older weights". |
-| `SAME WEIGHTS` | Leave `SOURCE` alone. The official Q4 and Sakura are direct rivals, so add them to T12. |
+| `SAME WEIGHTS` | Leave `SOURCE` alone. The official Q4 and Sakura are direct rivals, so add them to T12. T12b still runs. |
 | `DIFFERENT LAYOUT` | We can't tell yet. Compare the tensor names and formats before deciding. |
 
 Bartowski's line decides whether his builds go in T12: only if it says `SAME WEIGHTS`.
@@ -192,6 +193,24 @@ scripts/drift.sh models/bartowski/K2-Horizon-3.7B-IQ4_XS.gguf models/bartowski/K
 ```
 **Done when:** `results/drift/table.md` lists every build. Commit it.
 **Sanity check:** `plain-q4` should be the worst or close to it. If a custom build is far worse, something broke in T11.
+
+### T12b Sakura matchup 🐧
+```bash
+scripts/vs_sakura.sh
+```
+Builds our version from the same weights as Sakura, no bigger than Sakura's file, then measures both.
+
+**Done when:** `results/drift_sakura/table.md` lists Sakura, `sakura-size` and `sakura-size-est`. Commit it.
+
+| `sakura-size` drift compared with Sakura's | Result |
+|---|---|
+| Lower by more than both ± values added together | Beat it. Bonus. |
+| No more than 10% higher | Matched it. **That's our win.** |
+| More than 10% higher | Missed. Report it, then use the one extra recipe round to improve. |
+
+`sakura-size` is our entry. Don't switch to `sakura-size-est` because it scored better. Report both.
+
+**Optional, only if Pablo has spare time:** `DEEP=1 scripts/score_build.sh sakura=... sakura-size=...` runs 4,113 questions per build instead of 1,635. In our simulation, that raises the chance of proving a real 2-point lead from about 43% to 76%.
 
 ### T13 Speed-test the candidates 🪟
 Copy the builds from Pablo into `models\ours\`, then run `eval\bench.py` on each one at `--ctx 8192`.

@@ -12,6 +12,16 @@ Newest entry on top. Keep each one short: someone should be able to pick up from
 **Waiting on:** question number or person
 -->
 
+## Dec 30, 2026, second planning session, no hardware
+
+**Did:** Added the Sakura matchup (`scripts/vs_sakura.sh`, task T12b) and an optional `DEEP=1` mode for extra scoring runs. Tested on a stand-in model only.
+
+**Decided:** Matching Sakura's drift at the same size, from the same weights, counts as a win. Beating it is a bonus. P has his own account on Pablo.
+
+**Next:** T01 on Pablo and T04 on the Windows PC. Nothing is blocking either one.
+
+**Waiting on:** Q2, a final yes from both on the numbers in `PLAN.md` section 2, before Gate 2.
+
 ## Dec 30, 2026, planning session, no hardware
 
 **Did:** Added `CLAUDE.md`, `TASKS.md`, `QUESTIONS.md` and this file. Added unattended scoring (`scripts/score_build.sh`), a smoke test (`eval/smoke.py`) and a progress check (`scripts/status.py`). `same_weights.py` can now tell retrained weights from a different file layout.

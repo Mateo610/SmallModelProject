@@ -2,11 +2,12 @@
 # Pablo: score one or more builds unattended. Starts the server, asks every question, stops it, moves on.
 #   scripts/score_build.sh original=models/source/k2-main-bf16.gguf plain-q4=models/ours/plain-q4.gguf
 #   PILOT=1 scripts/score_build.sh original=models/source/k2-main-bf16.gguf
+#   DEEP=1 scripts/score_build.sh ...      extra runs, only for the Sakura matchup
 # Safe to stop and rerun: finished answers are kept. A build called original-again gets its own random seeds.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 PORT=${PORT:-8080}; URL=http://127.0.0.1:$PORT; mkdir -p results/logs; failed=()
-[ $# -gt 0 ] || { sed -n 2,5p "$0"; exit 1; }
+[ $# -gt 0 ] || { sed -n 2,6p "$0"; exit 1; }
 for pair in "$@"; do [ -f "${pair#*=}" ] || { echo "Not found: ${pair#*=}"; exit 1; }; done
 curl -sf --noproxy '*' "$URL/health" >/dev/null && { echo "Something is already running on port $PORT. Stop it first."; exit 1; }
 trap '[ -n "${pid:-}" ] && kill "$pid" 2>/dev/null' EXIT
@@ -21,6 +22,7 @@ for pair in "$@"; do
   done
   args=(--build "$name" --url "$URL" --concurrency "${SLOTS:-8}")
   [ -n "${PILOT:-}" ] && args+=(--pilot)
+  [ -n "${DEEP:-}" ] && args+=(--deep)
   [ "$name" = original-again ] && args+=(--seed-set 2)
   if ! curl -sf --noproxy '*' "$URL/health" >/dev/null; then
     echo "Server did not start. Last lines of $log:"; tail -5 "$log"; failed+=("$name")

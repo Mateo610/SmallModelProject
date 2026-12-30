@@ -38,7 +38,7 @@ def ifeval_mark(row, text):
     return bool(process_results(doc, [text])["prompt_level_strict_acc"])
 
 TESTS = {
-    "gpqa": {"prompt": gpqa_prompt, "read": gpqa_read, "runs": 3},
-    "mbpp": {"prompt": mbpp_prompt, "read": mbpp_read, "runs": 1},
-    "ifeval": {"prompt": ifeval_prompt, "read": ifeval_read, "runs": 1},
+    "gpqa": {"prompt": gpqa_prompt, "read": gpqa_read, "runs": 3, "deep": 5},
+    "mbpp": {"prompt": mbpp_prompt, "read": mbpp_read, "runs": 1, "deep": 3},
+    "ifeval": {"prompt": ifeval_prompt, "read": ifeval_read, "runs": 1, "deep": 3},
 }

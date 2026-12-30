@@ -13,5 +13,6 @@ results/pilot/
 results/logs/
 calib/*.txt
 .venv/
+.venv-autoround/
 __pycache__/
 .venv-convert/

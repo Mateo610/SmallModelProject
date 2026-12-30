@@ -19,6 +19,18 @@ Newest entry on top. Keep each one short: someone should be able to pick up from
 **Waiting on:** question number
 -->
 
+## Dec 30, 2026, method review, no hardware
+
+**Did:** Checked the approach against current methods. Biggest gap: we picked bits per layer but never improved the rounding. Added AutoRound (`scripts/autoround_k2.py`) and rebuilt the candidates as a clean comparison, C0 to C4. Added a loop check (T12c), longer text for the drift test and a win check against C0.
+
+**Works:** the full build and Sakura matchup on a tiny K2-style model. Fixed a llama.cpp quirk where the drift tool sometimes exits before writing its result.
+
+**Not run yet:** AutoRound on the real model.
+
+**Next:** T01.
+
+**Waiting on:** nothing.
+
 ## Dec 30, 2026, third planning session, no hardware
 
 **Did:** Moved everything onto Pablo and took the Windows PC out of the workflow. Added shared-folder steps to T01. `eval/bench.py` now measures how much memory a build adds, so the 3090 can show whether it fits in 8 GB.

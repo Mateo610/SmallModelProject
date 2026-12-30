@@ -41,8 +41,8 @@ else:
         c = sum(lines(p) for p in (R / "results/pilot" / b).glob("*.jsonl"))
         step(c >= 120, "T07", f"pilot {b}: {c} of 120 answers")
     step(exists("calib/calib.txt"), "T10", "calibration text")
-    made = [b for b in ("plain-q4", "c0", "c1", "c2", "c3") if exists(f"models/ours/{b}.gguf")]
-    step(len(made) == 5, "T11", "builds: " + (", ".join(made) or "none"))
+    made = [b for b in ("plain-q4", "c0", "c1", "c2", "c3", "c4") if exists(f"models/ours/{b}.gguf")]
+    step(len(made) == 6, "T11", "builds: " + (", ".join(made) or "none"))
     step(exists("results/drift/table.md"), "T12", "drift table")
     for b in BUILDS:
         c = sum(lines(p) for p in (R / "results/raw" / b).glob("*_run*.jsonl"))

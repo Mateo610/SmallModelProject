@@ -22,11 +22,12 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 | [ ] | **T09** Check 30 answers by hand | 💻 | T08 | 45 min | |
 | | 🚦 **Gate 2:** is the test usable? | 💻 | T09 | 15 min | |
 | [ ] | **T10** Make calibration text | 🐧 | T06, Gate 1 | 5 min | 1 hr |
-| [ ] | **T11** Build the candidates | 🐧 | T10 | 5 min | 1–3 hr |
+| [ ] | **T11** Build the candidates | 🐧 | T10 | 5 min | 2–5 hr |
 | [ ] | **T12** Measure drift | 🐧 | T11 | 5 min | 1 hr |
-| [ ] | **T12b** Sakura matchup | 🐧 | T03, T10 | 5 min | 2–4 hr |
+| [ ] | **T12b** Sakura matchup | 🐧 | T11 | 5 min | 2–4 hr |
+| [ ] | **T12c** Loop check | 🐧 | T12 | 10 min | 1–2 hr |
 | [ ] | **T13** Speed-test candidates | 🐧 | T11 | 5 min | 15 min |
-| | 🚦 **Gate 4:** pick our build | 💻 | T12, T13 | 15 min | |
+| | 🚦 **Gate 4:** pick our build | 💻 | T12, T12c, T13 | 15 min | |
 | [ ] | **T14** Score the baselines | 🐧 | Gate 2, T11 | 5 min | 2–3 nights |
 | | 🚦 **Gate 3:** is there a real gap? | 💻 | T14 | 15 min | |
 | [ ] | **T16** Score our build and C0 | 🐧 | Gates 3, 4 | 5 min | 1 night |
@@ -48,7 +49,7 @@ T04 and T15 were dropped with the Windows PC. Gate 4 can come before Gate 3. Bui
 ## Setup
 
 ### T01 Set up Pablo 🐧
-**First, make one shared folder.** This needs `sudo`. Pick a spot on the big drive with 100 GB free.
+**First, make one shared folder.** This needs `sudo`. Pick a spot on the big drive with 150 GB free.
 ```bash
 sudo groupadd -f k2
 sudo usermod -aG k2 FIRST_USERNAME; sudo usermod -aG k2 SECOND_USERNAME     # then both log out and back in
@@ -78,7 +79,7 @@ python tests/test_marking.py
 | Can't push to GitHub | Log in on Pablo with your own GitHub account: `gh auth login`, or a personal access token |
 | Docker warning | Add your user to the `docker` group, then log out and in. Needed by T08. |
 | Build runs out of memory | `cmake --build llama.cpp/build -j 4` with the same targets |
-| Disk warning | Free up space before T03. The project needs about 100 GB. |
+| Disk warning | Free up space before T03. The project needs about 150 GB. |
 
 ### T02 Get GPQA access 💻
 1. Accept the terms at https://huggingface.co/datasets/Idavidrein/gpqa. A person has to do this.
@@ -174,20 +175,27 @@ Pick 10 per test from `results/pilot/original/`, a mix of right and wrong. For e
 scripts/serve.sh models/source/k2-main-bf16.gguf --special    # window 1
 python calib/make_text.py                                     # window 2
 ```
-**Done when:** `calib/calib.txt` exists, and each type reports at least 35 held-out chunks. Stop the server, then commit `calib/prompts.json`.
-**If there are too few chunks:** run it again with `--heldout 45`.
+**Done when:** `calib/calib.txt` exists, and each type reports at least 18,500 held-out tokens. Stop the server, then commit `calib/prompts.json`.
+**If there are too few tokens:** run it again with `--heldout 45`.
 
 ### T11 Build the candidates 🐧
 ```bash
 scripts/build_candidates.sh
 ```
-**Done when:** the last lines list `plain-q4`, `c0`, `c1`, `c2` and `c3`, with none of c0–c3 above `plain-q4` in MiB. Commit `manifest.csv` and `results/build/`.
-**If the matrix step is very slow:** `PROBE_CHUNKS=2 scripts/build_candidates.sh`. Log it as a decision.
-**If c3 is over the limit:** leave it out. Don't bend the size rule.
+**Done when:** the last lines list `plain-q4` and `c0` to `c4`, with none of them above `plain-q4` in MiB. Commit `manifest.csv` and `results/build/`.
+
+| If | Then |
+|---|---|
+| It stops partway | Run it again. Finished builds are kept. |
+| c2 or c3 runs out of GPU memory | `AR_ARGS="--batch-size 2" scripts/build_candidates.sh` |
+| c2 or c3 fails another way | `ONLY="c0 c1 c4" scripts/build_candidates.sh` and carry on. Paste the log into `HANDOFF.md`. |
+| The matrix step is very slow | `PROBE_CHUNKS=2 scripts/build_candidates.sh`. Log it as a decision. |
+
+**Worth one more try if c3 wins:** `rm models/ours/c3.gguf`, then `AR_ARGS="--iters 1000 --nsamples 256" ONLY=c3 scripts/build_candidates.sh`. More steps take longer but may round better. This is our one extra recipe round.
 
 ### T12 Measure drift 🐧
 ```bash
-scripts/drift.sh models/ours/plain-q4.gguf models/ours/c[0-3].gguf
+scripts/drift.sh models/ours/plain-q4.gguf models/ours/c[0-4].gguf
 # add only if Gate 1 said SAME WEIGHTS for bartowski:
 scripts/drift.sh models/bartowski/K2-Horizon-3.7B-IQ4_XS.gguf models/bartowski/K2-Horizon-3.7B-Q4_K_S.gguf
 ```
@@ -198,29 +206,38 @@ scripts/drift.sh models/bartowski/K2-Horizon-3.7B-IQ4_XS.gguf models/bartowski/K
 ```bash
 scripts/vs_sakura.sh
 ```
-Builds our version from the same weights as Sakura, no bigger than Sakura's file, then measures both.
+Rebuilds the weights Sakura started from, checks that they're identical, builds our versions no bigger than Sakura's file, and measures them all.
 
-**Done when:** `results/drift_sakura/table.md` lists Sakura, `sakura-size` and `sakura-size-est`. Commit it.
+**Done when:** `results/drift_sakura/table.md` lists Sakura, `c1`, `c3` and `c4`. Commit it.
 
-| `sakura-size` drift compared with Sakura's | Result |
+| `c3` drift compared with Sakura's | Result |
 |---|---|
 | Lower by more than both ± values added together | Beat it. Bonus. |
 | No more than 10% higher | Matched it. **That's our win.** |
 | More than 10% higher | Missed. Report it, then use the one extra recipe round to improve. |
 
-`sakura-size` is our entry. Don't switch to `sakura-size-est` because it scored better. Report both.
+`c3` is our entry. Don't switch to another because it scored better. Report all of them.
 
-**Optional, only if Pablo has spare time:** `DEEP=1 scripts/score_build.sh sakura=... sakura-size=...` runs 4,113 questions per build instead of 1,635. In our simulation, that raises the chance of proving a real 2-point lead from about 43% to 76%.
+**Optional, only if Pablo has spare time:** `DEEP=1 scripts/score_build.sh sakura=... sakura-c3=models/vs_sakura/c3.gguf` runs 4,113 questions per build instead of 1,635. In our simulation, that raises the chance of proving a real 2-point lead from about 43% to 76%.
+
+### T12c Loop check 🐧
+For the original and the best two candidates, one at a time:
+```bash
+scripts/serve.sh models/ours/c3.gguf               # window 1
+python eval/loopcheck.py --build c3                # window 2
+```
+**Done when:** the table lists all three. Commit `results/loopcheck/`.
+**Fail:** a candidate's cut-off rate is more than 2 points above the original's. Take the next best one instead.
 
 ### T13 Speed-test the candidates 🐧
 With nothing else on the 3090:
 ```bash
-for b in plain-q4 c0 c1 c2 c3; do python eval/bench.py --model models/ours/$b.gguf --ctx 8192 --machine pablo; done
+for b in plain-q4 c0 c1 c2 c3 c4; do python eval/bench.py --model models/ours/$b.gguf --ctx 8192 --machine pablo; done
 ```
 **Done when:** each build has a file in `results/bench/` with `"fits_8gb": true`. Commit them.
 
 ### 🚦 Gate 4: pick our build
-Lowest mean drift at or under the size limit. If two are within each other's ± range, take the faster one. Then:
+Lowest mean drift at or under the size limit that also passes the loop check. If two are within each other's ± range, take the faster one. Then:
 ```bash
 cp models/ours/WINNER.gguf models/ours/ours.gguf && python scripts/manifest.py
 ```

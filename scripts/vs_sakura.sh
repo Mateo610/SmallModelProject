@@ -1,27 +1,23 @@
 #!/usr/bin/env bash
-# Pablo: the fair fight with Sakura. Same weights as Sakura, same file size, same drift test.
-# Our entry is sakura-size (automatic, measured), chosen before seeing any result.
-# sakura-size-est is reported too, but it isn't our entry.
+# Pablo: the fair fight with Sakura. Same weights as Sakura, no bigger than its file, same drift test.
+# Our entry is c3 (our layout + learned rounding), chosen before seeing any result. c1 and c4 are reported too.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export SOURCE=${SAKURA_SOURCE:-models/ifm/K2-Horizon-4B-BF16.gguf}      # what Sakura was made from
+export SOURCE=${SAKURA_SOURCE:-models/ifm/K2-Horizon-4B-BF16.gguf} DRIFT_DIR=results/drift_sakura
 SAKURA=${SAKURA:-models/sakura/Sakura-K2-Horizon-3.7B-2.77GiB.gguf}
-export DRIFT_DIR=results/drift_sakura
 source config.env
-BIN=${LLAMA_BIN:-llama.cpp/build/bin}; OUT=$MODELS/ours; IM=$OUT/ifm.imatrix.gguf
-mkdir -p "$OUT" results/build
+export OUT=$MODELS/vs_sakura HF=$MODELS/k2-ifm TAG=vs_sakura IM_NAME=ifm.imatrix.gguf
+ROOT=${LLAMA_CPP_ROOT:-llama.cpp}
 for f in "$SOURCE" "$SAKURA" calib/calib.txt; do [ -f "$f" ] || { echo "Not found: $f"; exit 1; }; done
-
-[ -f "$IM" ] || "$BIN/llama-imatrix" -m "$SOURCE" -f calib/calib.txt -o "$IM" -c 512 \
-  --parse-special --dkl-probe --probe-chunks "${PROBE_CHUNKS:-8}" -ngl 99 2>&1 | tee results/build/imatrix_ifm.log | tail -3
-CAP=$(stat -Lc %s "$SAKURA"); echo "Sakura's size: $CAP bytes"
-# 4 KB of room: the importance matrix adds a few labels to the file
-for pair in sakura-size=measured sakura-size-est=estimated; do
-  n=${pair%%=*}
-  "$BIN/llama-quantize" --imatrix "$IM" --target-size $((CAP - 4096)) --target-scoring "${pair#*=}" --state-file "results/build/$n.state" \
-    "$SOURCE" "$OUT/$n.gguf" Q4_K_M > "results/build/$n.log" 2>&1 || { tail -5 "results/build/$n.log"; exit 1; }
-  size=$(stat -c %s "$OUT/$n.gguf"); echo "$n: $size bytes"
-  [ "$size" -le "$CAP" ] || { echo "$n is bigger than Sakura, so the matchup isn't fair. Stop."; exit 1; }
-done
-scripts/drift.sh "$SAKURA" "$OUT/sakura-size.gguf" "$OUT/sakura-size-est.gguf"
-python scripts/manifest.py > /dev/null
+if [ ! -f "$HF/.checked" ]; then
+  echo "Rebuilding the Hugging Face version of Sakura's source weights"
+  ${CONVERT_PY:-.venv-convert/bin/python} scripts/gguf_to_hf.py --gguf "$SOURCE" --like "$MODELS/k2-main" --out "$HF"
+  ${CONVERT_PY:-.venv-convert/bin/python} "$ROOT/convert_hf_to_gguf.py" "$HF" --outtype bf16 --outfile "$HF/check.gguf" > /dev/null 2>&1
+  r=$(python scripts/same_weights.py "$SOURCE" "$HF/check.gguf"); echo "Round trip: $r"; rm -f "$HF/check.gguf"
+  [ "$r" = "SAME WEIGHTS" ] || { echo "The rebuilt copy isn't identical. Stop."; exit 1; }
+  touch "$HF/.checked"
+fi
+CAP=$(stat -Lc %s "$SAKURA"); export CAP
+scripts/build_candidates.sh
+for c in c1 c3 c4; do [ "$(stat -c %s "$OUT/$c.gguf")" -le "$CAP" ] || { echo "$c is bigger than Sakura, so it isn't a fair match. Stop."; exit 1; }; done
+scripts/drift.sh "$SAKURA" "$OUT"/c1.gguf "$OUT"/c3.gguf "$OUT"/c4.gguf

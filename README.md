@@ -15,7 +15,7 @@ Building a better 4-bit version of [K2-Horizon-3.7B](https://huggingface.co/IFM/
 
 ## Start here
 
-**Linux, 24 GB card (Pablo).** Needs the CUDA toolkit, Docker and about 100 GB free.
+**Linux, 24 GB card (Pablo).** Needs the CUDA toolkit, Docker and about 150 GB free.
 ```bash
 scripts/setup_pablo.sh
 source .venv/bin/activate && hf auth login

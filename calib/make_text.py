@@ -37,6 +37,7 @@ def main():
     ap.add_argument("--url", default="http://127.0.0.1:8080")
     ap.add_argument("--calib", type=int, default=100, help="prompts per type")
     ap.add_argument("--heldout", type=int, default=30, help="prompts per type")
+    ap.add_argument("--loop", type=int, default=50, help="prompts per type kept back for eval/loopcheck.py")
     ap.add_argument("--max-tokens", type=int, default=2048)
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--prompts", help="JSON file {type: [[id, prompt], ...]} instead of the public datasets")
@@ -59,26 +60,28 @@ def main():
         r.raise_for_status()
         return text + r.json()["content"]
 
-    used, calib = {}, []
+    used, spare, calib = {}, {}, []
     for kind, items in pool.items():
         clean = [(i, p) for i, p in items if not (grams(p) & banned)]
         print(f"{kind}: {len(items) - len(clean)} of {len(items)} prompts dropped for overlapping with a test")
         random.Random(7).shuffle(clean)
         need = a.calib + a.heldout
-        if len(clean) < need:
-            raise SystemExit(f"{kind}: need {need} prompts, have {len(clean)}")
+        if len(clean) < need + 20:
+            raise SystemExit(f"{kind}: need {need + 20} prompts, have {len(clean)}")
         pick = clean[:need]
         with cf.ThreadPoolExecutor(a.concurrency) as ex:
             texts = list(ex.map(lambda x: answer(x[1]), pick))
         calib += texts[:a.calib]
         held = "\n\n".join(SPECIAL.sub("", t) for t in texts[a.calib:])
         (HERE / f"heldout_{kind}.txt").write_text(held, encoding="utf-8")
-        print(f"{kind}: about {len(held) // 4 // 512} held-out chunks (need DRIFT_CHUNKS from config.env)")
+        print(f"{kind}: about {len(held) // 4:,} held-out tokens (need 18,500)")
+        spare[kind] = [[i, p] for i, p in clean[need:need + a.loop]]
         used[kind] = {"calib": [i for i, _ in pick[:a.calib]], "heldout": [i for i, _ in pick[a.calib:]]}
     random.Random(7).shuffle(calib)
     (HERE / "calib.txt").write_text("\n".join(calib), encoding="utf-8")
     (HERE / "prompts.json").write_text(json.dumps(used, indent=1), encoding="utf-8")
-    print("Wrote calib/calib.txt")
+    (HERE / "loop_prompts.json").write_text(json.dumps(spare), encoding="utf-8")
+    print("Wrote calib/calib.txt and calib/loop_prompts.json")
 
 if __name__ == "__main__":
     main()

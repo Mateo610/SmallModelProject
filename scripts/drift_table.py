@@ -17,6 +17,6 @@ full = {b: r for b, r in rows.items() if len(r) == len(TEXTS)}
 for b, r in sorted(full.items(), key=lambda x: sum(v[0] for v in x[1].values())):
     v = [r[t] for t in TEXTS]
     err = sum(x[1] ** 2 for x in v) ** 0.5 / len(v)
-    out.append(f"| {b} | " + " | ".join(f"{x[0]:.4f}" for x in v) + f" | **{sum(x[0] for x in v)/3:.4f}** | {err:.4f} | {sum(x[2] for x in v)/3:.1f}% |")
+    out.append(f"| {b} | " + " | ".join(f"{x[0]:.5f}" for x in v) + f" | **{sum(x[0] for x in v)/3:.5f}** | {err:.5f} | {sum(x[2] for x in v)/3:.1f}% |")
 (D / "table.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 print("\n".join(out))

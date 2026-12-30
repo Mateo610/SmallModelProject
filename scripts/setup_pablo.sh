@@ -6,6 +6,8 @@ cd "$(dirname "$0")/.."; source config.env
 for t in git cmake python3 nvidia-smi; do command -v $t >/dev/null || { echo "Missing: $t"; exit 1; }; done
 command -v nvcc >/dev/null || { echo "Missing: nvcc (install the CUDA toolkit)"; exit 1; }
 
+docker info >/dev/null 2>&1 || echo "WARNING: Docker is not usable by this user. You need it to mark MBPP (eval/mark_mbpp.sh)."
+
 free_gb=$(df -BG --output=avail . | tail -1 | tr -dc 0-9)
 [ "$free_gb" -ge 100 ] || echo "WARNING: ${free_gb} GB free. Plan on 100 GB."
 used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1)

@@ -4,6 +4,7 @@ tools/
 llama.cpp/
 *.gguf
 *.kld
+*.kld.tmp
 *.safetensors
 # test questions and raw answers (GPQA must not be republished)
 eval/data/

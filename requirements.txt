@@ -1,0 +1,6 @@
+lm_eval[ifeval]==0.4.13
+datasets
+gguf
+huggingface_hub
+numpy
+requests

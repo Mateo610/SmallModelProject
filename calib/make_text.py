@@ -1,0 +1,84 @@
+"""Make calibration and held-out text by having the ORIGINAL model answer everyday prompts.
+
+Start the original first, with special tokens shown:
+    scripts/serve.sh models/source/k2-main-bf16.gguf --special
+Then:
+    python calib/make_text.py
+
+Writes calib/calib.txt (for the importance matrix), calib/heldout_*.txt (for drift) and
+calib/prompts.json (which prompts went where; safe to commit).
+Run eval/get_data.py first so prompts that overlap with our tests can be dropped.
+"""
+import argparse, concurrent.futures as cf, json, pathlib, random, re
+import requests
+
+HERE = pathlib.Path(__file__).resolve().parent
+DATA = HERE.parent / "eval/data"
+SPECIAL = re.compile(r"<[^<>\s]*\|[^<>\s]*>")   # <|im_start|>, <ifm|think> and similar
+
+def words(s): return re.findall(r"\w+", s.lower())
+def grams(s, n=13):
+    w = words(s)
+    return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+def load_prompts():
+    from datasets import load_dataset
+    gsm = load_dataset("openai/gsm8k", "main", split="train")
+    code = load_dataset("openai/openai_humaneval", split="test")
+    inst = load_dataset("databricks/databricks-dolly-15k", split="train")
+    return {
+        "reasoning": [(f"gsm8k-train-{i}", r["question"]) for i, r in enumerate(gsm)],
+        "code": [(r["task_id"], "Complete this Python function.\n\n" + r["prompt"]) for r in code],
+        "instructions": [(f"dolly-{i}", (r["instruction"] + "\n\n" + r["context"]).strip()) for i, r in enumerate(inst)],
+    }
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--url", default="http://127.0.0.1:8080")
+    ap.add_argument("--calib", type=int, default=100, help="prompts per type")
+    ap.add_argument("--heldout", type=int, default=30, help="prompts per type")
+    ap.add_argument("--max-tokens", type=int, default=2048)
+    ap.add_argument("--concurrency", type=int, default=8)
+    ap.add_argument("--prompts", help="JSON file {type: [[id, prompt], ...]} instead of the public datasets")
+    a = ap.parse_args()
+
+    tests = [json.loads(l) for p in DATA.glob("*.jsonl") for l in p.open(encoding="utf-8")]
+    if not tests:
+        raise SystemExit("No test questions in eval/data. Run eval/get_data.py first so overlaps can be removed.")
+    banned = set().union(*(grams(t["prompt"]) for t in tests))
+    pool = json.loads(pathlib.Path(a.prompts).read_text(encoding="utf-8")) if a.prompts else load_prompts()
+
+    s = requests.Session()
+    def answer(prompt):
+        t = s.post(a.url + "/apply-template", json={"messages": [{"role": "user", "content": prompt}],
+                   "chat_template_kwargs": {"reasoning_effort": "high"}}, timeout=60)
+        t.raise_for_status()
+        text = t.json()["prompt"]
+        r = s.post(a.url + "/completion", json={"prompt": text, "n_predict": a.max_tokens, "temperature": 1.0,
+                   "top_p": 0.95, "seed": 7}, timeout=3600)
+        r.raise_for_status()
+        return text + r.json()["content"]
+
+    used, calib = {}, []
+    for kind, items in pool.items():
+        clean = [(i, p) for i, p in items if not (grams(p) & banned)]
+        print(f"{kind}: {len(items) - len(clean)} of {len(items)} prompts dropped for overlapping with a test")
+        random.Random(7).shuffle(clean)
+        need = a.calib + a.heldout
+        if len(clean) < need:
+            raise SystemExit(f"{kind}: need {need} prompts, have {len(clean)}")
+        pick = clean[:need]
+        with cf.ThreadPoolExecutor(a.concurrency) as ex:
+            texts = list(ex.map(lambda x: answer(x[1]), pick))
+        calib += texts[:a.calib]
+        held = "\n\n".join(SPECIAL.sub("", t) for t in texts[a.calib:])
+        (HERE / f"heldout_{kind}.txt").write_text(held, encoding="utf-8")
+        print(f"{kind}: about {len(held) // 4 // 512} held-out chunks (need DRIFT_CHUNKS from config.env)")
+        used[kind] = {"calib": [i for i, _ in pick[:a.calib]], "heldout": [i for i, _ in pick[a.calib:]]}
+    random.Random(7).shuffle(calib)
+    (HERE / "calib.txt").write_text("\n".join(calib), encoding="utf-8")
+    (HERE / "prompts.json").write_text(json.dumps(used, indent=1), encoding="utf-8")
+    print("Wrote calib/calib.txt")
+
+if __name__ == "__main__":
+    main()

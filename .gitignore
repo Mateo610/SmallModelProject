@@ -1,0 +1,15 @@
+# big files: never commit
+models/
+tools/
+llama.cpp/
+*.gguf
+*.kld
+*.safetensors
+# test questions and raw answers (GPQA must not be republished)
+eval/data/
+results/raw/
+results/pilot/
+calib/*.txt
+.venv/
+__pycache__/
+.venv-convert/

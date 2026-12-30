@@ -4,7 +4,7 @@
 **Time:** 1–2 weeks
 **We ship:** a Hugging Face model, a GitHub repo and a LinkedIn post
 
-**Status:** picking a method. Read the four options, then fill in [Your pick](#your-pick).
+**Status:** we picked **Option B: Quantize**. Work from [PLAN.md](PLAN.md).
 
 ## Options at a glance
 

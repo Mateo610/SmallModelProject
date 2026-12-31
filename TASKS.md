@@ -14,9 +14,9 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 | [x] | **T01** Set up Pablo | 🐧 | | 15 min | 30 min |
 | [ ] | **T02** Get GPQA access | 💻 | | 5 min | |
 | [x] | **T03** Download models, run Gate 1 check | 🐧 | T01 | 5 min | 8 min |
-| [ ] | **T05** Smoke test the real model | 🐧 | T03 | 10 min | 5 min |
+| [x] | **T05** Smoke test the real model | 🐧 | T03 | 10 min | 1 min |
 | [x] | 🚦 **Gate 1:** which weights? | 💻 | T03 | 10 min | |
-| [ ] | **T06** Download the tests | 🐧 | T02 | 2 min | 5 min |
+| [~] | **T06** Download the tests | 🐧 | T02 | 2 min | 5 min |
 | [ ] | **T07** Run the pilot | 🐧 | T05, T06 | 5 min | 1–2 hr |
 | [ ] | **T08** Mark the pilot | 🐧 | T07 | 5 min | 5 min |
 | [ ] | **T09** Check 30 answers by hand | 💻 | T08 | 45 min | |

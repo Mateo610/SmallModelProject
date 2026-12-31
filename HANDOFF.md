@@ -1,7 +1,7 @@
 # Handoff
 
 **Driving now:** nobody
-**Running on the 3090:** nothing
+**Running on the 3090:** no project job. The usual background services are on.
 
 *Example: `T14 overnight scoring, tmux session k2, started Jan 5 at 9 PM, about 10 hours`*
 
@@ -19,6 +19,25 @@ Newest entry on top. Keep each one short: someone should be able to pick up from
 **Waiting on:** question number
 -->
 
+## Dec 31, 2026, T05 done, T06 partly done
+
+**Did:** Smoke test on the full-size model and the official Q4. Downloaded MBPP and IFEval.
+
+**Works / broke:** both print `Smoke test passed`, with thinking kept apart from answers. T06 stops at GPQA: `Dataset 'Idavidrein/gpqa' is a gated dataset on the Hub`. The Hugging Face account on Pablo hasn't been given access yet.
+
+**Real numbers** (`results/logs/t05.log`, default context of 81,920, one question at a time):
+
+| Build | Card memory in use | Speed |
+|---|---|---|
+| Full size | 20,480 MiB | 87 tokens/sec |
+| Official Q4 | 14,696 MiB | 199 tokens/sec |
+
+**Decided:** we can stop the other programs on the card when a job needs it: `systemctl --user stop pablo-swap pablo-tts`. Start them again after with `start`. Stopping only the process may let it reload mid-job.
+
+**Next:** T02 step 1, accept the GPQA terms with the account logged in on Pablo. Then `python eval/get_data.py`, then T07.
+
+**Waiting on:** T02. Check C16 before T07.
+
 ## Dec 31, 2026, T01 and T03 on Pablo
 
 **Did:** Finished T01 (llama.cpp `b13810` with CUDA, three Python environments) and T03 (all models downloaded, IFM's current weights converted, Gate 1 check run). T03 didn't need T02, so I removed that from the task table.
@@ -31,7 +50,7 @@ Newest entry on top. Keep each one short: someone should be able to pick up from
 
 **Next:** T05: `scripts/serve.sh models/source/k2-main-bf16.gguf`. T02 can happen any time.
 
-**Waiting on:** Q4: other programs hold about 22 of the card's 24 GB, so T05 can't start until someone frees it. Check C16 (chat templates differ between files) before T07.
+**Waiting on:** nothing for T05. Check C16 (chat templates differ between files) before T07.
 
 ## Dec 30, 2026, method review, no hardware
 

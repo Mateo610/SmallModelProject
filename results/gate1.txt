@@ -1,0 +1,2 @@
+IFM GGUF vs IFM current weights:       DIFFERENT TRAINING: 327 of 327 tensors differ, typical change 2.921%, e.g. ['blk.0.attn_norm.weight', 'blk.0.ffn_down.weight', 'blk.0.ffn_gate.weight']
+bartowski GGUF vs IFM current weights: SAME WEIGHTS

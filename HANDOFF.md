@@ -1,6 +1,6 @@
 # Handoff
 
-**Driving now:** T01 setup, tmux session k2, window setup, started Dec 31
+**Driving now:** nobody
 **Running on the 3090:** nothing
 
 *Example: `T14 overnight scoring, tmux session k2, started Jan 5 at 9 PM, about 10 hours`*
@@ -18,6 +18,20 @@ Newest entry on top. Keep each one short: someone should be able to pick up from
 **Next:** task number and exact command
 **Waiting on:** question number
 -->
+
+## Dec 31, 2026, T01 and T03 on Pablo
+
+**Did:** Finished T01 (llama.cpp `b13810` with CUDA, three Python environments) and T03 (all models downloaded, IFM's current weights converted, Gate 1 check run). T03 didn't need T02, so I removed that from the task table.
+
+**Works / broke:** `All checks passed` on the marking test. The first build stopped with `CUDA Toolkit not found`, because `nvcc` was a symlink outside the toolkit. Fix is in the T01 table. The converter also warns `Unknown RoPE type: default`. That's harmless: our file's RoPE settings match bartowski's.
+
+**Real numbers:** `results/gate1.txt`: IFM's GGUF is `DIFFERENT TRAINING` (327 of 327 tensors, typical change 2.921%). Bartowski's is `SAME WEIGHTS`. File sizes are in `manifest.csv`. T03 took about 8 minutes.
+
+**Decided:** nothing. **Gate 1 has not been passed.** It needs a person.
+
+**Next:** Gate 1, then T05: `scripts/serve.sh models/source/k2-main-bf16.gguf`. T02 can happen any time.
+
+**Waiting on:** a yes on Gate 1. Also Q4: other programs hold about 22 of the card's 24 GB, so T05 can't start until someone frees it. Check C16 (chat templates differ between files) before T07.
 
 ## Dec 30, 2026, method review, no hardware
 

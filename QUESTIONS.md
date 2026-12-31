@@ -34,13 +34,14 @@
 | **C9** | Someone publishes the same thing first | Less attention | Check Hugging Face at Gates 1, 4 and 5 | Publish anyway. Credit them and compare. |
 | **C10** | GPQA questions leak into this public repo | Breaks the dataset's terms | Check before every push | `.gitignore` covers the folders. Never paste questions into notes. |
 | **C11** | A person or Claude changes the prompts halfway through | Scores stop being comparable | `score.py` refuses to mix them | Locked at Gate 2 |
+| **C16** | Each file carries its own chat template, and they differ: ours, bartowski's, and the one shared by IFM's official Q4 and Sakura | `serve.sh` uses the file's own template, so builds could see different prompts | Render one question per test with each template before T07 | If they differ, serve every build with our file's template. Decide before Gate 2. |
 
 ## Not proven yet
 
 These work on a tiny stand-in model or fake answers only. Tick them off the first time they work for real.
 
-- [ ] `setup_pablo.sh` builds with CUDA (T01)
-- [ ] `download.sh` file names and conversion (T03)
+- [x] `setup_pablo.sh` builds with CUDA (T01)
+- [x] `download.sh` file names and conversion (T03)
 - [ ] Both of us working in one folder on Pablo (T01)
 - [ ] K2's thinking is kept apart from its answers (T05). llama.cpp has code for it, but we haven't seen it run.
 - [ ] 8 questions at once fit on the 3090 with the full-size model (T05). By our math it uses about 22 of 24 GB.

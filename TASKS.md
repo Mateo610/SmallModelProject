@@ -11,9 +11,9 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 
 | | Task | Where | Needs | Hands-on | Runs for |
 |---|---|---|---|---|---|
-| [~] | **T01** Set up Pablo | 🐧 | | 15 min | 30 min |
+| [x] | **T01** Set up Pablo | 🐧 | | 15 min | 30 min |
 | [ ] | **T02** Get GPQA access | 💻 | | 5 min | |
-| [ ] | **T03** Download models, run Gate 1 check | 🐧 | T01, T02 | 5 min | 1–4 hr |
+| [x] | **T03** Download models, run Gate 1 check | 🐧 | T01 | 5 min | 8 min |
 | [ ] | **T05** Smoke test the real model | 🐧 | T03 | 10 min | 5 min |
 | | 🚦 **Gate 1:** which weights? | 💻 | T03 | 10 min | |
 | [ ] | **T06** Download the tests | 🐧 | T02 | 2 min | 5 min |
@@ -75,6 +75,7 @@ python tests/test_marking.py
 | If | Then |
 |---|---|
 | `Missing: nvcc` | It may just not be on your `PATH`: try `/usr/local/cuda/bin`. Otherwise install the CUDA toolkit, which needs `sudo`. |
+| `CUDA Toolkit not found`, but `nvcc` is installed | `nvcc` is probably a symlink outside the toolkit, such as in `~/.local/bin`. Run `PATH=/usr/local/cuda/bin:$PATH cmake --fresh -S llama.cpp -B llama.cpp/build -DGGML_CUDA=ON`, then setup again with the same `PATH`. |
 | `Permission denied` in the shared folder | Log out and back in, then check that `id` lists `k2` |
 | Can't push to GitHub | Log in on Pablo with your own GitHub account: `gh auth login`, or a personal access token |
 | Docker warning | Add your user to the `docker` group, then log out and in. Needed by T08. |

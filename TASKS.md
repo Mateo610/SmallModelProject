@@ -11,7 +11,7 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 
 | | Task | Where | Needs | Hands-on | Runs for |
 |---|---|---|---|---|---|
-| [ ] | **T01** Set up Pablo | 🐧 | | 15 min | 30 min |
+| [~] | **T01** Set up Pablo | 🐧 | | 15 min | 30 min |
 | [ ] | **T02** Get GPQA access | 💻 | | 5 min | |
 | [ ] | **T03** Download models, run Gate 1 check | 🐧 | T01, T02 | 5 min | 1–4 hr |
 | [ ] | **T05** Smoke test the real model | 🐧 | T03 | 10 min | 5 min |

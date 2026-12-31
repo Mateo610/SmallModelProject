@@ -1,6 +1,6 @@
 # Handoff
 
-**Driving now:** nobody
+**Driving now:** T01 setup, tmux session k2, window setup, started Dec 31
 **Running on the 3090:** nothing
 
 *Example: `T14 overnight scoring, tmux session k2, started Jan 5 at 9 PM, about 10 hours`*

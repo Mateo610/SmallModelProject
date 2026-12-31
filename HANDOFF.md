@@ -27,11 +27,11 @@ Newest entry on top. Keep each one short: someone should be able to pick up from
 
 **Real numbers:** `results/gate1.txt`: IFM's GGUF is `DIFFERENT TRAINING` (327 of 327 tensors, typical change 2.921%). Bartowski's is `SAME WEIGHTS`. File sizes are in `manifest.csv`. T03 took about 8 minutes.
 
-**Decided:** nothing. **Gate 1 has not been passed.** It needs a person.
+**Decided:** Gate 1 passed, approved by the team. `SOURCE` stays as it is. Official Q4 and Sakura are "older weights". Bartowski's IQ4_XS and Q4_K_S are in T12.
 
-**Next:** Gate 1, then T05: `scripts/serve.sh models/source/k2-main-bf16.gguf`. T02 can happen any time.
+**Next:** T05: `scripts/serve.sh models/source/k2-main-bf16.gguf`. T02 can happen any time.
 
-**Waiting on:** a yes on Gate 1. Also Q4: other programs hold about 22 of the card's 24 GB, so T05 can't start until someone frees it. Check C16 (chat templates differ between files) before T07.
+**Waiting on:** Q4: other programs hold about 22 of the card's 24 GB, so T05 can't start until someone frees it. Check C16 (chat templates differ between files) before T07.
 
 ## Dec 30, 2026, method review, no hardware
 

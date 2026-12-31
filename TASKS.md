@@ -15,7 +15,7 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 | [ ] | **T02** Get GPQA access | 💻 | | 5 min | |
 | [x] | **T03** Download models, run Gate 1 check | 🐧 | T01 | 5 min | 8 min |
 | [ ] | **T05** Smoke test the real model | 🐧 | T03 | 10 min | 5 min |
-| | 🚦 **Gate 1:** which weights? | 💻 | T03 | 10 min | |
+| [x] | 🚦 **Gate 1:** which weights? | 💻 | T03 | 10 min | |
 | [ ] | **T06** Download the tests | 🐧 | T02 | 2 min | 5 min |
 | [ ] | **T07** Run the pilot | 🐧 | T05, T06 | 5 min | 1–2 hr |
 | [ ] | **T08** Mark the pilot | 🐧 | T07 | 5 min | 5 min |
@@ -197,7 +197,7 @@ scripts/build_candidates.sh
 ### T12 Measure drift 🐧
 ```bash
 scripts/drift.sh models/ours/plain-q4.gguf models/ours/c[0-4].gguf
-# add only if Gate 1 said SAME WEIGHTS for bartowski:
+# Gate 1 said SAME WEIGHTS for bartowski, so his builds are in:
 scripts/drift.sh models/bartowski/K2-Horizon-3.7B-IQ4_XS.gguf models/bartowski/K2-Horizon-3.7B-Q4_K_S.gguf
 ```
 **Done when:** `results/drift/table.md` lists every build. Commit it.

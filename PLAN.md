@@ -5,10 +5,10 @@
 
 | | |
 |---|---|
-| **Day 1** | The day T01 runs on Pablo: ______ |
+| **Day 1** | The day T01 runs on Pablo: Dec 31, 2026 |
 | **Publish** | Day 14 (Jan 12, 2027 if we start Dec 30) |
 | **Now** | Phase 1: setup |
-| **Next gate** | Gate 1: which weights do we build from? |
+| **Next gate** | Gate 2: is the test usable? |
 
 **We work as one.** Nobody has a set role. Whoever has time drives, picking up at the next open task.
 
@@ -135,7 +135,7 @@ IFM retrained this model to stop runaway answers and made that the main version 
 
 If bartowski's file says SAME WEIGHTS, his builds are direct competitors. **Measure drift only for builds that match our source weights.**
 
-- [ ] Gate 1 passed. IFM: ______ bartowski: ______
+- [x] Gate 1 passed. IFM: DIFFERENT TRAINING. bartowski: SAME WEIGHTS
 
 ---
 
@@ -395,7 +395,7 @@ We share the whole project, so we should both be able to explain all of it. Befo
 | Dec 30 | No set roles. Whoever has time drives. | We work as one |
 | Dec 30 | Add learned rounding (AutoRound) and a loop check. Drop the hand-made recipe. | A review found we only chose bits per layer and never improved the rounding |
 | Dec 30 | Section 2 additions approved: no rambling (must), lower drift than C0 (target) | Closes two holes found in the review |
-| | Gate 1 result: | |
+| Dec 31 | Gate 1 passed. Build from IFM's current weights, `SOURCE` unchanged. Official Q4 and Sakura are shown as "older weights". Bartowski's IQ4_XS and Q4_K_S join T12. | IFM's GGUF is `DIFFERENT TRAINING`, bartowski's is `SAME WEIGHTS` (`results/gate1.txt`) |
 
 ## 15. Files
 

@@ -1,7 +1,7 @@
 # Handoff
 
-**Driving now:** nobody
-**Running on the 3090:** no project job. The usual background services are on.
+**Driving now:** overnight rerun, tmux session `overnight`, started Jan 2 at 1:13 AM
+**Running on the 3090:** `scripts/overnight.sh` (c2, c3, drift, Sakura matchup). `pablo-swap` and `pablo-tts` are stopped and stay off afterwards, more tests are coming.
 
 *Example: `T14 overnight scoring, tmux session k2, started Jan 5 at 9 PM, about 10 hours`*
 

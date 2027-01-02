@@ -1,0 +1,12 @@
+0.00.484.095 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.01.563.684 I cmn          init: llama threadpool init, n_threads = 8
+0.01.628.245 I 
+0.01.628.333 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CUDA : ARCHS = 860 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.628.387 I perplexity: saving all logits to results/drift/base_code.kld.tmp
+0.01.628.392 I perplexity: tokenizing the input ..
+0.01.648.535 I perplexity: tokenization took 20.14 ms
+0.01.648.547 I perplexity: calculating perplexity over 9 chunks, n_ctx=2048, batch_size=2048, n_seq=1
+0.03.061.468 I perplexity: 0.93 seconds per pass - ETA 0.13 minutes
+[1]2.1793,[2]2.0367,[3]1.8124,[4]1.9206,[5]1.8789,[6]1.9565,[7]1.9980,[8]2.1099,[9]2.1039,
+0.07.888.417 I Final estimate: PPL = 2.1039 +/- 0.02882
+

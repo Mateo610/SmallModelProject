@@ -1,0 +1,119 @@
+[ERROR] `past_key_values` is part of K2HorizonModel.forward's signature, but not documented. Make sure to add it to the docstring of the function in /home/mateo610/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py.
+[ERROR] `cache_position` is part of K2HorizonModel.forward's signature, but not documented. Make sure to add it to the docstring of the function in /home/mateo610/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py.
+[ERROR] `past_key_values` is part of K2HorizonForCausalLM.forward's signature, but not documented. Make sure to add it to the docstring of the function in /home/mateo610/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py.
+[ERROR] `cache_position` is part of K2HorizonForCausalLM.forward's signature, but not documented. Make sure to add it to the docstring of the function in /home/mateo610/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py.
+Loading weights:   0%|          | 0/327 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 222/327 [00:00<00:00, 2166.45it/s]Loading weights: 100%|██████████| 327/327 [00:00<00:00, 2078.89it/s]
+[38;20m2027-01-02 00:43:17 INFO base.py L1417: `torch.compile` is enabled[0m
+[33;1m2027-01-02 00:43:17 WARNING base.py L1990: `low_cpu_mem_usage` is not fully supported for gguf format. Setting `low_cpu_mem_usage` to False.[0m
+[38;20m2027-01-02 00:43:17 INFO quantizer.py L518: using algorithm extension for quantization.[0m
+[38;20m2027-01-02 00:43:18 INFO orchestrator.py L902: start to cache block inputs[0m
+[38;20m2027-01-02 00:43:18 INFO calib_dataset.py L2188: Preprocessing calibration dataset in a subprocess to avoid memory leaks...[0m
+147 calibration windows of 2048 tokens
+Map:   0%|          | 0/147 [00:00<?, ? examples/s]Map: 100%|██████████| 147/147 [00:00<00:00, 281.94 examples/s]Map: 100%|██████████| 147/147 [00:00<00:00, 280.22 examples/s]
+Casting the dataset:   0%|          | 0/147 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 147/147 [00:00<00:00, 67851.07 examples/s]
+Filter:   0%|          | 0/147 [00:00<?, ? examples/s]Filter: 100%|██████████| 147/147 [00:00<00:00, 2820.62 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/128 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 128/128 [00:00<00:00, 38496.41 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 128/128 [00:00<00:00, 36916.10 examples/s]
+/home/mateo610/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py:877: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `create_causal_mask`. Use `cache` instead.
+  causal_mask = mask_function(
+[38;20m2027-01-02 00:43:22 INFO calib_dataset.py L2188: Preprocessing calibration dataset in a subprocess to avoid memory leaks...[0m
+Map:   0%|          | 0/147 [00:00<?, ? examples/s]Map: 100%|██████████| 147/147 [00:00<00:00, 290.64 examples/s]Map: 100%|██████████| 147/147 [00:00<00:00, 289.16 examples/s]
+Casting the dataset:   0%|          | 0/147 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 147/147 [00:00<00:00, 68476.53 examples/s]
+Filter:   0%|          | 0/147 [00:00<?, ? examples/s]Filter: 100%|██████████| 147/147 [00:00<00:00, 2957.59 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/128 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 128/128 [00:00<00:00, 39921.99 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 128/128 [00:00<00:00, 38336.97 examples/s]
+[38;20m2027-01-02 00:43:23 INFO device.py L1814: 'peak_ram': 6.42GB, 'peak_vram': 12.78GB[0m
+[38;20m2027-01-02 00:43:23 INFO orchestrator.py L938: caching done[0m
+  0%|          | 0/36 [00:00<?, ?it/s][38;20m2027-01-02 00:43:23 INFO composer.py L341: Starting algorithm stage 1/1: SignRoundV2Quantizer.[0m
+Quantizing model.layers.0:   0%|          | 0/36 [00:00<?, ?it/s][33;1m2027-01-02 00:43:24 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[33;1m2027-01-02 00:43:25 WARNING logging.py L340: disable minmax tuning for a little better accuracy and lower cost[0m
+/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+W0102 00:43:54.361000 136548 torch/_dynamo/convert_frame.py:2103] [5/16] torch._dynamo hit config.recompile_limit (16)
+W0102 00:43:54.361000 136548 torch/_dynamo/convert_frame.py:2103] [5/16]    function: 'forward' (/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/wrapper.py:1141)
+W0102 00:43:54.361000 136548 torch/_dynamo/convert_frame.py:2103] [5/16]    last reason: 5/15: tensor 'x' size mismatch at index 2. expected 4096, actual 2560
+W0102 00:43:54.361000 136548 torch/_dynamo/convert_frame.py:2103] [5/16] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W0102 00:43:54.361000 136548 torch/_dynamo/convert_frame.py:2103] [5/16] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+[38;20mquantized 7/7 layers in the block, loss iter 0: 1.973e-02 -> iter 21: 3.526e-03[0m
+[33;1m2027-01-02 00:44:33 WARNING base.py L1865: Failed to load model config from models/k2-main: The repository models/k2-main contains custom code which must be executed to correctly load the model. You can inspect the repository content at /srv/k2/SmallModelProject/models/k2-main .
+ You can inspect the repository content at https://hf.co/models/k2-main.
+Please pass the argument `trust_remote_code=True` to allow custom code to be run.[0m
+[33;1m2027-01-02 00:44:33 WARNING base.py L1866: Trying to load config.json instead[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L269: gguf: loading model weight map from 'model.safetensors.index.json'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00001-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00002-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00003-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00004-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00005-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00006-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00007-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00008-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00009-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00010-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00011-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00012-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00013-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00014-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00015-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00016-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00017-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00018-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00019-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00020-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00021-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00022-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00023-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00024-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00025-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00026-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00027-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00028-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00029-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00030-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00031-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00032-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00033-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00034-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00035-of-00036.safetensors'[0m
+[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00036-of-00036.safetensors'[0m
+Quantizing model.layers.0:   0%|          | 0/36 [01:09<?, ?it/s]
+Traceback (most recent call last):
+  File "/srv/k2/SmallModelProject/scripts/autoround_k2.py", line 64, in <module>
+    ar.quantize_and_save(f"{tmp}/out", format="gguf:q4_k_m")
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/base.py", line 2362, in quantize_and_save
+    self.quantize()
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/orchestrator.py", line 677, in quantize
+    result = self._quantize_data_driven()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/orchestrator.py", line 989, in _quantize_data_driven
+    handles_whole_model = self.alg_composer.compress_model(input_ids_cache, run_blocks)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/algorithms/composer.py", line 358, in compress_model
+    run_blocks(index > 0)
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/orchestrator.py", line 986, in run_blocks
+    resume_states = self._run_cached_block_stage(all_blocks, all_inputs, all_q_inputs, input_ids_cache, pbar)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/orchestrator.py", line 1150, in _run_cached_block_stage
+    self._quantize_blocks(
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/orchestrator.py", line 538, in _quantize_blocks
+    _immediate_pack(module_name, _layer_cfg)
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/utils.py", line 923, in immediate_pack
+    compress_context.formats[0].immediate_pack(
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/export/formats/gguf/format.py", line 309, in immediate_pack
+    self.pack_layer(
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/export/formats/gguf/format.py", line 168, in pack_layer
+    return pack_layer(
+           ^^^^^^^^^^^
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 157, in inference_mode
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/export/formats/gguf/writer.py", line 55, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/export/formats/gguf/writer.py", line 248, in pack_layer
+    gguf_model.prepare_tensors()
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/export/formats/gguf/convert.py", line 813, in prepare_tensors
+    if any(
+       ^^^^
+  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/export/formats/gguf/convert.py", line 814, in <genexpr>
+    hf_name in getattr(cls.model, "_tied_weights_keys", []) and not is_separate_tensor(cls.model, hf_name)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: argument of type 'NoneType' is not iterable

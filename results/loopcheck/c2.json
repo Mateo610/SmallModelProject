@@ -1,0 +1,806 @@
+[
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6348",
+"cut": false,
+"tokens": 10948
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-4561",
+"cut": false,
+"tokens": 318
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-621",
+"cut": false,
+"tokens": 315
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-3275",
+"cut": false,
+"tokens": 260
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-3155",
+"cut": false,
+"tokens": 969
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-3673",
+"cut": false,
+"tokens": 391
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-1138",
+"cut": false,
+"tokens": 679
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-4484",
+"cut": false,
+"tokens": 217
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-1345",
+"cut": false,
+"tokens": 3602
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6867",
+"cut": false,
+"tokens": 299
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-7417",
+"cut": false,
+"tokens": 279
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-4946",
+"cut": false,
+"tokens": 2558
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-2076",
+"cut": false,
+"tokens": 226
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6919",
+"cut": false,
+"tokens": 493
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-2767",
+"cut": false,
+"tokens": 570
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-1096",
+"cut": false,
+"tokens": 612
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-4312",
+"cut": false,
+"tokens": 1283
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6959",
+"cut": false,
+"tokens": 1140
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-495",
+"cut": false,
+"tokens": 515
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6762",
+"cut": false,
+"tokens": 277
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6477",
+"cut": false,
+"tokens": 867
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-5134",
+"cut": false,
+"tokens": 6162
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-2108",
+"cut": false,
+"tokens": 214
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-813",
+"cut": false,
+"tokens": 1274
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6977",
+"cut": false,
+"tokens": 526
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-4532",
+"cut": false,
+"tokens": 888
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-78",
+"cut": false,
+"tokens": 629
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6791",
+"cut": false,
+"tokens": 535
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-90",
+"cut": false,
+"tokens": 1509
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6136",
+"cut": false,
+"tokens": 173
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-3691",
+"cut": false,
+"tokens": 442
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-7336",
+"cut": false,
+"tokens": 322
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6952",
+"cut": false,
+"tokens": 642
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-4852",
+"cut": false,
+"tokens": 577
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-4856",
+"cut": false,
+"tokens": 1940
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-5795",
+"cut": false,
+"tokens": 348
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6359",
+"cut": false,
+"tokens": 974
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-1584",
+"cut": false,
+"tokens": 638
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-1809",
+"cut": false,
+"tokens": 168
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-3985",
+"cut": false,
+"tokens": 305
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-5049",
+"cut": false,
+"tokens": 333
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-7354",
+"cut": false,
+"tokens": 3055
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6642",
+"cut": false,
+"tokens": 1034
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-4949",
+"cut": false,
+"tokens": 660
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6271",
+"cut": false,
+"tokens": 1429
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-7274",
+"cut": false,
+"tokens": 960
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-6461",
+"cut": false,
+"tokens": 540
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-2798",
+"cut": false,
+"tokens": 1256
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-2702",
+"cut": false,
+"tokens": 441
+},
+{
+"kind": "reasoning",
+"id": "gsm8k-train-1565",
+"cut": false,
+"tokens": 301
+},
+{
+"kind": "code",
+"id": "HumanEval/30",
+"cut": false,
+"tokens": 626
+},
+{
+"kind": "code",
+"id": "HumanEval/36",
+"cut": false,
+"tokens": 1725
+},
+{
+"kind": "code",
+"id": "HumanEval/148",
+"cut": false,
+"tokens": 784
+},
+{
+"kind": "code",
+"id": "HumanEval/74",
+"cut": false,
+"tokens": 912
+},
+{
+"kind": "code",
+"id": "HumanEval/34",
+"cut": false,
+"tokens": 526
+},
+{
+"kind": "code",
+"id": "HumanEval/11",
+"cut": false,
+"tokens": 381
+},
+{
+"kind": "code",
+"id": "HumanEval/56",
+"cut": false,
+"tokens": 826
+},
+{
+"kind": "code",
+"id": "HumanEval/160",
+"cut": false,
+"tokens": 4034
+},
+{
+"kind": "code",
+"id": "HumanEval/161",
+"cut": false,
+"tokens": 694
+},
+{
+"kind": "code",
+"id": "HumanEval/142",
+"cut": false,
+"tokens": 1053
+},
+{
+"kind": "code",
+"id": "HumanEval/57",
+"cut": false,
+"tokens": 826
+},
+{
+"kind": "code",
+"id": "HumanEval/31",
+"cut": false,
+"tokens": 1387
+},
+{
+"kind": "code",
+"id": "HumanEval/15",
+"cut": false,
+"tokens": 259
+},
+{
+"kind": "code",
+"id": "HumanEval/108",
+"cut": false,
+"tokens": 879
+},
+{
+"kind": "code",
+"id": "HumanEval/141",
+"cut": false,
+"tokens": 2322
+},
+{
+"kind": "code",
+"id": "HumanEval/23",
+"cut": false,
+"tokens": 184
+},
+{
+"kind": "code",
+"id": "HumanEval/61",
+"cut": false,
+"tokens": 860
+},
+{
+"kind": "code",
+"id": "HumanEval/17",
+"cut": false,
+"tokens": 450
+},
+{
+"kind": "code",
+"id": "HumanEval/107",
+"cut": false,
+"tokens": 776
+},
+{
+"kind": "code",
+"id": "HumanEval/111",
+"cut": false,
+"tokens": 654
+},
+{
+"kind": "code",
+"id": "HumanEval/22",
+"cut": false,
+"tokens": 786
+},
+{
+"kind": "code",
+"id": "HumanEval/9",
+"cut": false,
+"tokens": 756
+},
+{
+"kind": "code",
+"id": "HumanEval/54",
+"cut": false,
+"tokens": 1241
+},
+{
+"kind": "code",
+"id": "HumanEval/129",
+"cut": false,
+"tokens": 5542
+},
+{
+"kind": "code",
+"id": "HumanEval/14",
+"cut": false,
+"tokens": 539
+},
+{
+"kind": "code",
+"id": "HumanEval/149",
+"cut": false,
+"tokens": 1020
+},
+{
+"kind": "code",
+"id": "HumanEval/93",
+"cut": false,
+"tokens": 5969
+},
+{
+"kind": "code",
+"id": "HumanEval/24",
+"cut": false,
+"tokens": 1134
+},
+{
+"kind": "code",
+"id": "HumanEval/137",
+"cut": false,
+"tokens": 833
+},
+{
+"kind": "code",
+"id": "HumanEval/18",
+"cut": false,
+"tokens": 872
+},
+{
+"kind": "code",
+"id": "HumanEval/12",
+"cut": false,
+"tokens": 608
+},
+{
+"kind": "code",
+"id": "HumanEval/101",
+"cut": false,
+"tokens": 539
+},
+{
+"kind": "code",
+"id": "HumanEval/38",
+"cut": false,
+"tokens": 1139
+},
+{
+"kind": "code",
+"id": "HumanEval/82",
+"cut": false,
+"tokens": 847
+},
+{
+"kind": "instructions",
+"id": "dolly-181",
+"cut": false,
+"tokens": 888
+},
+{
+"kind": "instructions",
+"id": "dolly-10255",
+"cut": false,
+"tokens": 302
+},
+{
+"kind": "instructions",
+"id": "dolly-9027",
+"cut": false,
+"tokens": 8584
+},
+{
+"kind": "instructions",
+"id": "dolly-14555",
+"cut": false,
+"tokens": 1208
+},
+{
+"kind": "instructions",
+"id": "dolly-5143",
+"cut": false,
+"tokens": 1018
+},
+{
+"kind": "instructions",
+"id": "dolly-9351",
+"cut": false,
+"tokens": 1245
+},
+{
+"kind": "instructions",
+"id": "dolly-2974",
+"cut": false,
+"tokens": 1134
+},
+{
+"kind": "instructions",
+"id": "dolly-1681",
+"cut": false,
+"tokens": 1999
+},
+{
+"kind": "instructions",
+"id": "dolly-2100",
+"cut": false,
+"tokens": 197
+},
+{
+"kind": "instructions",
+"id": "dolly-11425",
+"cut": false,
+"tokens": 159
+},
+{
+"kind": "instructions",
+"id": "dolly-11548",
+"cut": false,
+"tokens": 526
+},
+{
+"kind": "instructions",
+"id": "dolly-1773",
+"cut": false,
+"tokens": 508
+},
+{
+"kind": "instructions",
+"id": "dolly-1069",
+"cut": false,
+"tokens": 1884
+},
+{
+"kind": "instructions",
+"id": "dolly-859",
+"cut": false,
+"tokens": 1217
+},
+{
+"kind": "instructions",
+"id": "dolly-2911",
+"cut": false,
+"tokens": 1236
+},
+{
+"kind": "instructions",
+"id": "dolly-11568",
+"cut": false,
+"tokens": 850
+},
+{
+"kind": "instructions",
+"id": "dolly-6147",
+"cut": false,
+"tokens": 691
+},
+{
+"kind": "instructions",
+"id": "dolly-3649",
+"cut": false,
+"tokens": 620
+},
+{
+"kind": "instructions",
+"id": "dolly-10056",
+"cut": false,
+"tokens": 2047
+},
+{
+"kind": "instructions",
+"id": "dolly-11390",
+"cut": false,
+"tokens": 929
+},
+{
+"kind": "instructions",
+"id": "dolly-13240",
+"cut": false,
+"tokens": 738
+},
+{
+"kind": "instructions",
+"id": "dolly-992",
+"cut": false,
+"tokens": 803
+},
+{
+"kind": "instructions",
+"id": "dolly-642",
+"cut": false,
+"tokens": 555
+},
+{
+"kind": "instructions",
+"id": "dolly-13642",
+"cut": false,
+"tokens": 143
+},
+{
+"kind": "instructions",
+"id": "dolly-4165",
+"cut": false,
+"tokens": 785
+},
+{
+"kind": "instructions",
+"id": "dolly-10766",
+"cut": false,
+"tokens": 395
+},
+{
+"kind": "instructions",
+"id": "dolly-2550",
+"cut": false,
+"tokens": 1310
+},
+{
+"kind": "instructions",
+"id": "dolly-2548",
+"cut": false,
+"tokens": 676
+},
+{
+"kind": "instructions",
+"id": "dolly-7071",
+"cut": false,
+"tokens": 474
+},
+{
+"kind": "instructions",
+"id": "dolly-5333",
+"cut": false,
+"tokens": 328
+},
+{
+"kind": "instructions",
+"id": "dolly-13828",
+"cut": false,
+"tokens": 935
+},
+{
+"kind": "instructions",
+"id": "dolly-9973",
+"cut": false,
+"tokens": 580
+},
+{
+"kind": "instructions",
+"id": "dolly-9930",
+"cut": false,
+"tokens": 1088
+},
+{
+"kind": "instructions",
+"id": "dolly-1888",
+"cut": false,
+"tokens": 575
+},
+{
+"kind": "instructions",
+"id": "dolly-2333",
+"cut": false,
+"tokens": 601
+},
+{
+"kind": "instructions",
+"id": "dolly-13997",
+"cut": false,
+"tokens": 1077
+},
+{
+"kind": "instructions",
+"id": "dolly-8386",
+"cut": false,
+"tokens": 657
+},
+{
+"kind": "instructions",
+"id": "dolly-2553",
+"cut": false,
+"tokens": 14556
+},
+{
+"kind": "instructions",
+"id": "dolly-11259",
+"cut": false,
+"tokens": 308
+},
+{
+"kind": "instructions",
+"id": "dolly-9656",
+"cut": false,
+"tokens": 427
+},
+{
+"kind": "instructions",
+"id": "dolly-11704",
+"cut": false,
+"tokens": 1163
+},
+{
+"kind": "instructions",
+"id": "dolly-590",
+"cut": false,
+"tokens": 218
+},
+{
+"kind": "instructions",
+"id": "dolly-11158",
+"cut": false,
+"tokens": 275
+},
+{
+"kind": "instructions",
+"id": "dolly-6139",
+"cut": false,
+"tokens": 620
+},
+{
+"kind": "instructions",
+"id": "dolly-12663",
+"cut": false,
+"tokens": 1071
+},
+{
+"kind": "instructions",
+"id": "dolly-7484",
+"cut": false,
+"tokens": 811
+},
+{
+"kind": "instructions",
+"id": "dolly-7242",
+"cut": false,
+"tokens": 971
+},
+{
+"kind": "instructions",
+"id": "dolly-11592",
+"cut": false,
+"tokens": 253
+},
+{
+"kind": "instructions",
+"id": "dolly-8016",
+"cut": false,
+"tokens": 522
+},
+{
+"kind": "instructions",
+"id": "dolly-10137",
+"cut": false,
+"tokens": 1425
+}
+]

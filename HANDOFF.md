@@ -1,7 +1,7 @@
 # Handoff
 
-**Driving now:** speed tests (T13), then loop checks (T12c), tmux session `after`
-**Running on the 3090:** T13, then T12c for `original`, `c3` and `c2`. `pablo-swap` and `pablo-tts` are stopped and stay off afterwards, more tests are coming.
+**Driving now:** nobody
+**Running on the 3090:** nothing. `pablo-swap` and `pablo-tts` are stopped on purpose, more tests are coming.
 
 *Example: `T14 overnight scoring, tmux session k2, started Jan 5 at 9 PM, about 10 hours`*
 
@@ -18,6 +18,39 @@ Newest entry on top. Keep each one short: someone should be able to pick up from
 **Next:** task number and exact command
 **Waiting on:** question number
 -->
+
+## Jan 2, 2027, speed tests and loop checks done
+
+**Did:** T13 for all six builds, T12c for `original`, `c3` and `c2` (the two lowest drift).
+
+**Works / broke:** everything passed. All six builds say `"fits_8gb": true`. Neither candidate is more than 2 points above the original's cut-off rate.
+
+**Real numbers, speed** (`results/bench/`, 8,192 context):
+
+| Build | Tokens/sec | Card memory used |
+|---|---|---|
+| `plain-q4` | 178.9 | 4,178 MiB |
+| `c0` | 178.8 | 4,178 MiB |
+| `c2` | 178.5 | 4,178 MiB |
+| `c1` | 176.2 | 4,262 MiB |
+| `c4` | 176.2 | 4,264 MiB |
+| `c3` | 176.0 | 4,262 MiB |
+
+**Real numbers, loop check** (`results/loopcheck/`, 16,384 token limit):
+
+| Build | Cut off | Average length | Longest 10% start at |
+|---|---|---|---|
+| `original` | 1 of 134 | 1,129 | 2,113 |
+| `c3` | 1 of 134 | 1,310 | 2,536 |
+| `c2` | 0 of 134 | 1,184 | 1,940 |
+
+`c3`'s answers averaged 16% longer than the original's. One run each, so it may be chance.
+
+**Decided:** nothing. Gate 4 is still open, and the C17 overlap check has to come first.
+
+**Next:** decide on `max_tokens` (entry below), rerun the pilot, then T09.
+
+**Waiting on:** T02 for GPQA, and the `max_tokens` decision.
 
 ## Jan 2, 2027, overnight rerun finished
 

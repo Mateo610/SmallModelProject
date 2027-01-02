@@ -1,0 +1,14 @@
+{
+ "build": "c2",
+ "machine": "pablo",
+ "ctx": 8192,
+ "compressed_kv": false,
+ "full_context_ok": true,
+ "model_gpu_mib": 4178,
+ "fits_8gb": true,
+ "peak_gpu_mib": 4258,
+ "gpu_mib_before": 80,
+ "prompt_tps": 8885.3,
+ "gen_tps": 178.5,
+ "first_token_s": 0.236
+}

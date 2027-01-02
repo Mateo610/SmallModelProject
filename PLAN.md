@@ -396,6 +396,7 @@ We share the whole project, so we should both be able to explain all of it. Befo
 | Dec 30 | Add learned rounding (AutoRound) and a loop check. Drop the hand-made recipe. | A review found we only chose bits per layer and never improved the rounding |
 | Dec 30 | Section 2 additions approved: no rambling (must), lower drift than C0 (target) | Closes two holes found in the review |
 | Dec 31 | Gate 1 passed. Build from IFM's current weights, `SOURCE` unchanged. Official Q4 and Sakura are shown as "older weights". Bartowski's IQ4_XS and Q4_K_S join T12. | IFM's GGUF is `DIFFERENT TRAINING`, bartowski's is `SAME WEIGHTS` (`results/gate1.txt`) |
+| Jan 2 | Raise `max_tokens` from 16,384 to 24,576, before Gate 2 | The first pilot failed the 5% cut-off limit on 3 of 4 rows |
 | Jan 2 | Every build is served with the chat template from IFM's current release (`scripts/serve.sh`) | The copies inside the files differ (C16). One template means every build sees the same prompts. |
 | Jan 2 | Build before GPQA access comes through. Check the calibration prompts against GPQA afterwards. | Building doesn't use GPQA, except to rule out overlapping prompts |
 | Jan 2 | Aim 64 KB under the size limit instead of 4 KB | Our files carry a longer chat template than Sakura's, which would have pushed `c3` over the limit |

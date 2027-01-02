@@ -170,7 +170,7 @@ Pick 10 per test from `results/pilot/original/`, a mix of right and wrong. For e
 | Check | Pass | If not |
 |---|---|---|
 | Readable answers | 95% or more per test | Fix `eval/questions.py`, delete the pilot folders, redo T07 |
-| Cut-off answers | 5% or fewer per test | Raise `max_tokens` to 24576, delete the pilot folders, redo T07 |
+| Cut-off answers | 5% or fewer per test | Raised to 24,576 on Jan 2. MBPP still fails, see Q11 |
 | Total time | 72 hours or less | Use the cut list in `PLAN.md` |
 
 **After this gate, the settings, prompts and win rules are locked.**

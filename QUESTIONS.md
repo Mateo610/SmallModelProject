@@ -14,12 +14,13 @@
 | **Q8** | Where do backups of `results/raw/` go? | T14 | A laptop, every morning, by whoever's driving |
 | **Q9** | What's the released model called? | T19 | `K2-Horizon-3.7B-Q4-Rebuilt-GGUF` |
 | **Q10** | 🛑 Whose Hugging Face account hosts it, and how are we both credited? To settle near the end. | T19 | None |
+| **Q11** | 🛑 MBPP still fails the 5% cut-off limit at 24,576 tokens (original 3 of 40, official Q4 6 of 40). Accept it, or change the test? | Gate 2 | None. Claude suggests accepting it, counting cut-offs as wrong for every build, and publishing the cut-off rate. Most are unclear questions, so a higher limit is unlikely to fix it. |
 
 ## Concerns
 
 | # | Concern | Why it matters | How we'll know | Plan |
 |---|---|---|---|---|
-| **C1** | Long answers get cut off. We stop at 16,384 tokens, and IFM recommends at least 32,768. | Cut-off answers count as wrong, and a 4-bit build may ramble more | Cut-off rate in T08 | Raise it to 24,576 at Gate 2. After that it's locked. |
+| **C1** | Long answers get cut off. We stopped at 16,384 tokens, and IFM recommends at least 32,768. | Cut-off answers count as wrong, and a 4-bit build may ramble more | Cut-off rate in T08 | Raised to 24,576 on Jan 2. IFEval passes, MBPP doesn't (Q11). Locks at Gate 2. |
 | **C2** | The gap is smaller in our tests than in IFM's | There'd be less to win back | Gate 3 | Lead with drift, size and speed |
 | **C3** | C0 does as well as our custom builds | Our recipe adds nothing | T12 | Report it. It's useful and easy to copy. |
 | **C4** | Lower drift doesn't mean better scores | We pick by drift but claim scores | T16 | Report both, even if they disagree |
@@ -46,7 +47,7 @@ These work on a tiny stand-in model or fake answers only. Tick them off the firs
 - [x] `download.sh` file names and conversion (T03)
 - [ ] Both of us working in one folder on Pablo (T01)
 - [x] K2's thinking is kept apart from its answers (T05)
-- [ ] 8 questions at once fit on the 3090 with the full-size model (T05). With all 8 slots set up it uses 20.5 of 24 GB, but we've only asked one question at a time so far. T07 will prove it.
+- [x] 8 questions at once fit on the 3090 with the full-size model (T07). When long answers fill the shared context, the server pauses some and recomputes them.
 - [ ] The three test downloads (T06)
 - [x] Marking code answers in Docker (T08)
 - [x] AutoRound on the real K2 model and its own code (T11)

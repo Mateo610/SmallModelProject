@@ -1,7 +1,7 @@
 # Handoff
 
-**Driving now:** pilot rerun at 24,576 tokens (T07), tmux session `pilot24`
-**Running on the 3090:** the pilot rerun. `pablo-swap` and `pablo-tts` are stopped on purpose, more tests are coming.
+**Driving now:** nobody
+**Running on the 3090:** nothing. `pablo-swap` and `pablo-tts` are stopped on purpose, more tests are coming.
 
 *Example: `T14 overnight scoring, tmux session k2, started Jan 5 at 9 PM, about 10 hours`*
 
@@ -18,6 +18,44 @@ Newest entry on top. Keep each one short: someone should be able to pick up from
 **Next:** task number and exact command
 **Waiting on:** question number
 -->
+
+## Jan 2, 2027, pilot rerun at 24,576 tokens, stopped before Gate 2
+
+**Did:** read the cut-off answers from the first pilot, raised `max_tokens` from 16,384 to 24,576, reran MBPP and IFEval, and marked them. The first pilot is kept in `results/pilot_16k/` (Pablo only) and `results/scores_pilot_16k/`.
+
+**Works / broke:** IFEval now passes for both builds. **MBPP still fails the 5% cut-off limit for both.**
+
+**Real numbers** (`python eval/health.py --pilot`, 40 answers per row, so one answer is 2.5%):
+
+| Build | Test | Readable | Cut off at 16,384 | Cut off at 24,576 | Avg tokens now | OK now? |
+|---|---|---|---|---|---|---|
+| original | MBPP | 100% | 4 of 40 | 3 of 40 | 2,794 | NO |
+| original | IFEval | 100% | 0 of 40 | 1 of 40 | 1,720 | yes |
+| official-q4 | MBPP | 100% | 6 of 40 | 6 of 40 | 4,891 | NO |
+| official-q4 | IFEval | 100% | 4 of 40 | 2 of 40 | 2,294 | yes |
+
+It estimates 16 GPU hours for all 8 scoring runs, without GPQA.
+
+**Loops or just long?** Measured by how much of the last 1,500 words repeats, then read by eye.
+
+| Build | Test | First pilot | Rerun |
+|---|---|---|---|
+| original | MBPP | 4 long | 3 long |
+| original | IFEval | none cut off | 1 long |
+| official-q4 | MBPP | 6 long | 1 loop (122), 5 long |
+| official-q4 | IFEval | 4 loops | 2 loops |
+
+- The long MBPP answers mostly can't work out what the question wants from its wording and examples, and keep trying theories. Questions 31, 122 and 218 cut off both builds in both pilots.
+- The original never looped. The official Q4 did, but it was made from older weights, so this doesn't prove that shrinking the model caused it.
+- The same seeds gave different answers in the two pilots, so some of the change between them is chance.
+
+**Shared context:** the 81,920 tokens shared by 8 questions filled up. The server paused 7 official Q4 answers and recomputed them. None failed, and every cut-off reached the full 24,576 (`results/logs/server_official-q4.log`). It only costs time.
+
+**Decided:** `max_tokens` is 24,576 (`PLAN.md` section 14). Gate 2 isn't passed and nothing is locked.
+
+**Next:** answer Q11, then T09.
+
+**Waiting on:** Q11, and T02 for GPQA. Once GPQA is in, run its part of the pilot too.
 
 ## Jan 2, 2027, speed tests and loop checks done
 

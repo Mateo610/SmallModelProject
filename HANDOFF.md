@@ -1,7 +1,7 @@
 # Handoff
 
 **Driving now:** nobody
-**Running on the 3090:** nothing. `pablo-swap` and `pablo-tts` are stopped on purpose, more tests are coming.
+**Running on the 3090:** nothing. `pablo-swap` and `pablo-tts` were stopped for the tests. They can run until the next job, then stop them again.
 
 *Example: `T14 overnight scoring, tmux session k2, started Jan 5 at 9 PM, about 10 hours`*
 
@@ -18,6 +18,29 @@ Newest entry on top. Keep each one short: someone should be able to pick up from
 **Next:** task number and exact command
 **Waiting on:** question number
 -->
+
+## Jan 2, 2027, START HERE: what's left before Gate 2
+
+Nothing needs the 3090 right now. The builds, drift, speed and loop checks are done. `c3` leads, but it isn't picked until Gate 4.
+
+**A person has to:**
+1. Get GPQA access (T02). Accept the terms on the website, then run `hf auth login` on Pablo with the same account.
+2. Answer Q11: accept the MBPP cut-offs, or change the test?
+3. Check answers by hand (T09). The MBPP and IFEval part (20 answers) doesn't need GPQA. Claude can show them one at a time, but a person decides if the marker got each one right.
+
+**Once GPQA access works** (in `tmux`, `.venv` active):
+```bash
+systemctl --user stop pablo-swap pablo-tts
+python eval/get_data.py && python calib/make_text.py --check
+PILOT=1 scripts/score_build.sh original=models/source/k2-main-bf16.gguf official-q4=models/ifm/K2-Horizon-4B-Q4_K_M.gguf
+python eval/mark.py --pilot && bash eval/mark_mbpp.sh --pilot && python eval/mark.py --pilot
+python eval/health.py --pilot
+```
+It keeps the finished answers and adds only GPQA. If `--check` finds an overlap, stop and see T06.
+
+**Then:** the last 10 of T09, Gate 2 (ask first), and T14 overnight. Use `health.py`'s new hours estimate to plan it.
+
+**Worth knowing:** in the 24,576 pilot, the original and the official Q4 each got 62 of 80 right (MBPP 33 and 29, IFEval 29 and 33). That's far too few to conclude anything, but the gap may be small in our tests (C2, Gate 3).
 
 ## Jan 2, 2027, pilot rerun at 24,576 tokens, stopped before Gate 2
 

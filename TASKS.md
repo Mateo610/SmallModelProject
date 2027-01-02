@@ -163,6 +163,8 @@ python eval/health.py --pilot
 ### T09 Check 30 answers by hand 💻
 Pick 10 per test from `results/pilot/original/`, a mix of right and wrong. For each one, did the marker get it right?
 
+No GPQA yet? Do the 20 from MBPP and IFEval now and the last 10 later.
+
 **Done when:** all 30 are checked. **Any marking mistake must be fixed before Gate 2.** Don't paste GPQA text into the repo.
 
 ### 🚦 Gate 2: is the test usable?
@@ -263,11 +265,11 @@ scripts/score_build.sh \
   original=models/source/k2-main-bf16.gguf \
   plain-q4=models/ours/plain-q4.gguf \
   original-again=models/source/k2-main-bf16.gguf \
-  bartowski=models/bartowski/K2-Horizon-3.7B-IQ4_XS.gguf \
+  bartowski=models/bartowski/K2-Horizon-3.7B-Q4_K_S.gguf \
   official-q4=models/ifm/K2-Horizon-4B-Q4_K_M.gguf \
   sakura=models/sakura/Sakura-K2-Horizon-3.7B-2.77GiB.gguf
 ```
-If bartowski's Q4_K_S drifted less in T12, use that file instead.
+We use bartowski's Q4_K_S because it drifted less than his IQ4_XS in T12.
 
 **Need the card during the day?** Press Ctrl+C. Run the same command later to carry on.
 **Every morning:** copy `results/raw/` to a second machine. It isn't in Git.

@@ -42,6 +42,12 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 
 T04 and T15 were dropped with the Windows PC. Gate 4 can come before Gate 3. Building happens by day and scoring by night.
 
+**No GPQA yet? Run this.** It does everything that doesn't need GPQA: T07 on MBPP and IFEval, then T10, T11, T12 and T12b. It takes roughly 7–12 hours. If one step fails, the steps that don't depend on it still run.
+```bash
+systemctl --user stop pablo-swap pablo-tts; scripts/overnight.sh; systemctl --user start pablo-swap pablo-tts
+```
+The last lines say `ok` or `FAILED` for each step. They're also saved in `results/logs/overnight.txt`. Safe to rerun: finished work is kept.
+
 **Can happen at the same time:** T09 while Pablo builds. Drafts of T19 and T21 any time, with blanks for numbers.
 
 ---
@@ -137,13 +143,15 @@ Bartowski's line decides whether his builds go in T12: only if it says `SAME WEI
 python eval/get_data.py
 ```
 **Done when:** it prints 500, 541 and 198 questions with no "check this".
-**If GPQA fails:** T02 isn't finished for the account logged in on Pablo.
+**If GPQA fails:** T02 isn't finished for the account logged in on Pablo. Carry on with `scripts/overnight.sh` (see the top).
+**If T10 ran before GPQA arrived:** run `python calib/make_text.py --check` once you have it. If it finds an overlap, delete `calib/*.txt` and `models/ours/`, then redo T10 to T12.
 
 ### T07 Run the pilot 🐧
 ```bash
 PILOT=1 scripts/score_build.sh original=models/source/k2-main-bf16.gguf official-q4=models/ifm/K2-Horizon-4B-Q4_K_M.gguf
 ```
 **Done when:** it prints `All done.`
+**Started without GPQA?** Run the same command once GPQA is downloaded. It keeps the finished answers and adds only GPQA.
 
 ### T08 Mark the pilot 🐧
 ```bash
@@ -177,7 +185,7 @@ scripts/serve.sh models/source/k2-main-bf16.gguf --special    # window 1
 python calib/make_text.py                                     # window 2
 ```
 **Done when:** `calib/calib.txt` exists, and each type reports at least 18,500 held-out tokens. Stop the server, then commit `calib/prompts.json`.
-**If there are too few tokens:** run it again with `--heldout 45`.
+**If there are too few tokens:** run it again with `--heldout 40` (the most the code prompts allow).
 
 ### T11 Build the candidates 🐧
 ```bash

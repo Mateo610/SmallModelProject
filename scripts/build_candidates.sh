@@ -24,7 +24,7 @@ round() { local name=$1 layout=$2; [ -f "$OUT/$name.gguf" ] && return
 
 if [ -n "${CAP:-}" ]; then WANT=${ONLY:-"c1 c3 c4"}; else
   q plain-q4; CAP=$(stat -c %s "$OUT/plain-q4.gguf"); WANT=${ONLY:-"c0 c1 c2 c3 c4"}; fi
-echo "Size limit: $CAP bytes"; T=$((CAP - 4096))          # room for labels the importance matrix adds
+echo "Size limit: $CAP bytes"; T=$((CAP - 65536))         # 64 KB of room for labels, and for a longer chat template than the file we're matching
 for c in $WANT; do case $c in
   c0) q c0 --imatrix "$IM" ;;
   c1) q c1 --imatrix "$IM" --target-size $T --target-scoring measured --target-exclude $NOT_K ;;

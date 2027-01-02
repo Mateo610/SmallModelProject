@@ -8,6 +8,9 @@ Then:
 Writes calib/calib.txt (for the importance matrix), calib/heldout_*.txt (for drift) and
 calib/prompts.json (which prompts went where; safe to commit).
 Run eval/get_data.py first so prompts that overlap with our tests can be dropped.
+
+Made the text before GPQA was downloaded? Check it afterwards, no server needed:
+    python calib/make_text.py --check
 """
 import argparse, concurrent.futures as cf, json, pathlib, random, re
 import requests
@@ -32,6 +35,17 @@ def load_prompts():
         "instructions": [(f"dolly-{i}", (r["instruction"] + "\n\n" + r["context"]).strip()) for i, r in enumerate(inst)],
     }
 
+def check(pool, banned):
+    """Did any prompt we already used overlap with a test we have now?"""
+    text = {i: p for items in pool.values() for i, p in items}
+    used = json.loads((HERE / "prompts.json").read_text(encoding="utf-8"))
+    ids = [i for kind in used.values() for part in kind.values() for i in part]
+    ids += [i for items in json.loads((HERE / "loop_prompts.json").read_text(encoding="utf-8")).values() for i, _ in items]
+    bad = [i for i in ids if grams(text[i]) & banned]
+    print(f"Checked {len(ids)} prompts: {len(bad)} overlap with a test {bad[:5] if bad else ''}")
+    if bad:
+        raise SystemExit("Make the text again, then rebuild the candidates.")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://127.0.0.1:8080")
@@ -41,13 +55,20 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=2048)
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--prompts", help="JSON file {type: [[id, prompt], ...]} instead of the public datasets")
+    ap.add_argument("--check", action="store_true", help="only check prompts already used against the tests")
     a = ap.parse_args()
 
     tests = [json.loads(l) for p in DATA.glob("*.jsonl") for l in p.open(encoding="utf-8")]
     if not tests:
         raise SystemExit("No test questions in eval/data. Run eval/get_data.py first so overlaps can be removed.")
     banned = set().union(*(grams(t["prompt"]) for t in tests))
+    missing = [t for t in ("gpqa", "mbpp", "ifeval") if not (DATA / f"{t}.jsonl").exists()]
+    if missing:
+        if a.check: raise SystemExit(f"Still missing: {missing}. Run eval/get_data.py first.")
+        print(f"WARNING: no questions for {missing} yet, so overlaps with it can't be checked. Run with --check once you have them.")
     pool = json.loads(pathlib.Path(a.prompts).read_text(encoding="utf-8")) if a.prompts else load_prompts()
+    if a.check:
+        return check(pool, banned)
 
     s = requests.Session()
     def answer(prompt):

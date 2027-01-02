@@ -3,11 +3,13 @@
 #   scripts/score_build.sh original=models/source/k2-main-bf16.gguf plain-q4=models/ours/plain-q4.gguf
 #   PILOT=1 scripts/score_build.sh original=models/source/k2-main-bf16.gguf
 #   DEEP=1 scripts/score_build.sh ...      extra runs, only for the Sakura matchup
+#   TESTS=mbpp,ifeval scripts/score_build.sh ...   only some tests. Run again without it later to add the rest.
 # Safe to stop and rerun: finished answers are kept. A build called original-again gets its own random seeds.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 PORT=${PORT:-8080}; URL=http://127.0.0.1:$PORT; mkdir -p results/logs; failed=()
-[ $# -gt 0 ] || { sed -n 2,6p "$0"; exit 1; }
+[ $# -gt 0 ] || { sed -n 2,7p "$0"; exit 1; }
+for t in $(tr , ' ' <<< "${TESTS:-gpqa,mbpp,ifeval}"); do [ -s "eval/data/$t.jsonl" ] || { echo "No questions for $t yet. Run eval/get_data.py, or set TESTS to skip it."; exit 1; }; done
 for pair in "$@"; do [ -f "${pair#*=}" ] || { echo "Not found: ${pair#*=}"; exit 1; }; done
 curl -sf --noproxy '*' "$URL/health" >/dev/null && { echo "Something is already running on port $PORT. Stop it first."; exit 1; }
 trap '[ -n "${pid:-}" ] && kill "$pid" 2>/dev/null' EXIT
@@ -20,7 +22,7 @@ for pair in "$@"; do
     kill -0 $pid 2>/dev/null || break
     sleep 1
   done
-  args=(--build "$name" --url "$URL" --concurrency "${SLOTS:-8}")
+  args=(--build "$name" --url "$URL" --concurrency "${SLOTS:-8}" --tests "${TESTS:-gpqa,mbpp,ifeval}")
   [ -n "${PILOT:-}" ] && args+=(--pilot)
   [ -n "${DEEP:-}" ] && args+=(--deep)
   [ "$name" = original-again ] && args+=(--seed-set 2)

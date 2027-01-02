@@ -34,7 +34,8 @@
 | **C9** | Someone publishes the same thing first | Less attention | Check Hugging Face at Gates 1, 4 and 5 | Publish anyway. Credit them and compare. |
 | **C10** | GPQA questions leak into this public repo | Breaks the dataset's terms | Check before every push | `.gitignore` covers the folders. Never paste questions into notes. |
 | **C11** | A person or Claude changes the prompts halfway through | Scores stop being comparable | `score.py` refuses to mix them | Locked at Gate 2 |
-| **C16** | Each file carries its own chat template, and they differ: ours, bartowski's, and the one shared by IFM's official Q4 and Sakura | `serve.sh` uses the file's own template, so builds could see different prompts | Render one question per test with each template before T07. One simple question came out identical for ours and the official Q4 in T05. | If they differ, serve every build with our file's template. Decide before Gate 2. |
+| **C16** | Each file carries its own chat template, and they differ | Builds could see different prompts | Fixed Jan 2 | `serve.sh` now gives every build the template from IFM's current release |
+| **C17** | The calibration text may be made before GPQA is downloaded | A calibration prompt could overlap with a test question | `python calib/make_text.py --check` | Run it as soon as GPQA arrives, before Gate 4. If it finds an overlap, redo T10 to T12. |
 
 ## Not proven yet
 

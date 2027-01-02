@@ -17,7 +17,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--pilot", action="store_true"); a = ap.parse_args()
     raw = RESULTS / ("pilot" if a.pilot else "raw")
     out_dir = RESULTS / ("scores_pilot" if a.pilot else "scores"); out_dir.mkdir(parents=True, exist_ok=True)
-    data = {t: {r["id"]: r for r in map(json.loads, (HERE / f"data/{t}.jsonl").open(encoding="utf-8"))} for t in TESTS}
+    data = {t: {r["id"]: r for r in map(json.loads, (HERE / f"data/{t}.jsonl").open(encoding="utf-8"))} for t in TESTS if (HERE / f"data/{t}.jsonl").exists()}
     ran_path, jobs_path = raw / "mbpp_ran.json", raw / "mbpp_jobs.json"
     ran = json.loads(ran_path.read_text()) if ran_path.exists() else {}
     jobs, waiting = {}, 0

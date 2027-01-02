@@ -19,6 +19,18 @@ Newest entry on top. Keep each one short: someone should be able to pick up from
 **Waiting on:** question number
 -->
 
+## Jan 2, 2027, working around GPQA, no hardware
+
+**Did:** GPQA access is stuck on a Hugging Face login, so I added `scripts/overnight.sh`. It runs everything that doesn't need GPQA: the pilot on MBPP and IFEval, then T10, T11, T12 and T12b. Every build now uses the same chat template (C16).
+
+**Works / broke:** the whole script passes on tiny stand-in models, including a rerun after a forced failure. It also turned up a bug: `c3` would have gone over Sakura's file size because its chat template is longer. Fixed by leaving 64 KB of room.
+
+**Not run yet:** any of it on the real model.
+
+**Next:** in `tmux`, with `.venv` active: `systemctl --user stop pablo-swap pablo-tts; scripts/overnight.sh; systemctl --user start pablo-swap pablo-tts`. Then mark the pilot (T08).
+
+**Waiting on:** T02. Once GPQA is in: `python eval/get_data.py`, `python calib/make_text.py --check`, then T07 again.
+
 ## Dec 31, 2026, T05 done, T06 partly done
 
 **Did:** Smoke test on the full-size model and the official Q4. Downloaded MBPP and IFEval.

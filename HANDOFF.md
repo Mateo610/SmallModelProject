@@ -19,6 +19,18 @@ Newest entry on top. Keep each one short: someone should be able to pick up from
 **Waiting on:** question number
 -->
 
+## Jan 2, 2027, first overnight run
+
+**Did:** calibration text, `plain-q4`, `c0`, `c1`, `c4` and their drift, plus bartowski's two builds.
+
+**Works / broke:** learned rounding crashed on layer 1 of 36: `TypeError: argument of type 'NoneType' is not iterable`. AutoRound expects a list of shared layers and K2 leaves it empty. Reproduced on the toy model and fixed in `scripts/autoround_k2.py`. Not rerun on the real model yet. `c2`, `c3` and the Sakura matchup are still missing because of it.
+
+**Real numbers** (`results/drift/table.md`, lower is better): `c4` 0.01274, `c1` 0.01280 (a tie), bartowski Q4_K_S 0.01611, `c0` 0.01791, bartowski IQ4_XS 0.02191, `plain-q4` 0.05779.
+
+**Next:** run the same overnight command again. It keeps what's finished and does `c2`, `c3`, drift and the Sakura matchup.
+
+**Waiting on:** T02 for GPQA. The pilot's result isn't in the repo: check `results/logs/overnight.txt`.
+
 ## Jan 2, 2027, working around GPQA, no hardware
 
 **Did:** GPQA access is stuck on a Hugging Face login, so I added `scripts/overnight.sh`. It runs everything that doesn't need GPQA: the pilot on MBPP and IFEval, then T10, T11, T12 and T12b. Every build now uses the same chat template (C16).

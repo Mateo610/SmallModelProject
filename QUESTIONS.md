@@ -36,6 +36,7 @@
 | **C11** | A person or Claude changes the prompts halfway through | Scores stop being comparable | `score.py` refuses to mix them | Locked at Gate 2 |
 | **C16** | Each file carries its own chat template, and they differ | Builds could see different prompts | Fixed Jan 2 | `serve.sh` now gives every build the template from IFM's current release |
 | **C17** | The calibration text may be made before GPQA is downloaded | A calibration prompt could overlap with a test question | `python calib/make_text.py --check` | Run it as soon as GPQA arrives, before Gate 4. If it finds an overlap, redo T10 to T12. |
+| **C18** | Our tuning text and our drift text come from the same three prompt sets (different prompts). bartowski and Sakura tuned on other text. | Our drift lead may look a bit bigger than it is | Test scores (T14, T16) don't share this | Say so next to the drift table when we publish |
 
 ## Not proven yet
 
@@ -48,9 +49,9 @@ These work on a tiny stand-in model or fake answers only. Tick them off the firs
 - [ ] 8 questions at once fit on the 3090 with the full-size model (T05). With all 8 slots set up it uses 20.5 of 24 GB, but we've only asked one question at a time so far. T07 will prove it.
 - [ ] The three test downloads (T06)
 - [ ] Marking code answers in Docker (T08)
-- [ ] AutoRound on the real K2 model and its own code (T11). It works on a tiny model built the same way.
+- [ ] AutoRound on the real K2 model and its own code (T11). On Jan 2 it finished learning the first of 36 layers, then crashed while saving it. Fixed, not rerun yet.
 - [ ] AutoRound fits in 24 GB (T11)
-- [ ] The damage test inside the matrix step finishes in reasonable time (T11)
+- [x] The damage test inside the matrix step finishes in reasonable time (T11): about 10 minutes
 
 ## Answered
 

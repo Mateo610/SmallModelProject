@@ -21,9 +21,9 @@ Work top to bottom. `python scripts/status.py` shows what's really finished on e
 | [ ] | **T08** Mark the pilot | 🐧 | T07 | 5 min | 5 min |
 | [ ] | **T09** Check 30 answers by hand | 💻 | T08 | 45 min | |
 | | 🚦 **Gate 2:** is the test usable? | 💻 | T09 | 15 min | |
-| [ ] | **T10** Make calibration text | 🐧 | T06, Gate 1 | 5 min | 1 hr |
-| [ ] | **T11** Build the candidates | 🐧 | T10 | 5 min | 2–5 hr |
-| [ ] | **T12** Measure drift | 🐧 | T11 | 5 min | 1 hr |
+| [x] | **T10** Make calibration text | 🐧 | T06, Gate 1 | 5 min | 1 hr |
+| [~] | **T11** Build the candidates | 🐧 | T10 | 5 min | 2–5 hr |
+| [~] | **T12** Measure drift | 🐧 | T11 | 5 min | 1 hr |
 | [ ] | **T12b** Sakura matchup | 🐧 | T11 | 5 min | 2–4 hr |
 | [ ] | **T12c** Loop check | 🐧 | T12 | 10 min | 1–2 hr |
 | [ ] | **T13** Speed-test candidates | 🐧 | T11 | 5 min | 15 min |

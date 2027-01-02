@@ -48,6 +48,7 @@ convert._should_keep_recipe_qtype = lambda *_, **__: False       # don't swap ou
 
 tok = AutoTokenizer.from_pretrained(a.hf, trust_remote_code=True)
 model = AutoModelForCausalLM.from_pretrained(a.hf, trust_remote_code=True, dtype="auto")
+if model._tied_weights_keys is None: model._tied_weights_keys = {}      # K2 shares no layers and leaves this empty, which crashes AutoRound
 missing = sorted(set(want) - {n for n, _ in model.named_modules()})
 if missing: sys.exit(f"Layer names don't match the model: {missing[:3]}")
 

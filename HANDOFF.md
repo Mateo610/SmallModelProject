@@ -1,7 +1,7 @@
 # Handoff
 
-**Driving now:** overnight rerun, tmux session `overnight`, started Jan 2 at 1:13 AM
-**Running on the 3090:** `scripts/overnight.sh` (c2, c3, drift, Sakura matchup). `pablo-swap` and `pablo-tts` are stopped and stay off afterwards, more tests are coming.
+**Driving now:** speed tests (T13), then loop checks (T12c), tmux session `after`
+**Running on the 3090:** T13, then T12c for `original`, `c3` and `c2`. `pablo-swap` and `pablo-tts` are stopped and stay off afterwards, more tests are coming.
 
 *Example: `T14 overnight scoring, tmux session k2, started Jan 5 at 9 PM, about 10 hours`*
 
@@ -18,6 +18,50 @@ Newest entry on top. Keep each one short: someone should be able to pick up from
 **Next:** task number and exact command
 **Waiting on:** question number
 -->
+
+## Jan 2, 2027, overnight rerun finished
+
+**Did:** `c2`, `c3`, their drift, the Sakura matchup (T12b), and marked the MBPP and IFEval pilot (T08).
+
+**Works / broke:** every overnight step says `ok`. The AutoRound fix holds on the real model. The pilot **fails the cut-off check**: the limit is 5% per test, and only the original on IFEval passes.
+
+**Real numbers, drift** (lower is better):
+
+| Comparison | Build | Mean drift | ± |
+|---|---|---|---|
+| Ours (`results/drift/table.md`) | `c3` | 0.00806 | 0.00032 |
+| | `c2` | 0.01055 | 0.00025 |
+| | `c4` | 0.01274 | 0.00050 |
+| | `c1` | 0.01280 | 0.00052 |
+| | bartowski Q4_K_S | 0.01611 | 0.00029 |
+| | `c0` | 0.01791 | 0.00038 |
+| | bartowski IQ4_XS | 0.02191 | 0.00069 |
+| | `plain-q4` | 0.05779 | 0.00106 |
+| Sakura's size (`results/drift_sakura/table.md`) | `c3` | 0.01020 | 0.00018 |
+| | `c4` | 0.01509 | 0.00034 |
+| | `c1` | 0.01647 | 0.00074 |
+| | Sakura | 0.01976 | 0.00045 |
+
+`c3` beats Sakura on drift by the rule in T12b. C18 applies: our tuning and drift text come from the same prompt sets. Drift isn't a test score.
+
+**Real numbers, pilot** (`python eval/health.py --pilot`, 40 answers per row, so one answer is 2.5%):
+
+| Build | Test | Readable | Cut off | Avg tokens | OK? |
+|---|---|---|---|---|---|
+| official-q4 | MBPP | 100% | 15% | 3,396 | NO |
+| official-q4 | IFEval | 100% | 10% | 3,071 | NO |
+| original | MBPP | 100% | 10% | 2,481 | NO |
+| original | IFEval | 100% | 0% | 1,082 | yes |
+
+It estimates 13 GPU hours for all 8 scoring runs, without GPQA.
+
+**Also noticed:** `c0.gguf` is 192 bytes bigger than `plain-q4.gguf`, the size limit for the builds.
+
+**Decided:** nothing. `eval/settings.json` is unchanged.
+
+**Next:** the team decides whether to raise `max_tokens` to 24,576, as `PLAN.md` Gate 2 and C1 say, and rerun the pilot. Then T09.
+
+**Waiting on:** T02 for GPQA, and the `max_tokens` decision.
 
 ## Jan 2, 2027, first overnight run
 

@@ -1,9 +1,9 @@
-0.00.484.603 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
-0.00.768.869 I cmn          init: llama threadpool init, n_threads = 8
-0.00.818.159 I 
-0.00.818.245 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CUDA : ARCHS = 860 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
-0.01.061.075 I kl_divergence: computing over 9 chunks, n_ctx=2048, batch_size=2048, n_seq=1
-0.01.903.199 I kl_divergence: 0.84 seconds per pass - ETA 0.12 minutes
+0.00.484.238 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.00.897.130 I cmn          init: llama threadpool init, n_threads = 8
+0.00.946.951 I 
+0.00.947.035 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CUDA : ARCHS = 860 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.183.319 I kl_divergence: computing over 9 chunks, n_ctx=2048, batch_size=2048, n_seq=1
+0.02.010.082 I kl_divergence: 0.83 seconds per pass - ETA 0.12 minutes
 
 chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
    1       2.2172 ±    0.0690       0.01726 ±    0.00412       0.01104 ±    0.00058     3.673 ±  0.239 %    94.917 ±  0.687 %

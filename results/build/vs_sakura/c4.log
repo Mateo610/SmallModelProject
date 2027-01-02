@@ -1,0 +1,1146 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24115 MiB):
+ggml_cuda_init: driver 13.0, runtime 13.0
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24115 MiB
+version: 1.2.0-dev (build 1, commit 2bbde6c)
+built with GNU 13.3.0 for Linux x86_64
+llama_quantize: quantizing 'models/ifm/K2-Horizon-4B-BF16.gguf' to 'models/vs_sakura/c4.tmp.gguf' as F16
+llama_model_loader: loaded meta data with 31 key-value pairs and 327 tensors from models/ifm/K2-Horizon-4B-BF16.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = k2-horizon
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Checkpoint_0010000
+llama_model_loader: - kv   3:                         general.size_label str              = 5.1B
+llama_model_loader: - kv   4:                     k2-horizon.block_count u32              = 36
+llama_model_loader: - kv   5:                  k2-horizon.context_length u32              = 524288
+llama_model_loader: - kv   6:                k2-horizon.embedding_length u32              = 2560
+llama_model_loader: - kv   7:             k2-horizon.feed_forward_length u32              = 10240
+llama_model_loader: - kv   8:            k2-horizon.attention.head_count u32              = 32
+llama_model_loader: - kv   9:         k2-horizon.attention.head_count_kv u32              = 8
+llama_model_loader: - kv  10:                  k2-horizon.rope.freq_base f32              = 10000000.000000
+llama_model_loader: - kv  11: k2-horizon.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  12:                    k2-horizon.expert_count u32              = 0
+llama_model_loader: - kv  13:               k2-horizon.expert_used_count u32              = 0
+llama_model_loader: - kv  14:            k2-horizon.attention.key_length u32              = 128
+llama_model_loader: - kv  15:          k2-horizon.attention.value_length u32              = 128
+llama_model_loader: - kv  16:                          general.file_type u32              = 32
+llama_model_loader: - kv  17:     k2-horizon.attention.group_norm_groups u32              = 2
+llama_model_loader: - kv  18:            k2-horizon.rope.dimension_count u32              = 128
+llama_model_loader: - kv  19:               general.quantization_version u32              = 2
+llama_model_loader: - kv  20:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  21:                         tokenizer.ggml.pre str              = k2-horizon
+llama_model_loader: - kv  22:                      tokenizer.ggml.tokens arr[str,250624]  = ["<|ifm|begin_of_text|>", "<|ifm|endo...
+llama_model_loader: - kv  23:                  tokenizer.ggml.token_type arr[i32,250624]  = [3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  24:                      tokenizer.ggml.merges arr[str,249742]  = ["Ġ Ġ", "Ø §", "Ù Ħ", "ĠĠ Ġ�...
+llama_model_loader: - kv  25:                tokenizer.ggml.bos_token_id u32              = 0
+llama_model_loader: - kv  26:                tokenizer.ggml.eos_token_id u32              = 1
+llama_model_loader: - kv  27:          tokenizer.ggml.seperator_token_id u32              = 1
+llama_model_loader: - kv  28:               tokenizer.ggml.add_bos_token bool             = true
+llama_model_loader: - kv  29:               tokenizer.ggml.add_sep_token bool             = true
+llama_model_loader: - kv  30:                    tokenizer.chat_template str              = {{- bos_token }}\n{%- if tool_presenta...
+llama_model_loader: - type  f32:   73 tensors
+llama_model_loader: - type bf16:  254 tensors
+llama_model_quantize_impl: have importance matrix data with 252 entries - 252 activations and 252 statistics
+llama_model_quantize_impl: computing tensor quantization mix to achieve file size 2839.29 MiB
+	target_bpw_type: - processing tensor                                 output.weight 	(   641597440 elements)
+	target_bpw_type: - processing tensor                             token_embd.weight 	(   641597440 elements)
+	target_bpw_type: - processing tensor                           blk.0.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                      blk.0.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.0.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                           blk.0.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                         blk.0.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                         blk.0.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.0.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.1.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                      blk.1.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.1.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.1.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                         blk.1.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                         blk.1.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.1.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.2.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                      blk.2.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.2.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.2.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                         blk.2.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                         blk.2.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.2.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.3.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                      blk.3.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.3.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.3.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                         blk.3.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                         blk.3.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.3.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.4.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                      blk.4.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.4.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.4.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                         blk.4.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                         blk.4.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.4.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.5.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                      blk.5.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.5.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.5.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                         blk.5.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                         blk.5.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.5.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.6.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                      blk.6.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.6.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.6.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                         blk.6.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                         blk.6.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.6.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.7.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                      blk.7.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.7.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.7.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                         blk.7.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                         blk.7.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.7.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.8.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                      blk.8.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.8.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.8.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                         blk.8.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                         blk.8.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.8.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.9.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                      blk.9.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.9.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                           blk.9.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                         blk.9.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                         blk.9.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                           blk.9.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.10.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.10.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.10.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.10.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.10.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.10.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.10.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.11.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.11.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.11.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.11.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.11.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.11.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.11.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.12.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.12.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.12.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.12.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.12.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.12.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.12.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.13.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.13.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.13.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.13.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.13.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.13.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.13.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.14.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.14.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.14.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.14.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.14.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.14.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.14.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.15.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.15.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.15.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.15.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.15.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.15.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.15.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.16.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.16.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.16.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.16.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.16.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.16.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.16.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.17.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.17.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.17.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.17.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.17.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.17.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.17.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.18.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.18.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.18.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.18.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.18.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.18.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.18.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.19.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.19.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.19.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.19.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.19.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.19.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.19.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.20.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.20.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.20.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.20.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.20.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.20.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.20.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.21.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.21.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.21.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.21.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.21.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.21.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.21.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.22.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.22.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.22.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.22.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.22.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.22.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.22.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.23.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.23.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.23.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.23.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.23.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.23.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.23.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.24.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.24.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.24.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.24.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.24.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.24.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.24.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.25.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.25.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.25.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.25.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.25.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.25.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.25.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.26.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.26.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.26.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.26.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.26.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.26.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.26.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.27.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.27.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.27.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.27.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.27.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.27.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.27.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.28.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.28.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.28.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.28.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.28.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.28.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.28.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.29.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.29.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.29.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.29.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.29.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.29.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.29.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.30.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.30.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.30.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.30.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.30.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.30.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.30.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.31.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.31.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.31.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.31.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.31.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.31.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.31.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.32.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.32.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.32.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.32.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.32.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.32.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.32.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.33.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.33.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.33.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.33.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.33.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.33.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.33.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.34.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.34.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.34.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.34.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.34.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.34.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.34.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.35.attn_k.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                     blk.35.attn_output.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.35.attn_q.weight 	(    10485760 elements)
+	target_bpw_type: - processing tensor                          blk.35.attn_v.weight 	(     2621440 elements)
+	target_bpw_type: - processing tensor                        blk.35.ffn_down.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                        blk.35.ffn_gate.weight 	(    26214400 elements)
+	target_bpw_type: - processing tensor                          blk.35.ffn_up.weight 	(    26214400 elements)
+	target_bpw_type: measured scores for 254 tensors, 0 not probed, 0 dKL probes with no matching tensor
+	target_bpw_type: score: output.weight                 	q2_K      dkl=0.177547592323010595          err=51010.7576837904198      scale=3.48059116125282556e-06  
+	target_bpw_type: score: token_embd.weight             	q2_K      dkl=0.00461685921366729139        err=38207.7499144728426      scale=1.20835674019067419e-07  
+	target_bpw_type: score: blk.0.attn_k.weight           	q2_K      dkl=0.000979230513098927483       err=96.721187385965635       scale=1.01242606668103734e-05  
+	target_bpw_type: score: blk.0.attn_output.weight      	q2_K      dkl=0.00270476325209830989        err=270.437426014843538      scale=1.00014383806102834e-05  
+	target_bpw_type: score: blk.0.attn_q.weight           	q2_K      dkl=0.00090290311359357675        err=339.481455960687697      scale=2.65965370932700917e-06  
+	target_bpw_type: score: blk.0.attn_v.weight           	q2_K      dkl=0.00254721348741590841        err=115.314574598676714      scale=2.20892588493765185e-05  
+	target_bpw_type: score: blk.0.ffn_down.weight         	q2_K      dkl=0.00155524693273265732        err=162.013268636408782      scale=9.5995034593305598e-06   
+	target_bpw_type: score: blk.0.ffn_gate.weight         	q2_K      dkl=0.000330360029744385206       err=296.11988834414683       scale=1.11562932024493039e-06  
+	target_bpw_type: score: blk.0.ffn_up.weight           	q2_K      dkl=0.000623721584722736308       err=726.675732173855749      scale=8.58321748074438434e-07  
+	target_bpw_type: score: blk.1.attn_k.weight           	q2_K      dkl=0.000187272409815749795       err=131.551725776454219      scale=1.42356482752633527e-06  
+	target_bpw_type: score: blk.1.attn_output.weight      	q2_K      dkl=0.000847956928171389327       err=465.802860253394329      scale=1.82042018314379869e-06  
+	target_bpw_type: score: blk.1.attn_q.weight           	q2_K      dkl=0.000195210304292343597       err=517.765844416088612      scale=3.77024298527247143e-07  
+	target_bpw_type: score: blk.1.attn_v.weight           	q2_K      dkl=0.000859714399025664645       err=225.476425381162414      scale=3.81287931797010873e-06  
+	target_bpw_type: score: blk.1.ffn_down.weight         	q2_K      dkl=0.00142380704399236338        err=256.391560077703843      scale=5.55325239083866186e-06  
+	target_bpw_type: score: blk.1.ffn_gate.weight         	q2_K      dkl=0.000671103056786399518       err=427.071454275193219      scale=1.5714069626249451e-06   
+	target_bpw_type: score: blk.1.ffn_up.weight           	q2_K      dkl=0.000931343438569506507       err=635.137436056629667      scale=1.46636520805942026e-06  
+	target_bpw_type: score: blk.2.attn_k.weight           	q2_K      dkl=0.000153083098393642448       err=109.127232027720424      scale=1.40279466040847067e-06  
+	target_bpw_type: score: blk.2.attn_output.weight      	q2_K      dkl=0.000834773076442428476       err=384.426710818922516      scale=2.17147521998187496e-06  
+	target_bpw_type: score: blk.2.attn_q.weight           	q2_K      dkl=0.000175986829791667174       err=401.836330586160102      scale=4.37956492223972259e-07  
+	target_bpw_type: score: blk.2.attn_v.weight           	q2_K      dkl=0.00087438854058901846        err=193.948823489542661      scale=4.50834671155488475e-06  
+	target_bpw_type: score: blk.2.ffn_down.weight         	q2_K      dkl=0.00118775540886368962        err=190.350366758976804      scale=6.23983777434815931e-06  
+	target_bpw_type: score: blk.2.ffn_gate.weight         	q2_K      dkl=0.00123565311148743188        err=375.526784166006678      scale=3.29045267498468188e-06  
+	target_bpw_type: score: blk.2.ffn_up.weight           	q2_K      dkl=0.00108424283060643369        err=573.875148787947865      scale=1.88933574296849611e-06  
+	target_bpw_type: score: blk.3.attn_k.weight           	q2_K      dkl=0.00026083461683707094        err=98.0940527472507995      scale=2.65902579750820977e-06  
+	target_bpw_type: score: blk.3.attn_output.weight      	q2_K      dkl=0.000751429964883891283       err=423.535076670080628      scale=1.77418590873697479e-06  
+	target_bpw_type: score: blk.3.attn_q.weight           	q2_K      dkl=0.000265460291465276633       err=357.277012911165741      scale=7.43009714793157842e-07  
+	target_bpw_type: score: blk.3.attn_v.weight           	q2_K      dkl=0.000696824205563189593       err=130.895994996130327      scale=5.32349523439422122e-06  
+	target_bpw_type: score: blk.3.ffn_down.weight         	q2_K      dkl=0.00134737681539598159        err=184.153285147375129      scale=7.31660482905692401e-06  
+	target_bpw_type: score: blk.3.ffn_gate.weight         	q2_K      dkl=0.00101995441884145522        err=348.898153220706718      scale=2.92335860601775785e-06  
+	target_bpw_type: score: blk.3.ffn_up.weight           	q2_K      dkl=0.00103155300188880437        err=560.984060079196979      scale=1.83882765179312725e-06  
+	target_bpw_type: score: blk.4.attn_k.weight           	q2_K      dkl=0.000194571352768417984       err=108.582386046179366      scale=1.79192371666679048e-06  
+	target_bpw_type: score: blk.4.attn_output.weight      	q2_K      dkl=0.0004821136472018114         err=393.003715324517998      scale=1.22674068565410884e-06  
+	target_bpw_type: score: blk.4.attn_q.weight           	q2_K      dkl=0.000213465700463767749       err=442.020370222202644      scale=4.8293181682205963e-07   
+	target_bpw_type: score: blk.4.attn_v.weight           	q2_K      dkl=0.000796978613176518402       err=168.792800945747075      scale=4.72163865230651143e-06  
+	target_bpw_type: score: blk.4.ffn_down.weight         	q2_K      dkl=0.00137129581787621057        err=182.976183897626925      scale=7.49439511014960722e-06  
+	target_bpw_type: score: blk.4.ffn_gate.weight         	q2_K      dkl=0.00126242748860423367        err=806.411088263899273      scale=1.56548875254441237e-06  
+	target_bpw_type: score: blk.4.ffn_up.weight           	q2_K      dkl=0.00111643932957787421        err=1183.20224117009411      scale=9.43574387142643846e-07  
+	target_bpw_type: score: blk.5.attn_k.weight           	q2_K      dkl=0.000130354132036929817       err=101.5268139993576        scale=1.28393797561454666e-06  
+	target_bpw_type: score: blk.5.attn_output.weight      	q2_K      dkl=0.000456473930484350369       err=366.774686411974585      scale=1.24456225414537562e-06  
+	target_bpw_type: score: blk.5.attn_q.weight           	q2_K      dkl=0.000165447683154958428       err=437.526365257323732      scale=3.78143344704845792e-07  
+	target_bpw_type: score: blk.5.attn_v.weight           	q2_K      dkl=0.000788078454235847177       err=138.721126728564883      scale=5.68102691220117764e-06  
+	target_bpw_type: score: blk.5.ffn_down.weight         	q2_K      dkl=0.00154470709274048433        err=282.609031204065786      scale=5.4658801460066757e-06   
+	target_bpw_type: score: blk.5.ffn_gate.weight         	q2_K      dkl=0.00137432545009237182        err=384.888922307729899      scale=3.57070669078274642e-06  
+	target_bpw_type: score: blk.5.ffn_up.weight           	q2_K      dkl=0.00124022335752399992        err=572.946697222717034      scale=2.16464003289628489e-06  
+	target_bpw_type: score: blk.6.attn_k.weight           	q2_K      dkl=0.000249582364473383586       err=102.378060101140733      scale=2.43785010408301965e-06  
+	target_bpw_type: score: blk.6.attn_output.weight      	q2_K      dkl=0.000668751634430729395       err=404.565506991623806      scale=1.65301199156500345e-06  
+	target_bpw_type: score: blk.6.attn_q.weight           	q2_K      dkl=0.00024767478574352702        err=400.494210381263372      scale=6.18422886832109274e-07  
+	target_bpw_type: score: blk.6.attn_v.weight           	q2_K      dkl=0.000922991918775459535       err=140.082053513293488      scale=6.58893766636473215e-06  
+	target_bpw_type: score: blk.6.ffn_down.weight         	q2_K      dkl=0.00120629972562368362        err=199.261081538482841      scale=6.05386519188752727e-06  
+	target_bpw_type: score: blk.6.ffn_gate.weight         	q2_K      dkl=0.00117199274015010045        err=379.043082630752963      scale=3.0919776507089143e-06   
+	target_bpw_type: score: blk.6.ffn_up.weight           	q2_K      dkl=0.00127916127809323639        err=555.779783545009764      scale=2.30156136650775385e-06  
+	target_bpw_type: score: blk.7.attn_k.weight           	q2_K      dkl=0.000209901674086638066       err=107.50337303308072       scale=1.95251244834938859e-06  
+	target_bpw_type: score: blk.7.attn_output.weight      	q2_K      dkl=0.000749535025327849476       err=391.899698647612979      scale=1.91256851667501225e-06  
+	target_bpw_type: score: blk.7.attn_q.weight           	q2_K      dkl=0.00026652326591999003        err=410.981872702757983      scale=6.48503702042237191e-07  
+	target_bpw_type: score: blk.7.attn_v.weight           	q2_K      dkl=0.00108072644715440612        err=148.640495013254309      scale=7.27074036626450616e-06  
+	target_bpw_type: score: blk.7.ffn_down.weight         	q2_K      dkl=0.00138256327404636206        err=191.072292663581578      scale=7.23581244969213093e-06  
+	target_bpw_type: score: blk.7.ffn_gate.weight         	q2_K      dkl=0.00127331309991554598        err=767.385216874496678      scale=1.65928802368861916e-06  
+	target_bpw_type: score: blk.7.ffn_up.weight           	q2_K      dkl=0.00143635437726779311        err=1172.04208630769426      scale=1.22551433438091523e-06  
+	target_bpw_type: score: blk.8.attn_k.weight           	q2_K      dkl=0.000399742262613783281       err=100.055979667827742      scale=3.99518613421080128e-06  
+	target_bpw_type: score: blk.8.attn_output.weight      	q2_K      dkl=0.000910120556590970084       err=437.807627669952581      scale=2.0788138421313146e-06   
+	target_bpw_type: score: blk.8.attn_q.weight           	q2_K      dkl=0.000345003794726804361       err=379.468526605567831      scale=9.09176309858795638e-07  
+	target_bpw_type: score: blk.8.attn_v.weight           	q2_K      dkl=0.000928082579973566672       err=141.056830470516843      scale=6.57949407255078567e-06  
+	target_bpw_type: score: blk.8.ffn_down.weight         	q2_K      dkl=0.001347627368364242          err=191.264919117500085      scale=7.04586797506944753e-06  
+	target_bpw_type: score: blk.8.ffn_gate.weight         	q2_K      dkl=0.00128918376885525437        err=407.75204706519952       scale=3.16168558351618532e-06  
+	target_bpw_type: score: blk.8.ffn_up.weight           	q2_K      dkl=0.00148249954874805998        err=600.116081640875564      scale=2.47035464321255233e-06  
+	target_bpw_type: score: blk.9.attn_k.weight           	q2_K      dkl=0.00023278006754777944        err=97.4475533223973542      scale=2.3887728281657868e-06   
+	target_bpw_type: score: blk.9.attn_output.weight      	q2_K      dkl=0.00112342676907066529        err=394.423154827796225      scale=2.84827793530820862e-06  
+	target_bpw_type: score: blk.9.attn_q.weight           	q2_K      dkl=0.000341841114163509167       err=378.449122421398158      scale=9.03268349458275484e-07  
+	target_bpw_type: score: blk.9.attn_v.weight           	q2_K      dkl=0.00115809404459795546        err=147.248169546922071      scale=7.86491301155983176e-06  
+	target_bpw_type: score: blk.9.ffn_down.weight         	q2_K      dkl=0.00159231035982842985        err=195.310884865381837      scale=8.1526964609572626e-06   
+	target_bpw_type: score: blk.9.ffn_gate.weight         	q2_K      dkl=0.00094533258763296595        err=796.330387442117967      scale=1.18711103147709314e-06  
+	target_bpw_type: score: blk.9.ffn_up.weight           	q2_K      dkl=0.0015322003233124127         err=1109.43995423615092      scale=1.38105745828068009e-06  
+	target_bpw_type: score: blk.10.attn_k.weight          	q2_K      dkl=0.000298775289395489707       err=100.162844755553508      scale=2.9828954052238433e-06   
+	target_bpw_type: score: blk.10.attn_output.weight     	q2_K      dkl=0.00130522898614473691        err=386.985087110405573      scale=3.37281468877987895e-06  
+	target_bpw_type: score: blk.10.attn_q.weight          	q2_K      dkl=0.000376875546687962843       err=383.357345583337576      scale=9.83092018530356563e-07  
+	target_bpw_type: score: blk.10.attn_v.weight          	q2_K      dkl=0.000970118725806937512       err=153.216831982003242      scale=6.33167200533742306e-06  
+	target_bpw_type: score: blk.10.ffn_down.weight        	q2_K      dkl=0.00145879094044176305        err=203.276515052223715      scale=7.17638700204490173e-06  
+	target_bpw_type: score: blk.10.ffn_gate.weight        	q2_K      dkl=0.00100011210341651845        err=789.81961891181686       scale=1.26625381222415627e-06  
+	target_bpw_type: score: blk.10.ffn_up.weight          	q2_K      dkl=0.00146257040178496734        err=1116.66846043673468      scale=1.30976243496028235e-06  
+	target_bpw_type: score: blk.11.attn_k.weight          	q2_K      dkl=0.000339224468660628104       err=100.860543298353775      scale=3.36330201649989402e-06  
+	target_bpw_type: score: blk.11.attn_output.weight     	q2_K      dkl=0.00130366812702053343        err=422.353262086513098      scale=3.08667706407697988e-06  
+	target_bpw_type: score: blk.11.attn_q.weight          	q2_K      dkl=0.000485411781999292298       err=392.336622010266353      scale=1.23723291369570506e-06  
+	target_bpw_type: score: blk.11.attn_v.weight          	q2_K      dkl=0.000835837702435935129       err=141.764680761402701      scale=5.89595164286860146e-06  
+	target_bpw_type: score: blk.11.ffn_down.weight        	q2_K      dkl=0.00144320172611354307        err=197.600740173766013      scale=7.30362510203363191e-06  
+	target_bpw_type: score: blk.11.ffn_gate.weight        	q2_K      dkl=0.000868685151641099642       err=842.410285410734787      scale=1.03119010615777796e-06  
+	target_bpw_type: score: blk.11.ffn_up.weight          	q2_K      dkl=0.00146921796629271564        err=1129.59448034146567      scale=1.30065965429344616e-06  
+	target_bpw_type: score: blk.12.attn_k.weight          	q2_K      dkl=0.000378449086965081127       err=94.1114941134542278      scale=4.02128444065343788e-06  
+	target_bpw_type: score: blk.12.attn_output.weight     	q2_K      dkl=0.00133187992898300099        err=435.825040767045664      scale=3.05599679779507825e-06  
+	target_bpw_type: score: blk.12.attn_q.weight          	q2_K      dkl=0.000436644204705136714       err=374.24159763543787       scale=1.16674417666014628e-06  
+	target_bpw_type: score: blk.12.attn_v.weight          	q2_K      dkl=0.00090538091425104673        err=142.885577010330877      scale=6.33640520754299889e-06  
+	target_bpw_type: score: blk.12.ffn_down.weight        	q2_K      dkl=0.00150606433413675743        err=214.931652159727804      scale=7.00717795170306675e-06  
+	target_bpw_type: score: blk.12.ffn_gate.weight        	q2_K      dkl=0.00107266737710125606        err=862.549666021611074      scale=1.24360071003074335e-06  
+	target_bpw_type: score: blk.12.ffn_up.weight          	q2_K      dkl=0.00154448333362018349        err=1174.9587982112248       scale=1.31449999435854974e-06  
+	target_bpw_type: score: blk.13.attn_k.weight          	q2_K      dkl=0.000282603421354072487       err=88.1406657112306675      scale=3.20627736441141762e-06  
+	target_bpw_type: score: blk.13.attn_output.weight     	q2_K      dkl=0.00166590660925197091        err=428.15892036575076       scale=3.89086044926702828e-06  
+	target_bpw_type: score: blk.13.attn_q.weight          	q2_K      dkl=0.000371009818263944231       err=335.646218757295117      scale=1.10535974347507983e-06  
+	target_bpw_type: score: blk.13.attn_v.weight          	q2_K      dkl=0.00149931137951543679        err=137.842898490523396      scale=1.08769577245832031e-05  
+	target_bpw_type: score: blk.13.ffn_down.weight        	q2_K      dkl=0.00149462425531482219        err=198.355064187601869      scale=7.5350950147722179e-06   
+	target_bpw_type: score: blk.13.ffn_gate.weight        	q2_K      dkl=0.000874095053348075278       err=441.346878833241192      scale=1.9805171289731585e-06   
+	target_bpw_type: score: blk.13.ffn_up.weight          	q2_K      dkl=0.00152425468425023487        err=581.066775393913304      scale=2.6232005490538009e-06   
+	target_bpw_type: score: blk.14.attn_k.weight          	q2_K      dkl=0.000318229693555244274       err=96.3195989746165679      scale=3.30389346449738054e-06  
+	target_bpw_type: score: blk.14.attn_output.weight     	q2_K      dkl=0.00214273895172446913        err=483.251080247374887      scale=4.43400757765012583e-06  
+	target_bpw_type: score: blk.14.attn_q.weight          	q2_K      dkl=0.000482089191892467518       err=353.629796787593989      scale=1.36325953376047676e-06  
+	target_bpw_type: score: blk.14.attn_v.weight          	q2_K      dkl=0.00102818701278035258        err=131.36023464170492       scale=7.8272318528115551e-06   
+	target_bpw_type: score: blk.14.ffn_down.weight        	q2_K      dkl=0.00142028608439191792        err=205.11755583230638       scale=6.92425413626257894e-06  
+	target_bpw_type: score: blk.14.ffn_gate.weight        	q2_K      dkl=0.00102563015333804672        err=866.059078171720671      scale=1.18424964207197716e-06  
+	target_bpw_type: score: blk.14.ffn_up.weight          	q2_K      dkl=0.00142502151202710241        err=1163.71995532049232      scale=1.22453989511131714e-06  
+	target_bpw_type: score: blk.15.attn_k.weight          	q2_K      dkl=0.000322279302394797322       err=93.1822822968261306      scale=3.45858992129209125e-06  
+	target_bpw_type: score: blk.15.attn_output.weight     	q2_K      dkl=0.0016049070261063233         err=444.739947048453644      scale=3.6086414920840729e-06   
+	target_bpw_type: score: blk.15.attn_q.weight          	q2_K      dkl=0.000500402203932628757       err=357.16236196915105       scale=1.40104965476695353e-06  
+	target_bpw_type: score: blk.15.attn_v.weight          	q2_K      dkl=0.00080667982405702957        err=133.626606390254949      scale=6.0368204046215954e-06   
+	target_bpw_type: score: blk.15.ffn_down.weight        	q2_K      dkl=0.00137702190265596796        err=207.786616058343924      scale=6.62709624314453989e-06  
+	target_bpw_type: score: blk.15.ffn_gate.weight        	q2_K      dkl=0.000943397633912927474       err=866.522113154177646      scale=1.08871732133750122e-06  
+	target_bpw_type: score: blk.15.ffn_up.weight          	q2_K      dkl=0.00147543757396661384        err=1163.16624937589495      scale=1.26846663128187413e-06  
+	target_bpw_type: score: blk.16.attn_k.weight          	q2_K      dkl=0.000337950969126180132       err=93.5152543681147534      scale=3.61385927258311473e-06  
+	target_bpw_type: score: blk.16.attn_output.weight     	q2_K      dkl=0.00223518642502471302        err=467.838215643685828      scale=4.77769098437027232e-06  
+	target_bpw_type: score: blk.16.attn_q.weight          	q2_K      dkl=0.000558420082999104453       err=368.284283955004526      scale=1.51627453933746985e-06  
+	target_bpw_type: score: blk.16.attn_v.weight          	q2_K      dkl=0.00118378676177944859        err=138.783447665739118      scale=8.52974026578880673e-06  
+	target_bpw_type: score: blk.16.ffn_down.weight        	q2_K      dkl=0.00155621336241827408        err=209.573086432587672      scale=7.42563555706783699e-06  
+	target_bpw_type: score: blk.16.ffn_gate.weight        	q2_K      dkl=0.000878028785020215489       err=1015.84955873582567      scale=8.64329543158810572e-07  
+	target_bpw_type: score: blk.16.ffn_up.weight          	q2_K      dkl=0.00163047980311136929        err=1213.08001481034808      scale=1.34408265176660848e-06  
+	target_bpw_type: score: blk.17.attn_k.weight          	q2_K      dkl=0.000298747691562845541       err=103.299261394189784      scale=2.89206028708012662e-06  
+	target_bpw_type: score: blk.17.attn_output.weight     	q2_K      dkl=0.00219630603771711315        err=450.532073153976398      scale=4.8749160572337123e-06   
+	target_bpw_type: score: blk.17.attn_q.weight          	q2_K      dkl=0.000341797046580266195       err=378.914884569710011      scale=9.02041752644279781e-07  
+	target_bpw_type: score: blk.17.attn_v.weight          	q2_K      dkl=0.00147282008691568744        err=147.796620852822457      scale=9.96518106041367672e-06  
+	target_bpw_type: score: blk.17.ffn_down.weight        	q2_K      dkl=0.00154703383352093322        err=211.625592577704026      scale=7.31023981871615125e-06  
+	target_bpw_type: score: blk.17.ffn_gate.weight        	q2_K      dkl=0.000858130939409647102       err=928.511468952369228      scale=9.24200689064043779e-07  
+	target_bpw_type: score: blk.17.ffn_up.weight          	q2_K      dkl=0.00156697527450525053        err=1181.17051417751918      scale=1.32662918325249397e-06  
+	target_bpw_type: score: blk.18.attn_k.weight          	q2_K      dkl=0.000349889042123505622       err=90.6611274215204475      scale=3.85930610036128512e-06  
+	target_bpw_type: score: blk.18.attn_output.weight     	q2_K      dkl=0.00235303689888881166        err=433.540025041504691      scale=5.42749633938307116e-06  
+	target_bpw_type: score: blk.18.attn_q.weight          	q2_K      dkl=0.000603073108979563632       err=363.252555766420073      scale=1.66020334724734545e-06  
+	target_bpw_type: score: blk.18.attn_v.weight          	q2_K      dkl=0.00121889177724380333        err=134.86916687766103       scale=9.03758661421444378e-06  
+	target_bpw_type: score: blk.18.ffn_down.weight        	q2_K      dkl=0.0016431127587538388         err=220.888136668532411      scale=7.43866458169962781e-06  
+	target_bpw_type: score: blk.18.ffn_gate.weight        	q2_K      dkl=0.000855951725445933337       err=735.273853934774934      scale=1.16412642835775786e-06  
+	target_bpw_type: score: blk.18.ffn_up.weight          	q2_K      dkl=0.00177463557918668266        err=941.640490181736368      scale=1.88462114542693306e-06  
+	target_bpw_type: score: blk.19.attn_k.weight          	q2_K      dkl=0.00040244084712089893        err=86.3598607441480226      scale=4.66004511416687759e-06  
+	target_bpw_type: score: blk.19.attn_output.weight     	q2_K      dkl=0.00157142562392333617        err=423.649271044332465      scale=3.70926077613596426e-06  
+	target_bpw_type: score: blk.19.attn_q.weight          	q2_K      dkl=0.000526825935085869601       err=336.348943526344328      scale=1.56630768499680538e-06  
+	target_bpw_type: score: blk.19.attn_v.weight          	q2_K      dkl=0.00138188892944840166        err=119.887110254604309      scale=1.15265846888267103e-05  
+	target_bpw_type: score: blk.19.ffn_down.weight        	q2_K      dkl=0.00154883520900083306        err=262.579850395651704      scale=5.89853032008004231e-06  
+	target_bpw_type: score: blk.19.ffn_gate.weight        	q2_K      dkl=0.000910638195894368182       err=456.97221501599256       scale=1.99276491211287052e-06  
+	target_bpw_type: score: blk.19.ffn_up.weight          	q2_K      dkl=0.00142264293253715774        err=577.14387499517818       scale=2.46497103092195752e-06  
+	target_bpw_type: score: blk.20.attn_k.weight          	q2_K      dkl=0.000316993634326147983       err=78.744431025375178       scale=4.02560067040166487e-06  
+	target_bpw_type: score: blk.20.attn_output.weight     	q2_K      dkl=0.00171075962068798089        err=469.395922946419716      scale=3.64459838072189554e-06  
+	target_bpw_type: score: blk.20.attn_q.weight          	q2_K      dkl=0.000478263530856243605       err=291.542753463393694      scale=1.64045761787831461e-06  
+	target_bpw_type: score: blk.20.attn_v.weight          	q2_K      dkl=0.00127504633638263892        err=133.564088554025801      scale=9.54632603858102922e-06  
+	target_bpw_type: score: blk.20.ffn_down.weight        	q2_K      dkl=0.00157569647377547558        err=233.60835832554551       scale=6.74503466001700054e-06  
+	target_bpw_type: score: blk.20.ffn_gate.weight        	q2_K      dkl=0.000882569787977968722       err=903.690190192634873      scale=9.76628713641160498e-07  
+	target_bpw_type: score: blk.20.ffn_up.weight          	q2_K      dkl=0.00146222049652101568        err=1084.08727902242481      scale=1.3488032973134527e-06   
+	target_bpw_type: score: blk.21.attn_k.weight          	q2_K      dkl=0.000340903964679245          err=108.163860301605297      scale=3.15173629832242139e-06  
+	target_bpw_type: score: blk.21.attn_output.weight     	q2_K      dkl=0.00158022288964798879        err=458.229209640112231      scale=3.44854246827494265e-06  
+	target_bpw_type: score: blk.21.attn_q.weight          	q2_K      dkl=0.000404101053306360112       err=425.771304696458458      scale=9.49103541852010089e-07  
+	target_bpw_type: score: blk.21.attn_v.weight          	q2_K      dkl=0.0018354506936623877         err=220.002460481138911      scale=8.342864391826851e-06    
+	target_bpw_type: score: blk.21.ffn_down.weight        	q2_K      dkl=0.00147318387488348606        err=220.705629241259373      scale=6.6748812884745605e-06   
+	target_bpw_type: score: blk.21.ffn_gate.weight        	q2_K      dkl=0.000919804581178817072       err=572.732166774322877      scale=1.60599427540317163e-06  
+	target_bpw_type: score: blk.21.ffn_up.weight          	q2_K      dkl=0.0013786758590126711         err=702.6686653040598        scale=1.96205683715252675e-06  
+	target_bpw_type: score: blk.22.attn_k.weight          	q2_K      dkl=0.000306493884011646675       err=77.1185026968725396      scale=3.97432358374971723e-06  
+	target_bpw_type: score: blk.22.attn_output.weight     	q2_K      dkl=0.00098372470694532959        err=447.365911038910895      scale=2.1989263881569364e-06   
+	target_bpw_type: score: blk.22.attn_q.weight          	q2_K      dkl=0.000367073474602355233       err=325.661308436601303      scale=1.12716329847276259e-06  
+	target_bpw_type: score: blk.22.attn_v.weight          	q2_K      dkl=0.00156224384438030314        err=119.629267626196238      scale=1.30590437890318181e-05  
+	target_bpw_type: score: blk.22.ffn_down.weight        	q2_K      dkl=0.00158810946490649816        err=194.336000869347288      scale=8.17197769740146625e-06  
+	target_bpw_type: score: blk.22.ffn_gate.weight        	q2_K      dkl=0.000971578816844048958       err=695.491089051458175      scale=1.39696803041593468e-06  
+	target_bpw_type: score: blk.22.ffn_up.weight          	q2_K      dkl=0.00164780024774237766        err=793.888132123507148      scale=2.07560760901515178e-06  
+	target_bpw_type: score: blk.23.attn_k.weight          	q2_K      dkl=0.000283678492947056536       err=90.3711705849486293      scale=3.13903749515338633e-06  
+	target_bpw_type: score: blk.23.attn_output.weight     	q2_K      dkl=0.00105708699747107822        err=408.186574689209976      scale=2.58971525037523814e-06  
+	target_bpw_type: score: blk.23.attn_q.weight          	q2_K      dkl=0.000338672866761007517       err=333.204452725666897      scale=1.01641158751213594e-06  
+	target_bpw_type: score: blk.23.attn_v.weight          	q2_K      dkl=0.000997463275853576609       err=125.326965073936989      scale=7.95888797965482069e-06  
+	target_bpw_type: score: blk.23.ffn_down.weight        	q2_K      dkl=0.00160398272682510867        err=187.39117026127343       scale=8.5595427179878723e-06   
+	target_bpw_type: score: blk.23.ffn_gate.weight        	q2_K      dkl=0.00106939260513134625        err=652.406505112559671      scale=1.63915073922637235e-06  
+	target_bpw_type: score: blk.23.ffn_up.weight          	q2_K      dkl=0.00171472594729929961        err=733.584061473393035      scale=2.33746347195070916e-06  
+	target_bpw_type: score: blk.24.attn_k.weight          	q2_K      dkl=0.000296537181344291346       err=75.4746068820524556      scale=3.9289662257890694e-06   
+	target_bpw_type: score: blk.24.attn_output.weight     	q2_K      dkl=0.000625475327197213345       err=409.268258836278164      scale=1.52827714755036903e-06  
+	target_bpw_type: score: blk.24.attn_q.weight          	q2_K      dkl=0.000343064614216175825       err=320.45795426321547       scale=1.07054485511191861e-06  
+	target_bpw_type: score: blk.24.attn_v.weight          	q2_K      dkl=0.00109119819303500208        err=130.540200094243374      scale=8.35909698504531595e-06  
+	target_bpw_type: score: blk.24.ffn_down.weight        	q2_K      dkl=0.00128335886121046087        err=188.238772329410835      scale=6.8177179723879135e-06   
+	target_bpw_type: score: blk.24.ffn_gate.weight        	q2_K      dkl=0.00101145970432204029        err=661.794867387739259      scale=1.52835833906435504e-06  
+	target_bpw_type: score: blk.24.ffn_up.weight          	q2_K      dkl=0.00139553579191505073        err=752.306589173375983      scale=1.85500939643297023e-06  
+	target_bpw_type: score: blk.25.attn_k.weight          	q2_K      dkl=0.000245116620967330049       err=84.9495592338587926      scale=2.88543723096367329e-06  
+	target_bpw_type: score: blk.25.attn_output.weight     	q2_K      dkl=0.000509713359708750271       err=413.536623317670717      scale=1.23257126689163497e-06  
+	target_bpw_type: score: blk.25.attn_q.weight          	q2_K      dkl=0.000262512460218836845       err=308.137203127244561      scale=8.51933676150208085e-07  
+	target_bpw_type: score: blk.25.attn_v.weight          	q2_K      dkl=0.00116649245609397301        err=125.789967615469294      scale=9.27333457672757236e-06  
+	target_bpw_type: score: blk.25.ffn_down.weight        	q2_K      dkl=0.00117265515925532994        err=198.351159745469204      scale=5.91201564316598923e-06  
+	target_bpw_type: score: blk.25.ffn_gate.weight        	q2_K      dkl=0.00106436134353403433        err=500.172758644231294      scale=2.12798743062115777e-06  
+	target_bpw_type: score: blk.25.ffn_up.weight          	q2_K      dkl=0.0012433136815780605         err=521.440738047453237      scale=2.38438156219569068e-06  
+	target_bpw_type: score: blk.26.attn_k.weight          	q2_K      dkl=0.000230548328597092044       err=77.5591504309361426      scale=2.97254840100895234e-06  
+	target_bpw_type: score: blk.26.attn_output.weight     	q2_K      dkl=0.000501919725808204964       err=403.758330769818144      scale=1.24311918184134874e-06  
+	target_bpw_type: score: blk.26.attn_q.weight          	q2_K      dkl=0.000230710013751953371       err=297.110977056462559      scale=7.76511241818270367e-07  
+	target_bpw_type: score: blk.26.attn_v.weight          	q2_K      dkl=0.000808226867632774217       err=115.336428804676885      scale=7.00755932890476872e-06  
+	target_bpw_type: score: blk.26.ffn_down.weight        	q2_K      dkl=0.00116796546814000655        err=185.081370426904698      scale=6.31055122104403403e-06  
+	target_bpw_type: score: blk.26.ffn_gate.weight        	q2_K      dkl=0.000924024010711391804       err=576.789892613516145      scale=1.60201144739986519e-06  
+	target_bpw_type: score: blk.26.ffn_up.weight          	q2_K      dkl=0.00110854463060872078        err=575.112829345017531      scale=1.92752547682028984e-06  
+	target_bpw_type: score: blk.27.attn_k.weight          	q2_K      dkl=0.00030250097900250849        err=84.9775909595894063      scale=3.55977353072248237e-06  
+	target_bpw_type: score: blk.27.attn_output.weight     	q2_K      dkl=0.00037766634385207233        err=373.888368133029815      scale=1.01010455537279061e-06  
+	target_bpw_type: score: blk.27.attn_q.weight          	q2_K      dkl=0.000267188681638411314       err=317.183307447606808      scale=8.42379391868048646e-07  
+	target_bpw_type: score: blk.27.attn_v.weight          	q2_K      dkl=0.000566655897481941739       err=129.929384267001041      scale=4.36126054686352287e-06  
+	target_bpw_type: score: blk.27.ffn_down.weight        	q2_K      dkl=0.00105533038129832619        err=212.559752046667967      scale=4.96486456696009924e-06  
+	target_bpw_type: score: blk.27.ffn_gate.weight        	q2_K      dkl=0.000789485051549029294       err=517.98777622655814       scale=1.52413838276315492e-06  
+	target_bpw_type: score: blk.27.ffn_up.weight          	q2_K      dkl=0.000938146747317034372       err=528.325739138734093      scale=1.77569760058705861e-06  
+	target_bpw_type: score: blk.28.attn_k.weight          	q2_K      dkl=0.000230554375386841893       err=82.4664933628388894      scale=2.79573395187838142e-06  
+	target_bpw_type: score: blk.28.attn_output.weight     	q2_K      dkl=0.000308027989582526759       err=391.283501694837582      scale=7.87224578210706501e-07  
+	target_bpw_type: score: blk.28.attn_q.weight          	q2_K      dkl=0.000217011259465485013       err=338.668111509057212      scale=6.40778544216972529e-07  
+	target_bpw_type: score: blk.28.attn_v.weight          	q2_K      dkl=0.000680809104964965749       err=122.372322603902745      scale=5.56342390565408029e-06  
+	target_bpw_type: score: blk.28.ffn_down.weight        	q2_K      dkl=0.000942948112975062016       err=200.476847258939983      scale=4.7035262468844147e-06   
+	target_bpw_type: score: blk.28.ffn_gate.weight        	q2_K      dkl=0.000760511921114916394       err=583.634008167801653      scale=1.30306306773038532e-06  
+	target_bpw_type: score: blk.28.ffn_up.weight          	q2_K      dkl=0.000872723210766711212       err=582.325307295292646      scale=1.4986867303092497e-06   
+	target_bpw_type: score: blk.29.attn_k.weight          	q2_K      dkl=0.000196753982946131206       err=84.6337966118862539      scale=2.32476848283677747e-06  
+	target_bpw_type: score: blk.29.attn_output.weight     	q2_K      dkl=0.000288361107186103959       err=386.841649080686295      scale=7.45424149316348412e-07  
+	target_bpw_type: score: blk.29.attn_q.weight          	q2_K      dkl=0.000218053264461970153       err=317.964756857064287      scale=6.85778092570153445e-07  
+	target_bpw_type: score: blk.29.attn_v.weight          	q2_K      dkl=0.000521229383847956248       err=127.416059059906786      scale=4.09076679732255398e-06  
+	target_bpw_type: score: blk.29.ffn_down.weight        	q2_K      dkl=0.00105720957105899993        err=180.463392484782361      scale=5.8583048700480873e-06   
+	target_bpw_type: score: blk.29.ffn_gate.weight        	q2_K      dkl=0.000774610086608794909       err=1081.15213102349367      scale=7.16467243028504472e-07  
+	target_bpw_type: score: blk.29.ffn_up.weight          	q2_K      dkl=0.000866595270539456675       err=1039.83305903755968      scale=8.33398460462060136e-07  
+	target_bpw_type: score: blk.30.attn_k.weight          	q2_K      dkl=0.00014051565505660002        err=80.2961130777121923      scale=1.74996833184946496e-06  
+	target_bpw_type: score: blk.30.attn_output.weight     	q2_K      dkl=0.000224011419401256136       err=399.511566742000468      scale=5.60713225972553379e-07  
+	target_bpw_type: score: blk.30.attn_q.weight          	q2_K      dkl=0.000138565547092730574       err=274.963218062753526      scale=5.03942120218808475e-07  
+	target_bpw_type: score: blk.30.attn_v.weight          	q2_K      dkl=0.000592012787601202623       err=129.914384952643729      scale=4.55694562089488802e-06  
+	target_bpw_type: score: blk.30.ffn_down.weight        	q2_K      dkl=0.0010115703320722621         err=238.854834066498853      scale=4.23508419256289294e-06  
+	target_bpw_type: score: blk.30.ffn_gate.weight        	q2_K      dkl=0.000807285842696616081       err=560.86685582851328       scale=1.43935380439639688e-06  
+	target_bpw_type: score: blk.30.ffn_up.weight          	q2_K      dkl=0.000775355881368320265       err=552.866207890442638      scale=1.40242950338170554e-06  
+	target_bpw_type: score: blk.31.attn_k.weight          	q2_K      dkl=0.000142856266670305211       err=75.8530771758602782      scale=1.88332856080581323e-06  
+	target_bpw_type: score: blk.31.attn_output.weight     	q2_K      dkl=0.000305271379848644805       err=362.689806454179859      scale=8.41687233598088571e-07  
+	target_bpw_type: score: blk.31.attn_q.weight          	q2_K      dkl=0.000135351761314068616       err=281.759800119082342      scale=4.80379959301730951e-07  
+	target_bpw_type: score: blk.31.attn_v.weight          	q2_K      dkl=0.000489464759642042305       err=116.910058302299802      scale=4.18667791933188882e-06  
+	target_bpw_type: score: blk.31.ffn_down.weight        	q2_K      dkl=0.00107985773096209926        err=217.200230857349993      scale=4.97171539228848514e-06  
+	target_bpw_type: score: blk.31.ffn_gate.weight        	q2_K      dkl=0.000852901063286989674       err=530.383755700264828      scale=1.60808292886139737e-06  
+	target_bpw_type: score: blk.31.ffn_up.weight          	q2_K      dkl=0.000910964773931668211       err=539.974209366813966      scale=1.68705237792724618e-06  
+	target_bpw_type: score: blk.32.attn_k.weight          	q2_K      dkl=0.000112039906713587217       err=79.0306311317978896      scale=1.41767698307685769e-06  
+	target_bpw_type: score: blk.32.attn_output.weight     	q2_K      dkl=0.00022034755851240635        err=401.675313481750948      scale=5.48571323944251448e-07  
+	target_bpw_type: score: blk.32.attn_q.weight          	q2_K      dkl=9.57357384977191174e-05       err=268.746071099503638      scale=3.56231211515173439e-07  
+	target_bpw_type: score: blk.32.attn_v.weight          	q2_K      dkl=0.000470635635144214305       err=130.783403077336004      scale=3.59858838407740351e-06  
+	target_bpw_type: score: blk.32.ffn_down.weight        	q2_K      dkl=0.00113902705954556675        err=217.279188229899461      scale=5.24222806990783344e-06  
+	target_bpw_type: score: blk.32.ffn_gate.weight        	q2_K      dkl=0.000947032676855033063       err=593.877844994430234      scale=1.59465904451093794e-06  
+	target_bpw_type: score: blk.32.ffn_up.weight          	q2_K      dkl=0.00100844592572805363        err=577.024773499100888      scale=1.74766486993755552e-06  
+	target_bpw_type: score: blk.33.attn_k.weight          	q2_K      dkl=0.000113223782523264364       err=79.0742069508112166      scale=1.43186744311828747e-06  
+	target_bpw_type: score: blk.33.attn_output.weight     	q2_K      dkl=0.000290603488809986366       err=323.539728126325883      scale=8.98200324556495928e-07  
+	target_bpw_type: score: blk.33.attn_q.weight          	q2_K      dkl=0.000122637077944405689       err=296.80944006540517       scale=4.131845601588052e-07    
+	target_bpw_type: score: blk.33.attn_v.weight          	q2_K      dkl=0.000581137032052564504       err=124.55210638313909       scale=4.66581456490915198e-06  
+	target_bpw_type: score: blk.33.ffn_down.weight        	q2_K      dkl=0.000979597609780567206       err=228.400450879438807      scale=4.28894779326704553e-06  
+	target_bpw_type: score: blk.33.ffn_gate.weight        	q2_K      dkl=0.00152115089585835796        err=622.668729806537726      scale=2.4429537297159236e-06   
+	target_bpw_type: score: blk.33.ffn_up.weight          	q2_K      dkl=0.00152013079484181668        err=646.56558030527242       scale=2.35108524354806395e-06  
+	target_bpw_type: score: blk.34.attn_k.weight          	q2_K      dkl=0.000138643938140083284       err=84.0796035235692898      scale=1.6489604176263564e-06   
+	target_bpw_type: score: blk.34.attn_output.weight     	q2_K      dkl=0.00027869012880808085        err=428.85609819939441       scale=6.49845321025388204e-07  
+	target_bpw_type: score: blk.34.attn_q.weight          	q2_K      dkl=0.000129698008365283025       err=334.347597830009022      scale=3.87913683863895577e-07  
+	target_bpw_type: score: blk.34.attn_v.weight          	q2_K      dkl=0.000492636901157478897       err=124.564706217427101      scale=3.9548674429302915e-06   
+	target_bpw_type: score: blk.34.ffn_down.weight        	q2_K      dkl=0.00118427232035922167        err=244.489116964054489      scale=4.8438651792150603e-06   
+	target_bpw_type: score: blk.34.ffn_gate.weight        	q2_K      dkl=0.00305839060175610439        err=706.04978097593937       scale=4.33169258622052796e-06  
+	target_bpw_type: score: blk.34.ffn_up.weight          	q2_K      dkl=0.00212362937007015695        err=758.318323512272059      scale=2.80044580781620746e-06  
+	target_bpw_type: score: blk.35.attn_k.weight          	q2_K      dkl=8.72891009255702394e-05       err=86.8035498875084528      scale=1.00559367720203874e-06  
+	target_bpw_type: score: blk.35.attn_output.weight     	q2_K      dkl=0.000305763426133750485       err=400.683528088837875      scale=7.63104556836082142e-07  
+	target_bpw_type: score: blk.35.attn_q.weight          	q2_K      dkl=9.34617784499223937e-05       err=321.055067335223669      scale=2.91108248892194006e-07  
+	target_bpw_type: score: blk.35.attn_v.weight          	q2_K      dkl=0.000558930823043763368       err=147.594430136675555      scale=3.78693709868442614e-06  
+	target_bpw_type: score: blk.35.ffn_down.weight        	q2_K      dkl=0.00379642073089810463        err=202.083269308214398      scale=1.87864178162510822e-05  
+	target_bpw_type: score: blk.35.ffn_gate.weight        	q2_K      dkl=0.00356249176902543327        err=850.428360170801966      scale=4.18905569930656385e-06  
+	target_bpw_type: score: blk.35.ffn_up.weight          	q2_K      dkl=0.00786271445002436307        err=958.022588102491         scale=8.20723284364063027e-06  
+	target_bpw_type: tensor quantization mix:
+	target_bpw_type:                                 output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0027
+	target_bpw_type:                             token_embd.weight -	    q3_K, 	3.4375 bpw,	error: 0.0012
+	target_bpw_type:                           blk.0.attn_k.weight -	    q6_K, 	6.5625 bpw,	error: 0.0000
+	target_bpw_type:                      blk.0.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                           blk.0.attn_q.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                           blk.0.attn_v.weight -	    q6_K, 	6.5625 bpw,	error: 0.0000
+	target_bpw_type:                         blk.0.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                         blk.0.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                           blk.0.ffn_up.weight -	    q4_K, 	4.5000 bpw,	error: 0.0000
+	target_bpw_type:                           blk.1.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                      blk.1.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                           blk.1.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                           blk.1.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                         blk.1.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                         blk.1.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                           blk.1.ffn_up.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                           blk.2.attn_k.weight -	    q4_K, 	4.5000 bpw,	error: 0.0000
+	target_bpw_type:                      blk.2.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                           blk.2.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                           blk.2.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                         blk.2.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                         blk.2.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                           blk.2.ffn_up.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                           blk.3.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                      blk.3.attn_output.weight -	    q4_K, 	4.5000 bpw,	error: 0.0000
+	target_bpw_type:                           blk.3.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                           blk.3.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                         blk.3.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                         blk.3.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                           blk.3.ffn_up.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                           blk.4.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                      blk.4.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                           blk.4.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                           blk.4.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                         blk.4.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                         blk.4.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                           blk.4.ffn_up.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                           blk.5.attn_k.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                      blk.5.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                           blk.5.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                           blk.5.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                         blk.5.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                         blk.5.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                           blk.5.ffn_up.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                           blk.6.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                      blk.6.attn_output.weight -	    q4_K, 	4.5000 bpw,	error: 0.0000
+	target_bpw_type:                           blk.6.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                           blk.6.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                         blk.6.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                         blk.6.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                           blk.6.ffn_up.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                           blk.7.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                      blk.7.attn_output.weight -	    q4_K, 	4.5000 bpw,	error: 0.0000
+	target_bpw_type:                           blk.7.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                           blk.7.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                         blk.7.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                         blk.7.ffn_gate.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                           blk.7.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                           blk.8.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                      blk.8.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                           blk.8.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                           blk.8.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                         blk.8.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                         blk.8.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                           blk.8.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                           blk.9.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                      blk.9.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                           blk.9.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                           blk.9.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                         blk.9.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                         blk.9.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                           blk.9.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.10.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.10.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.10.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.10.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.10.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.10.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.10.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.11.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.11.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.11.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.11.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.11.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.11.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.11.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.12.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.12.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.12.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.12.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.12.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.12.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.12.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.13.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.13.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.13.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.13.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.13.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.13.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.13.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.14.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.14.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.14.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.14.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.14.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.14.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.14.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.15.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.15.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.15.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.15.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.15.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.15.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.15.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.16.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.16.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.16.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.16.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.16.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.16.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.16.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.17.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.17.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.17.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.17.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.17.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.17.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.17.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.18.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.18.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.18.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.18.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.18.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.18.ffn_gate.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                          blk.18.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.19.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.19.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.19.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.19.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.19.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.19.ffn_gate.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                          blk.19.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.20.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.20.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.20.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.20.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.20.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.20.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.20.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.21.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.21.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.21.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.21.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.21.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.21.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.21.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.22.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.22.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.22.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.22.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.22.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.22.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.22.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.23.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.23.attn_output.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.23.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.23.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.23.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.23.ffn_gate.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                          blk.23.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.24.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.24.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.24.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.24.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.24.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                        blk.24.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.24.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.25.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.25.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.25.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.25.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.25.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                        blk.25.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.25.ffn_up.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                          blk.26.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.26.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.26.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.26.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.26.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                        blk.26.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.26.ffn_up.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                          blk.27.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.27.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.27.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.27.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.27.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                        blk.27.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.27.ffn_up.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.28.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.28.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.28.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.28.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.28.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                        blk.28.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.28.ffn_up.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.29.attn_k.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                     blk.29.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.29.attn_q.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.29.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.29.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                        blk.29.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.29.ffn_up.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.30.attn_k.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                     blk.30.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.30.attn_q.weight -	   iq3_s, 	3.4375 bpw,	error: 0.0000
+	target_bpw_type:                          blk.30.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.30.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                        blk.30.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.30.ffn_up.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.31.attn_k.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                     blk.31.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.31.attn_q.weight -	   iq3_s, 	3.4375 bpw,	error: 0.0000
+	target_bpw_type:                          blk.31.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.31.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                        blk.31.ffn_gate.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.31.ffn_up.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                          blk.32.attn_k.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                     blk.32.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.32.attn_q.weight -	   iq3_s, 	3.4375 bpw,	error: 0.0000
+	target_bpw_type:                          blk.32.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.32.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                        blk.32.ffn_gate.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                          blk.32.ffn_up.weight -	    q4_K, 	4.5000 bpw,	error: 0.0001
+	target_bpw_type:                          blk.33.attn_k.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                     blk.33.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.33.attn_q.weight -	   iq3_s, 	3.4375 bpw,	error: 0.0000
+	target_bpw_type:                          blk.33.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.33.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                        blk.33.ffn_gate.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.33.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.34.attn_k.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                     blk.34.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.34.attn_q.weight -	   iq3_s, 	3.4375 bpw,	error: 0.0000
+	target_bpw_type:                          blk.34.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.34.ffn_down.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0001
+	target_bpw_type:                        blk.34.ffn_gate.weight -	    q5_K, 	5.5000 bpw,	error: 0.0001
+	target_bpw_type:                          blk.34.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                          blk.35.attn_k.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                     blk.35.attn_output.weight -	  iq4_xs, 	4.2500 bpw,	error: 0.0000
+	target_bpw_type:                          blk.35.attn_q.weight -	   iq3_s, 	3.4375 bpw,	error: 0.0000
+	target_bpw_type:                          blk.35.attn_v.weight -	    q5_K, 	5.5000 bpw,	error: 0.0000
+	target_bpw_type:                        blk.35.ffn_down.weight -	    q5_K, 	5.5000 bpw,	error: 0.0001
+	target_bpw_type:                        blk.35.ffn_gate.weight -	    q5_K, 	5.5000 bpw,	error: 0.0001
+	target_bpw_type:                          blk.35.ffn_up.weight -	    q5_K, 	5.5000 bpw,	error: 0.0001
+[   1/ 327] output.weight                        - [  2560, 250624,      1,      1], type =   bf16, 
+====== llama_model_quantize_impl: did not find imatrix data for output.weight
+converting to    q5_K load_imatrix: imatrix datasets=['calib/calib.txt']
+load_imatrix: loaded 252 importance matrix entries from models/vs_sakura/ifm.imatrix.gguf computed on 609 chunks
+llama_quantize: target scoring: measured (254 probe rows)
+size = 1223.75 MiB -> 420.66 MiB
+[   2/ 327] output_norm.weight                   - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[   3/ 327] token_embd.weight                    - [  2560, 250624,      1,      1], type =   bf16, 
+====== llama_model_quantize_impl: did not find imatrix data for token_embd.weight
+converting to    q3_K size = 1223.75 MiB -> 262.92 MiB
+[   4/ 327] blk.0.attn_k.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q6_K size = 5.00 MiB -> 2.05 MiB
+[   5/ 327] blk.0.attn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[   6/ 327] blk.0.attn_output.weight             - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[   7/ 327] blk.0.attn_q.weight                  - [  2560,   4096,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[   8/ 327] blk.0.attn_v.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q6_K size = 5.00 MiB -> 2.05 MiB
+[   9/ 327] blk.0.ffn_down.weight                - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[  10/ 327] blk.0.ffn_gate.weight                - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  11/ 327] blk.0.ffn_norm.weight                - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  12/ 327] blk.0.ffn_up.weight                  - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[  13/ 327] blk.1.attn_k.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  14/ 327] blk.1.attn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  15/ 327] blk.1.attn_output.weight             - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[  16/ 327] blk.1.attn_q.weight                  - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[  17/ 327] blk.1.attn_v.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  18/ 327] blk.1.ffn_down.weight                - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[  19/ 327] blk.1.ffn_gate.weight                - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  20/ 327] blk.1.ffn_norm.weight                - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  21/ 327] blk.1.ffn_up.weight                  - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[  22/ 327] blk.2.attn_k.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q4_K size = 5.00 MiB -> 1.41 MiB
+[  23/ 327] blk.2.attn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  24/ 327] blk.2.attn_output.weight             - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[  25/ 327] blk.2.attn_q.weight                  - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[  26/ 327] blk.2.attn_v.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  27/ 327] blk.2.ffn_down.weight                - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  28/ 327] blk.2.ffn_gate.weight                - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  29/ 327] blk.2.ffn_norm.weight                - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  30/ 327] blk.2.ffn_up.weight                  - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[  31/ 327] blk.3.attn_k.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  32/ 327] blk.3.attn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  33/ 327] blk.3.attn_output.weight             - [  4096,   2560,      1,      1], type =   bf16, converting to    q4_K size = 20.00 MiB -> 5.62 MiB
+[  34/ 327] blk.3.attn_q.weight                  - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[  35/ 327] blk.3.attn_v.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  36/ 327] blk.3.ffn_down.weight                - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  37/ 327] blk.3.ffn_gate.weight                - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  38/ 327] blk.3.ffn_norm.weight                - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  39/ 327] blk.3.ffn_up.weight                  - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[  40/ 327] blk.4.attn_k.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  41/ 327] blk.4.attn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  42/ 327] blk.4.attn_output.weight             - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[  43/ 327] blk.4.attn_q.weight                  - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[  44/ 327] blk.4.attn_v.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  45/ 327] blk.4.ffn_down.weight                - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  46/ 327] blk.4.ffn_gate.weight                - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  47/ 327] blk.4.ffn_norm.weight                - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  48/ 327] blk.4.ffn_up.weight                  - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[  49/ 327] blk.5.attn_k.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to  iq4_xs size = 5.00 MiB -> 1.33 MiB
+[  50/ 327] blk.5.attn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  51/ 327] blk.5.attn_output.weight             - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[  52/ 327] blk.5.attn_q.weight                  - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[  53/ 327] blk.5.attn_v.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  54/ 327] blk.5.ffn_down.weight                - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[  55/ 327] blk.5.ffn_gate.weight                - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  56/ 327] blk.5.ffn_norm.weight                - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  57/ 327] blk.5.ffn_up.weight                  - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[  58/ 327] blk.6.attn_k.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  59/ 327] blk.6.attn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  60/ 327] blk.6.attn_output.weight             - [  4096,   2560,      1,      1], type =   bf16, converting to    q4_K size = 20.00 MiB -> 5.62 MiB
+[  61/ 327] blk.6.attn_q.weight                  - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[  62/ 327] blk.6.attn_v.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  63/ 327] blk.6.ffn_down.weight                - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  64/ 327] blk.6.ffn_gate.weight                - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  65/ 327] blk.6.ffn_norm.weight                - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  66/ 327] blk.6.ffn_up.weight                  - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[  67/ 327] blk.7.attn_k.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  68/ 327] blk.7.attn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  69/ 327] blk.7.attn_output.weight             - [  4096,   2560,      1,      1], type =   bf16, converting to    q4_K size = 20.00 MiB -> 5.62 MiB
+[  70/ 327] blk.7.attn_q.weight                  - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[  71/ 327] blk.7.attn_v.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  72/ 327] blk.7.ffn_down.weight                - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  73/ 327] blk.7.ffn_gate.weight                - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[  74/ 327] blk.7.ffn_norm.weight                - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  75/ 327] blk.7.ffn_up.weight                  - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[  76/ 327] blk.8.attn_k.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  77/ 327] blk.8.attn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  78/ 327] blk.8.attn_output.weight             - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[  79/ 327] blk.8.attn_q.weight                  - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[  80/ 327] blk.8.attn_v.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  81/ 327] blk.8.ffn_down.weight                - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  82/ 327] blk.8.ffn_gate.weight                - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  83/ 327] blk.8.ffn_norm.weight                - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  84/ 327] blk.8.ffn_up.weight                  - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[  85/ 327] blk.9.attn_k.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  86/ 327] blk.9.attn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  87/ 327] blk.9.attn_output.weight             - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[  88/ 327] blk.9.attn_q.weight                  - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[  89/ 327] blk.9.attn_v.weight                  - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  90/ 327] blk.9.ffn_down.weight                - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[  91/ 327] blk.9.ffn_gate.weight                - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[  92/ 327] blk.9.ffn_norm.weight                - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  93/ 327] blk.9.ffn_up.weight                  - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[  94/ 327] blk.10.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  95/ 327] blk.10.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[  96/ 327] blk.10.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[  97/ 327] blk.10.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[  98/ 327] blk.10.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[  99/ 327] blk.10.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 100/ 327] blk.10.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 101/ 327] blk.10.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 102/ 327] blk.10.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 103/ 327] blk.11.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 104/ 327] blk.11.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 105/ 327] blk.11.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[ 106/ 327] blk.11.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 107/ 327] blk.11.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 108/ 327] blk.11.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 109/ 327] blk.11.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 110/ 327] blk.11.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 111/ 327] blk.11.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 112/ 327] blk.12.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 113/ 327] blk.12.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 114/ 327] blk.12.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[ 115/ 327] blk.12.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 116/ 327] blk.12.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 117/ 327] blk.12.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 118/ 327] blk.12.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 119/ 327] blk.12.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 120/ 327] blk.12.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 121/ 327] blk.13.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 122/ 327] blk.13.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 123/ 327] blk.13.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[ 124/ 327] blk.13.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 125/ 327] blk.13.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 126/ 327] blk.13.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 127/ 327] blk.13.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 128/ 327] blk.13.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 129/ 327] blk.13.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 130/ 327] blk.14.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 131/ 327] blk.14.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 132/ 327] blk.14.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[ 133/ 327] blk.14.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 134/ 327] blk.14.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 135/ 327] blk.14.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 136/ 327] blk.14.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 137/ 327] blk.14.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 138/ 327] blk.14.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 139/ 327] blk.15.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 140/ 327] blk.15.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 141/ 327] blk.15.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[ 142/ 327] blk.15.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 143/ 327] blk.15.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 144/ 327] blk.15.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 145/ 327] blk.15.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 146/ 327] blk.15.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 147/ 327] blk.15.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 148/ 327] blk.16.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 149/ 327] blk.16.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 150/ 327] blk.16.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[ 151/ 327] blk.16.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 152/ 327] blk.16.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 153/ 327] blk.16.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 154/ 327] blk.16.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 155/ 327] blk.16.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 156/ 327] blk.16.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 157/ 327] blk.17.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 158/ 327] blk.17.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 159/ 327] blk.17.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[ 160/ 327] blk.17.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 161/ 327] blk.17.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 162/ 327] blk.17.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 163/ 327] blk.17.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 164/ 327] blk.17.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 165/ 327] blk.17.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 166/ 327] blk.18.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 167/ 327] blk.18.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 168/ 327] blk.18.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[ 169/ 327] blk.18.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 170/ 327] blk.18.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 171/ 327] blk.18.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 172/ 327] blk.18.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[ 173/ 327] blk.18.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 174/ 327] blk.18.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 175/ 327] blk.19.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 176/ 327] blk.19.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 177/ 327] blk.19.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[ 178/ 327] blk.19.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 179/ 327] blk.19.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 180/ 327] blk.19.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 181/ 327] blk.19.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[ 182/ 327] blk.19.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 183/ 327] blk.19.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 184/ 327] blk.20.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 185/ 327] blk.20.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 186/ 327] blk.20.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[ 187/ 327] blk.20.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 188/ 327] blk.20.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 189/ 327] blk.20.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 190/ 327] blk.20.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 191/ 327] blk.20.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 192/ 327] blk.20.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 193/ 327] blk.21.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 194/ 327] blk.21.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 195/ 327] blk.21.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[ 196/ 327] blk.21.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 197/ 327] blk.21.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 198/ 327] blk.21.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 199/ 327] blk.21.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 200/ 327] blk.21.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 201/ 327] blk.21.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 202/ 327] blk.22.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 203/ 327] blk.22.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 204/ 327] blk.22.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[ 205/ 327] blk.22.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 206/ 327] blk.22.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 207/ 327] blk.22.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 208/ 327] blk.22.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 209/ 327] blk.22.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 210/ 327] blk.22.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 211/ 327] blk.23.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 212/ 327] blk.23.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 213/ 327] blk.23.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to    q5_K size = 20.00 MiB -> 6.88 MiB
+[ 214/ 327] blk.23.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 215/ 327] blk.23.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 216/ 327] blk.23.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 217/ 327] blk.23.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[ 218/ 327] blk.23.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 219/ 327] blk.23.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 220/ 327] blk.24.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 221/ 327] blk.24.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 222/ 327] blk.24.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 223/ 327] blk.24.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 224/ 327] blk.24.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 225/ 327] blk.24.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 226/ 327] blk.24.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 227/ 327] blk.24.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 228/ 327] blk.24.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 229/ 327] blk.25.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 230/ 327] blk.25.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 231/ 327] blk.25.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 232/ 327] blk.25.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 233/ 327] blk.25.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 234/ 327] blk.25.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 235/ 327] blk.25.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 236/ 327] blk.25.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 237/ 327] blk.25.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[ 238/ 327] blk.26.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 239/ 327] blk.26.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 240/ 327] blk.26.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 241/ 327] blk.26.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 242/ 327] blk.26.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 243/ 327] blk.26.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 244/ 327] blk.26.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 245/ 327] blk.26.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 246/ 327] blk.26.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[ 247/ 327] blk.27.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 248/ 327] blk.27.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 249/ 327] blk.27.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 250/ 327] blk.27.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 251/ 327] blk.27.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 252/ 327] blk.27.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 253/ 327] blk.27.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 254/ 327] blk.27.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 255/ 327] blk.27.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 256/ 327] blk.28.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 257/ 327] blk.28.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 258/ 327] blk.28.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 259/ 327] blk.28.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 260/ 327] blk.28.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 261/ 327] blk.28.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 262/ 327] blk.28.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 263/ 327] blk.28.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 264/ 327] blk.28.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 265/ 327] blk.29.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 266/ 327] blk.29.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 267/ 327] blk.29.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 268/ 327] blk.29.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 269/ 327] blk.29.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 270/ 327] blk.29.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 271/ 327] blk.29.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 272/ 327] blk.29.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 273/ 327] blk.29.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 274/ 327] blk.30.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to  iq4_xs size = 5.00 MiB -> 1.33 MiB
+[ 275/ 327] blk.30.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 276/ 327] blk.30.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 277/ 327] blk.30.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to   iq3_s size = 20.00 MiB -> 4.30 MiB
+[ 278/ 327] blk.30.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 279/ 327] blk.30.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 280/ 327] blk.30.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 281/ 327] blk.30.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 282/ 327] blk.30.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 283/ 327] blk.31.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to  iq4_xs size = 5.00 MiB -> 1.33 MiB
+[ 284/ 327] blk.31.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 285/ 327] blk.31.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 286/ 327] blk.31.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to   iq3_s size = 20.00 MiB -> 4.30 MiB
+[ 287/ 327] blk.31.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 288/ 327] blk.31.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 289/ 327] blk.31.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 290/ 327] blk.31.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 291/ 327] blk.31.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 292/ 327] blk.32.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to  iq4_xs size = 5.00 MiB -> 1.33 MiB
+[ 293/ 327] blk.32.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 294/ 327] blk.32.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 295/ 327] blk.32.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to   iq3_s size = 20.00 MiB -> 4.30 MiB
+[ 296/ 327] blk.32.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 297/ 327] blk.32.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 298/ 327] blk.32.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[ 299/ 327] blk.32.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 300/ 327] blk.32.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q4_K size = 50.00 MiB -> 14.06 MiB
+[ 301/ 327] blk.33.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to  iq4_xs size = 5.00 MiB -> 1.33 MiB
+[ 302/ 327] blk.33.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 303/ 327] blk.33.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 304/ 327] blk.33.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to   iq3_s size = 20.00 MiB -> 4.30 MiB
+[ 305/ 327] blk.33.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 306/ 327] blk.33.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 307/ 327] blk.33.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 308/ 327] blk.33.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 309/ 327] blk.33.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 310/ 327] blk.34.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to  iq4_xs size = 5.00 MiB -> 1.33 MiB
+[ 311/ 327] blk.34.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 312/ 327] blk.34.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 313/ 327] blk.34.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to   iq3_s size = 20.00 MiB -> 4.30 MiB
+[ 314/ 327] blk.34.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 315/ 327] blk.34.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 50.00 MiB -> 13.28 MiB
+[ 316/ 327] blk.34.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 317/ 327] blk.34.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 318/ 327] blk.34.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 319/ 327] blk.35.attn_k.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to  iq4_xs size = 5.00 MiB -> 1.33 MiB
+[ 320/ 327] blk.35.attn_norm.weight              - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 321/ 327] blk.35.attn_output.weight            - [  4096,   2560,      1,      1], type =   bf16, converting to  iq4_xs size = 20.00 MiB -> 5.31 MiB
+[ 322/ 327] blk.35.attn_q.weight                 - [  2560,   4096,      1,      1], type =   bf16, converting to   iq3_s size = 20.00 MiB -> 4.30 MiB
+[ 323/ 327] blk.35.attn_v.weight                 - [  2560,   1024,      1,      1], type =   bf16, converting to    q5_K size = 5.00 MiB -> 1.72 MiB
+[ 324/ 327] blk.35.ffn_down.weight               - [ 10240,   2560,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 325/ 327] blk.35.ffn_gate.weight               - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+[ 326/ 327] blk.35.ffn_norm.weight               - [  2560,      1,      1,      1], type =    f32, size = 0.01 MiB
+[ 327/ 327] blk.35.ffn_up.weight                 - [  2560,  10240,      1,      1], type =   bf16, converting to    q5_K size = 50.00 MiB -> 17.19 MiB
+llama_model_quantize_impl: model size  =  9648.21 MiB (16.0006 BPW)
+llama_model_quantize_impl: quant size  =  2828.32 MiB ( 4.6905 BPW)
+
+llama_quantize: quantize time = 179085.43 ms
+llama_quantize:    total time = 179085.43 ms

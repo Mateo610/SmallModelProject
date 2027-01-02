@@ -1,119 +1,542 @@
-[ERROR] `past_key_values` is part of K2HorizonModel.forward's signature, but not documented. Make sure to add it to the docstring of the function in /home/mateo610/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py.
-[ERROR] `cache_position` is part of K2HorizonModel.forward's signature, but not documented. Make sure to add it to the docstring of the function in /home/mateo610/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py.
-[ERROR] `past_key_values` is part of K2HorizonForCausalLM.forward's signature, but not documented. Make sure to add it to the docstring of the function in /home/mateo610/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py.
-[ERROR] `cache_position` is part of K2HorizonForCausalLM.forward's signature, but not documented. Make sure to add it to the docstring of the function in /home/mateo610/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py.
-Loading weights:   0%|          | 0/327 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 222/327 [00:00<00:00, 2166.45it/s]Loading weights: 100%|██████████| 327/327 [00:00<00:00, 2078.89it/s]
-[38;20m2027-01-02 00:43:17 INFO base.py L1417: `torch.compile` is enabled[0m
-[33;1m2027-01-02 00:43:17 WARNING base.py L1990: `low_cpu_mem_usage` is not fully supported for gguf format. Setting `low_cpu_mem_usage` to False.[0m
-[38;20m2027-01-02 00:43:17 INFO quantizer.py L518: using algorithm extension for quantization.[0m
-[38;20m2027-01-02 00:43:18 INFO orchestrator.py L902: start to cache block inputs[0m
-[38;20m2027-01-02 00:43:18 INFO calib_dataset.py L2188: Preprocessing calibration dataset in a subprocess to avoid memory leaks...[0m
+[ERROR] `past_key_values` is part of K2HorizonModel.forward's signature, but not documented. Make sure to add it to the docstring of the function in ~/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py.
+[ERROR] `cache_position` is part of K2HorizonModel.forward's signature, but not documented. Make sure to add it to the docstring of the function in ~/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py.
+[ERROR] `past_key_values` is part of K2HorizonForCausalLM.forward's signature, but not documented. Make sure to add it to the docstring of the function in ~/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py.
+[ERROR] `cache_position` is part of K2HorizonForCausalLM.forward's signature, but not documented. Make sure to add it to the docstring of the function in ~/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py.
+Loading weights:   0%|          | 0/327 [00:00<?, ?it/s]Loading weights: 100%|██████████| 327/327 [00:00<00:00, 9203.22it/s]
+[38;20m2027-01-02 01:14:17 INFO base.py L1417: `torch.compile` is enabled[0m
+[33;1m2027-01-02 01:14:17 WARNING base.py L1990: `low_cpu_mem_usage` is not fully supported for gguf format. Setting `low_cpu_mem_usage` to False.[0m
+[38;20m2027-01-02 01:14:17 INFO quantizer.py L518: using algorithm extension for quantization.[0m
+[38;20m2027-01-02 01:14:18 INFO orchestrator.py L902: start to cache block inputs[0m
+[38;20m2027-01-02 01:14:18 INFO calib_dataset.py L2188: Preprocessing calibration dataset in a subprocess to avoid memory leaks...[0m
 147 calibration windows of 2048 tokens
-Map:   0%|          | 0/147 [00:00<?, ? examples/s]Map: 100%|██████████| 147/147 [00:00<00:00, 281.94 examples/s]Map: 100%|██████████| 147/147 [00:00<00:00, 280.22 examples/s]
-Casting the dataset:   0%|          | 0/147 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 147/147 [00:00<00:00, 67851.07 examples/s]
-Filter:   0%|          | 0/147 [00:00<?, ? examples/s]Filter: 100%|██████████| 147/147 [00:00<00:00, 2820.62 examples/s]
-Saving the dataset (0/1 shards):   0%|          | 0/128 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 128/128 [00:00<00:00, 38496.41 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 128/128 [00:00<00:00, 36916.10 examples/s]
-/home/mateo610/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py:877: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `create_causal_mask`. Use `cache` instead.
+Map:   0%|          | 0/147 [00:00<?, ? examples/s]Map: 100%|██████████| 147/147 [00:00<00:00, 277.13 examples/s]Map: 100%|██████████| 147/147 [00:00<00:00, 275.67 examples/s]
+Casting the dataset:   0%|          | 0/147 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 147/147 [00:00<00:00, 67985.74 examples/s]
+Filter:   0%|          | 0/147 [00:00<?, ? examples/s]Filter: 100%|██████████| 147/147 [00:00<00:00, 2862.54 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/128 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 128/128 [00:00<00:00, 37680.44 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 128/128 [00:00<00:00, 35927.92 examples/s]
+~/.cache/huggingface/modules/transformers_modules/k2_hyphen_main/61ad561839604e4f/modeling_k2_horizon.py:877: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `create_causal_mask`. Use `cache` instead.
   causal_mask = mask_function(
-[38;20m2027-01-02 00:43:22 INFO calib_dataset.py L2188: Preprocessing calibration dataset in a subprocess to avoid memory leaks...[0m
-Map:   0%|          | 0/147 [00:00<?, ? examples/s]Map: 100%|██████████| 147/147 [00:00<00:00, 290.64 examples/s]Map: 100%|██████████| 147/147 [00:00<00:00, 289.16 examples/s]
-Casting the dataset:   0%|          | 0/147 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 147/147 [00:00<00:00, 68476.53 examples/s]
-Filter:   0%|          | 0/147 [00:00<?, ? examples/s]Filter: 100%|██████████| 147/147 [00:00<00:00, 2957.59 examples/s]
-Saving the dataset (0/1 shards):   0%|          | 0/128 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 128/128 [00:00<00:00, 39921.99 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 128/128 [00:00<00:00, 38336.97 examples/s]
-[38;20m2027-01-02 00:43:23 INFO device.py L1814: 'peak_ram': 6.42GB, 'peak_vram': 12.78GB[0m
-[38;20m2027-01-02 00:43:23 INFO orchestrator.py L938: caching done[0m
-  0%|          | 0/36 [00:00<?, ?it/s][38;20m2027-01-02 00:43:23 INFO composer.py L341: Starting algorithm stage 1/1: SignRoundV2Quantizer.[0m
-Quantizing model.layers.0:   0%|          | 0/36 [00:00<?, ?it/s][33;1m2027-01-02 00:43:24 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
-[33;1m2027-01-02 00:43:25 WARNING logging.py L340: disable minmax tuning for a little better accuracy and lower cost[0m
+[38;20m2027-01-02 01:14:22 INFO calib_dataset.py L2188: Preprocessing calibration dataset in a subprocess to avoid memory leaks...[0m
+Map:   0%|          | 0/147 [00:00<?, ? examples/s]Map: 100%|██████████| 147/147 [00:00<00:00, 289.41 examples/s]Map: 100%|██████████| 147/147 [00:00<00:00, 287.89 examples/s]
+Casting the dataset:   0%|          | 0/147 [00:00<?, ? examples/s]Casting the dataset: 100%|██████████| 147/147 [00:00<00:00, 69424.92 examples/s]
+Filter:   0%|          | 0/147 [00:00<?, ? examples/s]Filter: 100%|██████████| 147/147 [00:00<00:00, 2965.44 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/128 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 128/128 [00:00<00:00, 38457.80 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 128/128 [00:00<00:00, 36797.18 examples/s]
+[38;20m2027-01-02 01:14:23 INFO device.py L1814: 'peak_ram': 6.44GB, 'peak_vram': 12.78GB[0m
+[38;20m2027-01-02 01:14:23 INFO orchestrator.py L938: caching done[0m
+  0%|          | 0/36 [00:00<?, ?it/s][38;20m2027-01-02 01:14:23 INFO composer.py L341: Starting algorithm stage 1/1: SignRoundV2Quantizer.[0m
+Quantizing model.layers.0:   0%|          | 0/36 [00:00<?, ?it/s][33;1m2027-01-02 01:14:24 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[33;1m2027-01-02 01:14:25 WARNING logging.py L340: disable minmax tuning for a little better accuracy and lower cost[0m
 /srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
   warn_once(FP_FUSION_DEFAULT_WARNING)
-W0102 00:43:54.361000 136548 torch/_dynamo/convert_frame.py:2103] [5/16] torch._dynamo hit config.recompile_limit (16)
-W0102 00:43:54.361000 136548 torch/_dynamo/convert_frame.py:2103] [5/16]    function: 'forward' (/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/wrapper.py:1141)
-W0102 00:43:54.361000 136548 torch/_dynamo/convert_frame.py:2103] [5/16]    last reason: 5/15: tensor 'x' size mismatch at index 2. expected 4096, actual 2560
-W0102 00:43:54.361000 136548 torch/_dynamo/convert_frame.py:2103] [5/16] To log all recompilation reasons, use TORCH_LOGS="recompiles".
-W0102 00:43:54.361000 136548 torch/_dynamo/convert_frame.py:2103] [5/16] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+W0102 01:14:38.037000 140950 torch/_dynamo/convert_frame.py:2103] [5/16] torch._dynamo hit config.recompile_limit (16)
+W0102 01:14:38.037000 140950 torch/_dynamo/convert_frame.py:2103] [5/16]    function: 'forward' (/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/wrapper.py:1141)
+W0102 01:14:38.037000 140950 torch/_dynamo/convert_frame.py:2103] [5/16]    last reason: 5/15: tensor 'x' size mismatch at index 2. expected 4096, actual 2560
+W0102 01:14:38.037000 140950 torch/_dynamo/convert_frame.py:2103] [5/16] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W0102 01:14:38.037000 140950 torch/_dynamo/convert_frame.py:2103] [5/16] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
 [38;20mquantized 7/7 layers in the block, loss iter 0: 1.973e-02 -> iter 21: 3.526e-03[0m
-[33;1m2027-01-02 00:44:33 WARNING base.py L1865: Failed to load model config from models/k2-main: The repository models/k2-main contains custom code which must be executed to correctly load the model. You can inspect the repository content at /srv/k2/SmallModelProject/models/k2-main .
+[33;1m2027-01-02 01:15:13 WARNING base.py L1865: Failed to load model config from models/k2-main: The repository models/k2-main contains custom code which must be executed to correctly load the model. You can inspect the repository content at /srv/k2/SmallModelProject/models/k2-main .
  You can inspect the repository content at https://hf.co/models/k2-main.
 Please pass the argument `trust_remote_code=True` to allow custom code to be run.[0m
-[33;1m2027-01-02 00:44:33 WARNING base.py L1866: Trying to load config.json instead[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L269: gguf: loading model weight map from 'model.safetensors.index.json'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00001-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00002-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00003-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00004-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00005-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00006-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00007-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00008-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00009-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00010-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00011-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00012-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00013-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00014-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00015-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00016-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00017-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00018-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00019-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00020-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00021-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00022-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00023-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00024-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00025-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00026-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00027-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00028-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00029-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00030-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00031-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00032-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00033-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00034-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00035-of-00036.safetensors'[0m
-[38;20m2027-01-02 00:44:33 INFO base.py L284: gguf: indexing model part 'model-00036-of-00036.safetensors'[0m
-Quantizing model.layers.0:   0%|          | 0/36 [01:09<?, ?it/s]
-Traceback (most recent call last):
-  File "/srv/k2/SmallModelProject/scripts/autoround_k2.py", line 64, in <module>
-    ar.quantize_and_save(f"{tmp}/out", format="gguf:q4_k_m")
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/base.py", line 2362, in quantize_and_save
-    self.quantize()
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/orchestrator.py", line 677, in quantize
-    result = self._quantize_data_driven()
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/orchestrator.py", line 989, in _quantize_data_driven
-    handles_whole_model = self.alg_composer.compress_model(input_ids_cache, run_blocks)
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/algorithms/composer.py", line 358, in compress_model
-    run_blocks(index > 0)
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/orchestrator.py", line 986, in run_blocks
-    resume_states = self._run_cached_block_stage(all_blocks, all_inputs, all_q_inputs, input_ids_cache, pbar)
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/orchestrator.py", line 1150, in _run_cached_block_stage
-    self._quantize_blocks(
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/orchestrator.py", line 538, in _quantize_blocks
-    _immediate_pack(module_name, _layer_cfg)
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/compressors/utils.py", line 923, in immediate_pack
-    compress_context.formats[0].immediate_pack(
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/export/formats/gguf/format.py", line 309, in immediate_pack
-    self.pack_layer(
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/export/formats/gguf/format.py", line 168, in pack_layer
-    return pack_layer(
-           ^^^^^^^^^^^
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 157, in inference_mode
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/export/formats/gguf/writer.py", line 55, in wrapper
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/export/formats/gguf/writer.py", line 248, in pack_layer
-    gguf_model.prepare_tensors()
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/export/formats/gguf/convert.py", line 813, in prepare_tensors
-    if any(
-       ^^^^
-  File "/srv/k2/SmallModelProject/.venv-autoround/lib/python3.12/site-packages/auto_round/export/formats/gguf/convert.py", line 814, in <genexpr>
-    hf_name in getattr(cls.model, "_tied_weights_keys", []) and not is_separate_tensor(cls.model, hf_name)
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: argument of type 'NoneType' is not iterable
+[33;1m2027-01-02 01:15:13 WARNING base.py L1866: Trying to load config.json instead[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L269: gguf: loading model weight map from 'model.safetensors.index.json'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00001-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00002-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00003-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00004-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00005-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00006-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00007-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00008-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00009-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00010-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00011-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00012-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00013-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00014-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00015-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00016-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00017-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00018-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00019-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00020-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00021-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00022-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00023-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00024-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00025-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00026-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00027-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00028-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00029-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00030-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00031-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00032-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00033-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00034-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00035-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO base.py L284: gguf: indexing model part 'model-00036-of-00036.safetensors'[0m
+[38;20m2027-01-02 01:15:13 INFO convert.py L1144: blk.0.attn_q.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:15:13 INFO convert.py L1144: blk.0.attn_k.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:15:14 INFO convert.py L1144: blk.0.attn_v.weight,          torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:15:14 INFO convert.py L1144: blk.0.attn_output.weight,     torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:15:14 INFO convert.py L1144: blk.0.ffn_gate.weight,        torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:15:14 INFO convert.py L1144: blk.0.ffn_up.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:15:14 INFO convert.py L1144: blk.0.ffn_down.weight,        torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:15:14 INFO convert.py L1144: blk.0.attn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:15:14 INFO convert.py L1144: blk.0.ffn_norm.weight,        torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:15:14 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.0:   3%|▎         | 1/36 [00:50<29:31, 50.62s/it]Quantizing model.layers.1:   3%|▎         | 1/36 [00:50<29:31, 50.62s/it][33;1m2027-01-02 01:15:14 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 4.795e-03 -> iter 185: 2.876e-03[0m
+[38;20m2027-01-02 01:15:50 INFO convert.py L1144: blk.1.attn_q.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:15:50 INFO convert.py L1144: blk.1.attn_k.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:15:50 INFO convert.py L1144: blk.1.attn_v.weight,          torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:15:50 INFO convert.py L1144: blk.1.attn_output.weight,     torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:15:50 INFO convert.py L1144: blk.1.ffn_gate.weight,        torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:15:51 INFO convert.py L1144: blk.1.ffn_up.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:15:51 INFO convert.py L1144: blk.1.ffn_down.weight,        torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:15:51 INFO convert.py L1144: blk.1.attn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:15:51 INFO convert.py L1144: blk.1.ffn_norm.weight,        torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:15:51 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.1:   6%|▌         | 2/36 [01:27<24:08, 42.59s/it]Quantizing model.layers.2:   6%|▌         | 2/36 [01:27<24:08, 42.59s/it][33;1m2027-01-02 01:15:51 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 4.240e-03 -> iter 190: 2.785e-03[0m
+[38;20m2027-01-02 01:16:27 INFO convert.py L1144: blk.2.attn_q.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:16:27 INFO convert.py L1144: blk.2.attn_k.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:16:27 INFO convert.py L1144: blk.2.attn_v.weight,          torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:16:27 INFO convert.py L1144: blk.2.attn_output.weight,     torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:16:27 INFO convert.py L1144: blk.2.ffn_gate.weight,        torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:16:27 INFO convert.py L1144: blk.2.ffn_up.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:16:28 INFO convert.py L1144: blk.2.ffn_down.weight,        torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:16:28 INFO convert.py L1144: blk.2.attn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:16:28 INFO convert.py L1144: blk.2.ffn_norm.weight,        torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:16:28 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.2:   8%|▊         | 3/36 [02:04<21:59, 39.98s/it]Quantizing model.layers.3:   8%|▊         | 3/36 [02:04<21:59, 39.98s/it][33;1m2027-01-02 01:16:28 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 4.666e-03 -> iter 194: 2.678e-03[0m
+[38;20m2027-01-02 01:17:04 INFO convert.py L1144: blk.3.attn_q.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:17:04 INFO convert.py L1144: blk.3.attn_k.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:17:04 INFO convert.py L1144: blk.3.attn_v.weight,          torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:17:04 INFO convert.py L1144: blk.3.attn_output.weight,     torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:17:04 INFO convert.py L1144: blk.3.ffn_gate.weight,        torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:17:04 INFO convert.py L1144: blk.3.ffn_up.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:17:05 INFO convert.py L1144: blk.3.ffn_down.weight,        torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:17:05 INFO convert.py L1144: blk.3.attn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:17:05 INFO convert.py L1144: blk.3.ffn_norm.weight,        torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:17:05 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.3:  11%|█         | 4/36 [02:41<20:42, 38.82s/it]Quantizing model.layers.4:  11%|█         | 4/36 [02:41<20:42, 38.82s/it][33;1m2027-01-02 01:17:05 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 6.786e-03 -> iter 180: 3.350e-03[0m
+[38;20m2027-01-02 01:17:42 INFO convert.py L1144: blk.4.attn_q.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:17:42 INFO convert.py L1144: blk.4.attn_k.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:17:42 INFO convert.py L1144: blk.4.attn_v.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:17:42 INFO convert.py L1144: blk.4.attn_output.weight,     torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:17:42 INFO convert.py L1144: blk.4.ffn_gate.weight,        torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:17:42 INFO convert.py L1144: blk.4.ffn_up.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:17:42 INFO convert.py L1144: blk.4.ffn_down.weight,        torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:17:42 INFO convert.py L1144: blk.4.attn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:17:42 INFO convert.py L1144: blk.4.ffn_norm.weight,        torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:17:43 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.4:  14%|█▍        | 5/36 [03:19<19:51, 38.44s/it]Quantizing model.layers.5:  14%|█▍        | 5/36 [03:19<19:51, 38.44s/it][33;1m2027-01-02 01:17:43 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 8.240e-03 -> iter 154: 5.043e-03[0m
+[38;20m2027-01-02 01:18:19 INFO convert.py L1144: blk.5.attn_q.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:18:19 INFO convert.py L1144: blk.5.attn_k.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:18:19 INFO convert.py L1144: blk.5.attn_v.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:18:19 INFO convert.py L1144: blk.5.attn_output.weight,     torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:18:19 INFO convert.py L1144: blk.5.ffn_gate.weight,        torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:18:20 INFO convert.py L1144: blk.5.ffn_up.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:18:20 INFO convert.py L1144: blk.5.ffn_down.weight,        torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:18:20 INFO convert.py L1144: blk.5.attn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:18:20 INFO convert.py L1144: blk.5.ffn_norm.weight,        torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:18:20 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.5:  17%|█▋        | 6/36 [03:56<19:00, 38.02s/it]Quantizing model.layers.6:  17%|█▋        | 6/36 [03:56<19:00, 38.02s/it][33;1m2027-01-02 01:18:20 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 8.669e-03 -> iter 194: 6.023e-03[0m
+[38;20m2027-01-02 01:18:56 INFO convert.py L1144: blk.6.attn_q.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:18:56 INFO convert.py L1144: blk.6.attn_k.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:18:56 INFO convert.py L1144: blk.6.attn_v.weight,          torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:18:56 INFO convert.py L1144: blk.6.attn_output.weight,     torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:18:56 INFO convert.py L1144: blk.6.ffn_gate.weight,        torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:18:56 INFO convert.py L1144: blk.6.ffn_up.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:18:57 INFO convert.py L1144: blk.6.ffn_down.weight,        torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:18:57 INFO convert.py L1144: blk.6.attn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:18:57 INFO convert.py L1144: blk.6.ffn_norm.weight,        torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:18:57 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.6:  19%|█▉        | 7/36 [04:33<18:13, 37.72s/it]Quantizing model.layers.7:  19%|█▉        | 7/36 [04:33<18:13, 37.72s/it][33;1m2027-01-02 01:18:57 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 1.125e-02 -> iter 197: 6.259e-03[0m
+[38;20m2027-01-02 01:19:34 INFO convert.py L1144: blk.7.attn_q.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:19:34 INFO convert.py L1144: blk.7.attn_k.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:19:34 INFO convert.py L1144: blk.7.attn_v.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:19:34 INFO convert.py L1144: blk.7.attn_output.weight,     torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:19:34 INFO convert.py L1144: blk.7.ffn_gate.weight,        torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:19:34 INFO convert.py L1144: blk.7.ffn_up.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:19:34 INFO convert.py L1144: blk.7.ffn_down.weight,        torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:19:34 INFO convert.py L1144: blk.7.attn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:19:34 INFO convert.py L1144: blk.7.ffn_norm.weight,        torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:19:34 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.7:  22%|██▏       | 8/36 [05:10<17:31, 37.56s/it]Quantizing model.layers.8:  22%|██▏       | 8/36 [05:10<17:31, 37.56s/it][33;1m2027-01-02 01:19:34 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 1.178e-02 -> iter 193: 7.625e-03[0m
+[38;20m2027-01-02 01:20:11 INFO convert.py L1144: blk.8.attn_q.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:20:11 INFO convert.py L1144: blk.8.attn_k.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:20:11 INFO convert.py L1144: blk.8.attn_v.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:20:11 INFO convert.py L1144: blk.8.attn_output.weight,     torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:20:11 INFO convert.py L1144: blk.8.ffn_gate.weight,        torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:20:11 INFO convert.py L1144: blk.8.ffn_up.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:20:11 INFO convert.py L1144: blk.8.ffn_down.weight,        torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:20:11 INFO convert.py L1144: blk.8.attn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:20:11 INFO convert.py L1144: blk.8.ffn_norm.weight,        torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:20:11 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.8:  25%|██▌       | 9/36 [05:48<16:51, 37.46s/it]Quantizing model.layers.9:  25%|██▌       | 9/36 [05:48<16:51, 37.46s/it][33;1m2027-01-02 01:20:11 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 1.035e-02 -> iter 190: 7.231e-03[0m
+[38;20m2027-01-02 01:20:48 INFO convert.py L1144: blk.9.attn_q.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:20:48 INFO convert.py L1144: blk.9.attn_k.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:20:48 INFO convert.py L1144: blk.9.attn_v.weight,          torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:20:48 INFO convert.py L1144: blk.9.attn_output.weight,     torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:20:48 INFO convert.py L1144: blk.9.ffn_gate.weight,        torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:20:48 INFO convert.py L1144: blk.9.ffn_up.weight,          torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:20:48 INFO convert.py L1144: blk.9.ffn_down.weight,        torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:20:48 INFO convert.py L1144: blk.9.attn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:20:48 INFO convert.py L1144: blk.9.ffn_norm.weight,        torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:20:49 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.9:  28%|██▊       | 10/36 [06:25<16:11, 37.36s/it]Quantizing model.layers.10:  28%|██▊       | 10/36 [06:25<16:11, 37.36s/it][33;1m2027-01-02 01:20:49 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 1.310e-02 -> iter 194: 8.945e-03[0m
+[38;20m2027-01-02 01:21:25 INFO convert.py L1144: blk.10.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:21:25 INFO convert.py L1144: blk.10.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:21:25 INFO convert.py L1144: blk.10.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:21:25 INFO convert.py L1144: blk.10.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:21:25 INFO convert.py L1144: blk.10.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:21:25 INFO convert.py L1144: blk.10.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:21:26 INFO convert.py L1144: blk.10.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:21:26 INFO convert.py L1144: blk.10.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:21:26 INFO convert.py L1144: blk.10.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:21:26 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.10:  31%|███       | 11/36 [07:02<15:33, 37.33s/it]Quantizing model.layers.11:  31%|███       | 11/36 [07:02<15:33, 37.33s/it][33;1m2027-01-02 01:21:26 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 1.848e-02 -> iter 193: 1.198e-02[0m
+[38;20m2027-01-02 01:22:03 INFO convert.py L1144: blk.11.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:22:03 INFO convert.py L1144: blk.11.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:22:03 INFO convert.py L1144: blk.11.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:22:03 INFO convert.py L1144: blk.11.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:22:03 INFO convert.py L1144: blk.11.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:22:03 INFO convert.py L1144: blk.11.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:22:03 INFO convert.py L1144: blk.11.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:22:03 INFO convert.py L1144: blk.11.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:22:03 INFO convert.py L1144: blk.11.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:22:03 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.11:  33%|███▎      | 12/36 [07:39<14:55, 37.32s/it]Quantizing model.layers.12:  33%|███▎      | 12/36 [07:39<14:55, 37.32s/it][33;1m2027-01-02 01:22:03 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 1.856e-02 -> iter 159: 1.271e-02[0m
+[38;20m2027-01-02 01:22:40 INFO convert.py L1144: blk.12.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:22:40 INFO convert.py L1144: blk.12.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:22:40 INFO convert.py L1144: blk.12.attn_v.weight,         torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:22:40 INFO convert.py L1144: blk.12.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:22:40 INFO convert.py L1144: blk.12.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:22:40 INFO convert.py L1144: blk.12.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:22:40 INFO convert.py L1144: blk.12.ffn_down.weight,       torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:22:40 INFO convert.py L1144: blk.12.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:22:40 INFO convert.py L1144: blk.12.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:22:40 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.12:  36%|███▌      | 13/36 [08:16<14:17, 37.27s/it]Quantizing model.layers.13:  36%|███▌      | 13/36 [08:16<14:17, 37.27s/it][33;1m2027-01-02 01:22:40 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 2.108e-02 -> iter 196: 1.571e-02[0m
+[38;20m2027-01-02 01:23:17 INFO convert.py L1144: blk.13.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:23:17 INFO convert.py L1144: blk.13.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:23:17 INFO convert.py L1144: blk.13.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:23:17 INFO convert.py L1144: blk.13.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:23:17 INFO convert.py L1144: blk.13.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:23:17 INFO convert.py L1144: blk.13.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:23:17 INFO convert.py L1144: blk.13.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:23:17 INFO convert.py L1144: blk.13.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:23:17 INFO convert.py L1144: blk.13.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:23:17 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.13:  39%|███▉      | 14/36 [08:54<13:39, 37.27s/it]Quantizing model.layers.14:  39%|███▉      | 14/36 [08:54<13:39, 37.27s/it][33;1m2027-01-02 01:23:18 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 2.534e-02 -> iter 185: 1.867e-02[0m
+[38;20m2027-01-02 01:23:54 INFO convert.py L1144: blk.14.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:23:54 INFO convert.py L1144: blk.14.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:23:54 INFO convert.py L1144: blk.14.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:23:54 INFO convert.py L1144: blk.14.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:23:54 INFO convert.py L1144: blk.14.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:23:54 INFO convert.py L1144: blk.14.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:23:54 INFO convert.py L1144: blk.14.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:23:54 INFO convert.py L1144: blk.14.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:23:54 INFO convert.py L1144: blk.14.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:23:55 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.14:  42%|████▏     | 15/36 [09:31<13:02, 37.26s/it]Quantizing model.layers.15:  42%|████▏     | 15/36 [09:31<13:02, 37.26s/it][33;1m2027-01-02 01:23:55 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 2.607e-02 -> iter 185: 2.034e-02[0m
+[38;20m2027-01-02 01:24:31 INFO convert.py L1144: blk.15.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:24:31 INFO convert.py L1144: blk.15.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:24:31 INFO convert.py L1144: blk.15.attn_v.weight,         torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:24:31 INFO convert.py L1144: blk.15.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:24:31 INFO convert.py L1144: blk.15.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:24:31 INFO convert.py L1144: blk.15.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:24:32 INFO convert.py L1144: blk.15.ffn_down.weight,       torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:24:32 INFO convert.py L1144: blk.15.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:24:32 INFO convert.py L1144: blk.15.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:24:32 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.15:  44%|████▍     | 16/36 [10:08<12:24, 37.23s/it]Quantizing model.layers.16:  44%|████▍     | 16/36 [10:08<12:24, 37.23s/it][33;1m2027-01-02 01:24:32 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 3.309e-02 -> iter 161: 2.456e-02[0m
+[38;20m2027-01-02 01:25:09 INFO convert.py L1144: blk.16.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:25:09 INFO convert.py L1144: blk.16.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:25:09 INFO convert.py L1144: blk.16.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:25:09 INFO convert.py L1144: blk.16.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:25:09 INFO convert.py L1144: blk.16.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:25:09 INFO convert.py L1144: blk.16.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:25:09 INFO convert.py L1144: blk.16.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:25:09 INFO convert.py L1144: blk.16.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:25:09 INFO convert.py L1144: blk.16.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:25:09 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.16:  47%|████▋     | 17/36 [10:45<11:47, 37.25s/it]Quantizing model.layers.17:  47%|████▋     | 17/36 [10:45<11:47, 37.25s/it][33;1m2027-01-02 01:25:09 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 3.925e-02 -> iter 179: 2.756e-02[0m
+[38;20m2027-01-02 01:25:46 INFO convert.py L1144: blk.17.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:25:46 INFO convert.py L1144: blk.17.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:25:46 INFO convert.py L1144: blk.17.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:25:46 INFO convert.py L1144: blk.17.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:25:46 INFO convert.py L1144: blk.17.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:25:46 INFO convert.py L1144: blk.17.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:25:46 INFO convert.py L1144: blk.17.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:25:46 INFO convert.py L1144: blk.17.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:25:46 INFO convert.py L1144: blk.17.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:25:46 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.17:  50%|█████     | 18/36 [11:23<11:10, 37.24s/it]Quantizing model.layers.18:  50%|█████     | 18/36 [11:23<11:10, 37.24s/it][33;1m2027-01-02 01:25:46 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 4.173e-02 -> iter 177: 3.095e-02[0m
+[38;20m2027-01-02 01:26:23 INFO convert.py L1144: blk.18.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:26:23 INFO convert.py L1144: blk.18.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:26:23 INFO convert.py L1144: blk.18.attn_v.weight,         torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:26:23 INFO convert.py L1144: blk.18.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:26:23 INFO convert.py L1144: blk.18.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:26:23 INFO convert.py L1144: blk.18.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:26:23 INFO convert.py L1144: blk.18.ffn_down.weight,       torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:26:23 INFO convert.py L1144: blk.18.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:26:23 INFO convert.py L1144: blk.18.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:26:24 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.18:  53%|█████▎    | 19/36 [12:00<10:32, 37.23s/it]Quantizing model.layers.19:  53%|█████▎    | 19/36 [12:00<10:32, 37.23s/it][33;1m2027-01-02 01:26:24 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 5.456e-02 -> iter 185: 4.206e-02[0m
+[38;20m2027-01-02 01:27:01 INFO convert.py L1144: blk.19.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:27:01 INFO convert.py L1144: blk.19.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:27:01 INFO convert.py L1144: blk.19.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:27:01 INFO convert.py L1144: blk.19.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:27:01 INFO convert.py L1144: blk.19.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:27:01 INFO convert.py L1144: blk.19.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:27:01 INFO convert.py L1144: blk.19.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:27:01 INFO convert.py L1144: blk.19.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:27:01 INFO convert.py L1144: blk.19.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:27:01 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.19:  56%|█████▌    | 20/36 [12:37<09:56, 37.25s/it]Quantizing model.layers.20:  56%|█████▌    | 20/36 [12:37<09:56, 37.25s/it][33;1m2027-01-02 01:27:01 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 6.676e-02 -> iter 192: 4.745e-02[0m
+[38;20m2027-01-02 01:27:38 INFO convert.py L1144: blk.20.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:27:38 INFO convert.py L1144: blk.20.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:27:38 INFO convert.py L1144: blk.20.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:27:38 INFO convert.py L1144: blk.20.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:27:38 INFO convert.py L1144: blk.20.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:27:38 INFO convert.py L1144: blk.20.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:27:38 INFO convert.py L1144: blk.20.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:27:38 INFO convert.py L1144: blk.20.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:27:38 INFO convert.py L1144: blk.20.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:27:38 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.20:  58%|█████▊    | 21/36 [13:14<09:18, 37.26s/it]Quantizing model.layers.21:  58%|█████▊    | 21/36 [13:14<09:18, 37.26s/it][33;1m2027-01-02 01:27:38 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 6.717e-02 -> iter 140: 5.072e-02[0m
+[38;20m2027-01-02 01:28:15 INFO convert.py L1144: blk.21.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:28:15 INFO convert.py L1144: blk.21.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:28:15 INFO convert.py L1144: blk.21.attn_v.weight,         torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:28:15 INFO convert.py L1144: blk.21.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:28:15 INFO convert.py L1144: blk.21.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:28:15 INFO convert.py L1144: blk.21.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:28:15 INFO convert.py L1144: blk.21.ffn_down.weight,       torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:28:15 INFO convert.py L1144: blk.21.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:28:15 INFO convert.py L1144: blk.21.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:28:15 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.21:  61%|██████    | 22/36 [13:52<08:41, 37.22s/it]Quantizing model.layers.22:  61%|██████    | 22/36 [13:52<08:41, 37.22s/it][33;1m2027-01-02 01:28:15 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 9.510e-02 -> iter 108: 6.591e-02[0m
+[38;20m2027-01-02 01:28:52 INFO convert.py L1144: blk.22.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:28:52 INFO convert.py L1144: blk.22.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:28:52 INFO convert.py L1144: blk.22.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:28:52 INFO convert.py L1144: blk.22.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:28:52 INFO convert.py L1144: blk.22.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:28:52 INFO convert.py L1144: blk.22.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:28:52 INFO convert.py L1144: blk.22.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:28:52 INFO convert.py L1144: blk.22.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:28:52 INFO convert.py L1144: blk.22.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:28:53 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.22:  64%|██████▍   | 23/36 [14:29<08:03, 37.23s/it]Quantizing model.layers.23:  64%|██████▍   | 23/36 [14:29<08:03, 37.23s/it][33;1m2027-01-02 01:28:53 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 1.183e-01 -> iter 176: 8.418e-02[0m
+[38;20m2027-01-02 01:29:30 INFO convert.py L1144: blk.23.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:29:30 INFO convert.py L1144: blk.23.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:29:30 INFO convert.py L1144: blk.23.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:29:30 INFO convert.py L1144: blk.23.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:29:30 INFO convert.py L1144: blk.23.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:29:30 INFO convert.py L1144: blk.23.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:29:30 INFO convert.py L1144: blk.23.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:29:30 INFO convert.py L1144: blk.23.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:29:30 INFO convert.py L1144: blk.23.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:29:30 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.23:  67%|██████▋   | 24/36 [15:06<07:26, 37.25s/it]Quantizing model.layers.24:  67%|██████▋   | 24/36 [15:06<07:26, 37.25s/it][33;1m2027-01-02 01:29:30 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 1.179e-01 -> iter 185: 9.518e-02[0m
+[38;20m2027-01-02 01:30:07 INFO convert.py L1144: blk.24.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:30:07 INFO convert.py L1144: blk.24.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:30:07 INFO convert.py L1144: blk.24.attn_v.weight,         torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:30:07 INFO convert.py L1144: blk.24.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:30:07 INFO convert.py L1144: blk.24.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:30:07 INFO convert.py L1144: blk.24.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:30:07 INFO convert.py L1144: blk.24.ffn_down.weight,       torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:30:07 INFO convert.py L1144: blk.24.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:30:07 INFO convert.py L1144: blk.24.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:30:07 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.24:  69%|██████▉   | 25/36 [15:43<06:49, 37.22s/it]Quantizing model.layers.25:  69%|██████▉   | 25/36 [15:43<06:49, 37.22s/it][33;1m2027-01-02 01:30:07 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 1.717e-01 -> iter 186: 1.221e-01[0m
+[38;20m2027-01-02 01:30:44 INFO convert.py L1144: blk.25.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:30:44 INFO convert.py L1144: blk.25.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:30:44 INFO convert.py L1144: blk.25.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:30:44 INFO convert.py L1144: blk.25.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:30:44 INFO convert.py L1144: blk.25.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:30:44 INFO convert.py L1144: blk.25.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:30:44 INFO convert.py L1144: blk.25.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:30:44 INFO convert.py L1144: blk.25.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:30:44 INFO convert.py L1144: blk.25.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:30:44 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.25:  72%|███████▏  | 26/36 [16:20<06:12, 37.24s/it]Quantizing model.layers.26:  72%|███████▏  | 26/36 [16:20<06:12, 37.24s/it][33;1m2027-01-02 01:30:44 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 2.268e-01 -> iter 194: 1.617e-01[0m
+[38;20m2027-01-02 01:31:21 INFO convert.py L1144: blk.26.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:31:21 INFO convert.py L1144: blk.26.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:31:21 INFO convert.py L1144: blk.26.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:31:21 INFO convert.py L1144: blk.26.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:31:21 INFO convert.py L1144: blk.26.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:31:21 INFO convert.py L1144: blk.26.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:31:21 INFO convert.py L1144: blk.26.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:31:21 INFO convert.py L1144: blk.26.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:31:21 INFO convert.py L1144: blk.26.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:31:22 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.26:  75%|███████▌  | 27/36 [16:58<05:35, 37.25s/it]Quantizing model.layers.27:  75%|███████▌  | 27/36 [16:58<05:35, 37.25s/it][33;1m2027-01-02 01:31:22 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 2.354e-01 -> iter 154: 1.782e-01[0m
+[38;20m2027-01-02 01:31:58 INFO convert.py L1144: blk.27.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:31:58 INFO convert.py L1144: blk.27.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:31:58 INFO convert.py L1144: blk.27.attn_v.weight,         torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:31:58 INFO convert.py L1144: blk.27.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:31:58 INFO convert.py L1144: blk.27.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:31:58 INFO convert.py L1144: blk.27.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:31:58 INFO convert.py L1144: blk.27.ffn_down.weight,       torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:31:58 INFO convert.py L1144: blk.27.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:31:58 INFO convert.py L1144: blk.27.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:31:59 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.27:  78%|███████▊  | 28/36 [17:35<04:57, 37.21s/it]Quantizing model.layers.28:  78%|███████▊  | 28/36 [17:35<04:57, 37.21s/it][33;1m2027-01-02 01:31:59 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 2.847e-01 -> iter 163: 2.285e-01[0m
+[38;20m2027-01-02 01:32:36 INFO convert.py L1144: blk.28.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:32:36 INFO convert.py L1144: blk.28.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:32:36 INFO convert.py L1144: blk.28.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:32:36 INFO convert.py L1144: blk.28.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:32:36 INFO convert.py L1144: blk.28.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:32:36 INFO convert.py L1144: blk.28.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:32:36 INFO convert.py L1144: blk.28.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:32:36 INFO convert.py L1144: blk.28.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:32:36 INFO convert.py L1144: blk.28.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:32:36 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.28:  81%|████████  | 29/36 [18:12<04:20, 37.23s/it]Quantizing model.layers.29:  81%|████████  | 29/36 [18:12<04:20, 37.23s/it][33;1m2027-01-02 01:32:36 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 3.392e-01 -> iter 190: 2.638e-01[0m
+[38;20m2027-01-02 01:33:13 INFO convert.py L1144: blk.29.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:33:13 INFO convert.py L1144: blk.29.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:33:13 INFO convert.py L1144: blk.29.attn_v.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:33:13 INFO convert.py L1144: blk.29.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:33:13 INFO convert.py L1144: blk.29.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:33:13 INFO convert.py L1144: blk.29.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:33:13 INFO convert.py L1144: blk.29.ffn_down.weight,       torch.bfloat16 --> Q4_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:33:13 INFO convert.py L1144: blk.29.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:33:13 INFO convert.py L1144: blk.29.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:33:13 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.29:  83%|████████▎ | 30/36 [18:49<03:43, 37.25s/it]Quantizing model.layers.30:  83%|████████▎ | 30/36 [18:49<03:43, 37.25s/it][33;1m2027-01-02 01:33:13 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 3.495e-01 -> iter 160: 2.976e-01[0m
+[38;20m2027-01-02 01:33:50 INFO convert.py L1144: blk.30.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:33:50 INFO convert.py L1144: blk.30.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:33:50 INFO convert.py L1144: blk.30.attn_v.weight,         torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:33:50 INFO convert.py L1144: blk.30.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:33:50 INFO convert.py L1144: blk.30.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:33:50 INFO convert.py L1144: blk.30.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:33:50 INFO convert.py L1144: blk.30.ffn_down.weight,       torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:33:50 INFO convert.py L1144: blk.30.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:33:50 INFO convert.py L1144: blk.30.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:33:50 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.30:  86%|████████▌ | 31/36 [19:27<03:06, 37.22s/it]Quantizing model.layers.31:  86%|████████▌ | 31/36 [19:27<03:06, 37.22s/it][33;1m2027-01-02 01:33:50 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 4.115e-01 -> iter 160: 3.419e-01[0m
+[38;20m2027-01-02 01:34:27 INFO convert.py L1144: blk.31.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:34:27 INFO convert.py L1144: blk.31.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:34:27 INFO convert.py L1144: blk.31.attn_v.weight,         torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:34:27 INFO convert.py L1144: blk.31.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:34:27 INFO convert.py L1144: blk.31.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:34:27 INFO convert.py L1144: blk.31.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:34:27 INFO convert.py L1144: blk.31.ffn_down.weight,       torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:34:27 INFO convert.py L1144: blk.31.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:34:27 INFO convert.py L1144: blk.31.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:34:28 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.31:  89%|████████▉ | 32/36 [20:04<02:28, 37.20s/it]Quantizing model.layers.32:  89%|████████▉ | 32/36 [20:04<02:28, 37.20s/it][33;1m2027-01-02 01:34:28 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 4.885e-01 -> iter 178: 3.866e-01[0m
+[38;20m2027-01-02 01:35:04 INFO convert.py L1144: blk.32.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:35:04 INFO convert.py L1144: blk.32.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:35:04 INFO convert.py L1144: blk.32.attn_v.weight,         torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:35:04 INFO convert.py L1144: blk.32.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:35:04 INFO convert.py L1144: blk.32.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:35:04 INFO convert.py L1144: blk.32.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:35:04 INFO convert.py L1144: blk.32.ffn_down.weight,       torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:35:04 INFO convert.py L1144: blk.32.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:35:04 INFO convert.py L1144: blk.32.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:35:05 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.32:  92%|█████████▏| 33/36 [20:41<01:51, 37.19s/it]Quantizing model.layers.33:  92%|█████████▏| 33/36 [20:41<01:51, 37.19s/it][33;1m2027-01-02 01:35:05 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 5.545e-01 -> iter 114: 4.718e-01[0m
+[38;20m2027-01-02 01:35:41 INFO convert.py L1144: blk.33.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:35:41 INFO convert.py L1144: blk.33.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:35:41 INFO convert.py L1144: blk.33.attn_v.weight,         torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:35:41 INFO convert.py L1144: blk.33.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:35:42 INFO convert.py L1144: blk.33.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:35:42 INFO convert.py L1144: blk.33.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:35:42 INFO convert.py L1144: blk.33.ffn_down.weight,       torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:35:42 INFO convert.py L1144: blk.33.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:35:42 INFO convert.py L1144: blk.33.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:35:42 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.33:  94%|█████████▍| 34/36 [21:18<01:14, 37.19s/it]Quantizing model.layers.34:  94%|█████████▍| 34/36 [21:18<01:14, 37.19s/it][33;1m2027-01-02 01:35:42 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 6.644e-01 -> iter 117: 5.571e-01[0m
+[38;20m2027-01-02 01:36:19 INFO convert.py L1144: blk.34.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:36:19 INFO convert.py L1144: blk.34.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:36:19 INFO convert.py L1144: blk.34.attn_v.weight,         torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:36:19 INFO convert.py L1144: blk.34.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:36:19 INFO convert.py L1144: blk.34.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:36:19 INFO convert.py L1144: blk.34.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:36:19 INFO convert.py L1144: blk.34.ffn_down.weight,       torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:36:19 INFO convert.py L1144: blk.34.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:36:19 INFO convert.py L1144: blk.34.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:36:19 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.34:  97%|█████████▋| 35/36 [21:55<00:37, 37.18s/it]Quantizing model.layers.35:  97%|█████████▋| 35/36 [21:55<00:37, 37.18s/it][33;1m2027-01-02 01:36:19 WARNING pool_placement.py L361: [calib-data-device] ignoring unusable device entry cuda (not parseable as a cuda device with free memory)[0m
+[38;20mquantized 7/7 layers in the block, loss iter 0: 9.181e-01 -> iter 177: 7.776e-01[0m
+[38;20m2027-01-02 01:36:56 INFO convert.py L1144: blk.35.attn_q.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 4096}[0m
+[38;20m2027-01-02 01:36:56 INFO convert.py L1144: blk.35.attn_k.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:36:56 INFO convert.py L1144: blk.35.attn_v.weight,         torch.bfloat16 --> Q6_K, shape = {2560, 1024}[0m
+[38;20m2027-01-02 01:36:56 INFO convert.py L1144: blk.35.attn_output.weight,    torch.bfloat16 --> Q4_K, shape = {4096, 2560}[0m
+[38;20m2027-01-02 01:36:56 INFO convert.py L1144: blk.35.ffn_gate.weight,       torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:36:56 INFO convert.py L1144: blk.35.ffn_up.weight,         torch.bfloat16 --> Q4_K, shape = {2560, 10240}[0m
+[38;20m2027-01-02 01:36:56 INFO convert.py L1144: blk.35.ffn_down.weight,       torch.bfloat16 --> Q6_K, shape = {10240, 2560}[0m
+[38;20m2027-01-02 01:36:56 INFO convert.py L1144: blk.35.attn_norm.weight,      torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:36:56 INFO convert.py L1144: blk.35.ffn_norm.weight,       torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:36:56 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Quantizing model.layers.35: 100%|██████████| 36/36 [22:32<00:00, 37.18s/it]Quantizing model.layers.35: 100%|██████████| 36/36 [22:33<00:00, 37.59s/it]
+[38;20m2027-01-02 01:36:57 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+[38;20m2027-01-02 01:36:57 INFO orchestrator.py L1050: quantization tuning time 1353.2021117210388[0m
+[38;20m2027-01-02 01:36:57 INFO orchestrator.py L1069: Summary: quantized 254/254 in the model[0m
+[38;20m2027-01-02 01:36:57 INFO writer.py L307: Start writing text GGUF model to /srv/k2/SmallModelProject/models/ours/tmpsz99clon/out/k2-main-gguf[0m
+[38;20m2027-01-02 01:36:57 INFO convert.py L1031: Start quantizing large tensor token_embd.weight: torch.bfloat16 --> Q4_K, shape = {2560, 250624}[0m
+[38;20m2027-01-02 01:37:02 INFO convert.py L1144: token_embd.weight,            torch.bfloat16 --> Q4_K, shape = {2560, 250624}[0m
+[38;20m2027-01-02 01:37:02 INFO convert.py L1144: output_norm.weight,           torch.bfloat16 --> F32, shape = {2560}[0m
+[38;20m2027-01-02 01:37:03 INFO convert.py L1031: Start quantizing large tensor output.weight: torch.bfloat16 --> Q6_K, shape = {2560, 250624}[0m
+[38;20m2027-01-02 01:37:13 INFO convert.py L1144: output.weight,                torch.bfloat16 --> Q6_K, shape = {2560, 250624}[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L1788: Set meta model[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L1791: Set model parameters[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L2023: gguf: context length = 524288[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L2027: gguf: embedding length = 2560[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L2031: gguf: feed forward length = 10240[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L2035: gguf: head count = 32[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L2039: gguf: key-value head count = 8[0m
+[33;1m2027-01-02 01:37:13 WARNING base.py L2080: Unknown RoPE type: default[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L2081: gguf: rope scaling type = NONE[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L2093: gguf: rope theta = 10000000.0[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L2107: gguf: rms norm epsilon = 1e-06[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L2113: gguf: expert count = 0[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L2116: gguf: experts used count = 0[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L2133: gguf: expert score gating function = sigmoid[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L2140: gguf: file type = 15[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L1794: Set model quantization version[0m
+[38;20m2027-01-02 01:37:13 INFO base.py L2015: Set model tokenizer[0m
+The repository models/k2-main contains custom code which must be executed to correctly load the model. You can inspect the repository content at /srv/k2/SmallModelProject/models/k2-main .
+ You can inspect the repository content at https://hf.co/models/k2-main.
+You can avoid this prompt in future by passing the argument `trust_remote_code=True`.
+
+Do you wish to run the custom code? [y/N] [transformers] You are using a model of type `k2_horizon` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+Writing:   0%|          | 0.00/3.15G [00:00<?, ?byte/s]Writing:  17%|█▋        | 539M/3.15G [00:00<00:00, 5.26Gbyte/s]Writing:  34%|███▍      | 1.07G/3.15G [00:00<00:00, 4.92Gbyte/s]Writing:  50%|████▉     | 1.57G/3.15G [00:00<00:00, 4.95Gbyte/s]Writing:  66%|██████▋   | 2.09G/3.15G [00:00<00:00, 5.00Gbyte/s]Writing: 100%|██████████| 3.15G/3.15G [00:00<00:00, 5.74Gbyte/s]Writing: 100%|██████████| 3.15G/3.15G [00:00<00:00, 5.37Gbyte/s]
+[38;20m2027-01-02 01:37:31 INFO writer.py L310: Model successfully exported to /srv/k2/SmallModelProject/models/ours/tmpsz99clon/out/k2-main-gguf/k2-main-5.1B-Q4_K_M.gguf, running time=34.18136143684387[0m
+[38;20m2027-01-02 01:37:31 INFO device.py L1814: 'peak_ram': 12.75GB, 'peak_vram': 12.78GB[0m
+Wrote models/ours/c2.gguf

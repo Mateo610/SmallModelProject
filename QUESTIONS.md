@@ -48,9 +48,9 @@ These work on a tiny stand-in model or fake answers only. Tick them off the firs
 - [x] K2's thinking is kept apart from its answers (T05)
 - [ ] 8 questions at once fit on the 3090 with the full-size model (T05). With all 8 slots set up it uses 20.5 of 24 GB, but we've only asked one question at a time so far. T07 will prove it.
 - [ ] The three test downloads (T06)
-- [ ] Marking code answers in Docker (T08)
-- [ ] AutoRound on the real K2 model and its own code (T11). On Jan 2 it finished learning the first of 36 layers, then crashed while saving it. Fixed, not rerun yet.
-- [ ] AutoRound fits in 24 GB (T11)
+- [x] Marking code answers in Docker (T08)
+- [x] AutoRound on the real K2 model and its own code (T11)
+- [x] AutoRound fits in 24 GB (T11): it peaked at 13.9 GB for `c3`
 - [x] The damage test inside the matrix step finishes in reasonable time (T11): about 10 minutes
 
 ## Answered

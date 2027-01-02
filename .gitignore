@@ -9,7 +9,7 @@ llama.cpp/
 # test questions and raw answers (GPQA must not be republished)
 eval/data/
 results/raw/
-results/pilot/
+results/pilot*/
 results/logs/
 calib/*.txt
 .venv/

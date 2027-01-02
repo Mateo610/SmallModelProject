@@ -1,7 +1,7 @@
 # Handoff
 
-**Driving now:** nobody
-**Running on the 3090:** nothing. `pablo-swap` and `pablo-tts` are stopped on purpose, more tests are coming.
+**Driving now:** pilot rerun at 24,576 tokens (T07), tmux session `pilot24`
+**Running on the 3090:** the pilot rerun. `pablo-swap` and `pablo-tts` are stopped on purpose, more tests are coming.
 
 *Example: `T14 overnight scoring, tmux session k2, started Jan 5 at 9 PM, about 10 hours`*
 

@@ -1,6 +1,6 @@
 {
   "temperature": 1.0,
   "top_p": 0.95,
-  "max_tokens": 16384,
+  "max_tokens": 24576,
   "reasoning_effort": "high"
 }
